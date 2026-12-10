@@ -1,0 +1,16 @@
+# Sanal ortam: herkes kendi bilgisayarında yeniden oluşturur, GitHub'a yüklenmez
+.venv/
+
+# GİZLİ: API anahtarlarının olduğu dosya. GitHub'a gitmesi anahtarın çalınması demektir!
+.env
+
+# Python'un çalışırken ürettiği geçici dosyalar
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Kullanıcı fotoğrafları yanlışlıkla kaydedilirse diye (KVKK: fotoğraf saklamıyoruz)
+uploads/
+
+# İndirilen ham veri dosyaları (büyük; kaynağından yeniden indirilebilir)
+data/ham/

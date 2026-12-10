@@ -1,0 +1,18 @@
+# --- Arayüz ---
+streamlit          # Web arayüzü; telefonda tarayıcıdan açılır, kamera destekler
+
+# --- Yapay zeka bağlantısı ---
+openai             # OpenAI uyumlu istemci: Gemini ve Groq'a AYNI kodla bağlanmamızı sağlar
+python-dotenv      # .env dosyasındaki API anahtarlarını okur (chatbot'ta da kullandın)
+
+# --- Veri doğrulama ---
+pydantic           # Modelin döndürdüğü veriyi şemayla doğrular ("tipli çıktı" gereksinimi)
+
+# --- Görüntü ---
+pillow             # Fotoğrafı küçültür: daha az token, daha düşük maliyet, daha hızlı cevap
+
+# --- RAG (bilgi getirme) ---
+qdrant-client      # Vektör veritabanı; sunucu kurmadan dosya üzerinde çalışabilir
+
+# --- Test ---
+pytest             # Eval vakalarını otomatik çalıştıran test aracı
