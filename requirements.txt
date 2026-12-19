@@ -12,7 +12,7 @@ pydantic           # Modelin döndürdüğü veriyi şemayla doğrular ("tipli �
 pillow             # Fotoğrafı küçültür: daha az token, daha düşük maliyet, daha hızlı cevap
 
 # --- RAG (bilgi getirme) ---
-qdrant-client      # Vektör veritabanı; sunucu kurmadan dosya üzerinde çalışabilir
+qdrant-client      # Vektör veritabanı (vitacheck/rag.py); sunucu kurmadan dosya üzerinde çalışır
 
 # --- Test ---
 pytest             # Eval vakalarını otomatik çalıştıran test aracı

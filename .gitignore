@@ -14,3 +14,9 @@ uploads/
 
 # İndirilen ham veri dosyaları (büyük; kaynağından yeniden indirilebilir)
 data/ham/
+
+# RAG indeksi: data/derlem'den "python -m vitacheck.rag" ile yeniden oluşturulur
+data/qdrant/
+
+# Claude uygulamasının gönderdiği dosyalar (projenin parçası değil)
+Claude outputs/

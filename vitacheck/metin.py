@@ -36,6 +36,12 @@ def normalize_et(metin: str) -> str:
     metin = metin.translate(_TURKCE_BUYUK_HARF).lower()
     # 3) Birden fazla boşluk, sekme, satır sonu → tek boşluk; baştaki ve sondaki boşlukları sil
     metin = re.sub(r"\s+", " ", metin).strip()
+    # 4) E-kodlarını birleştir: "e 220", "e-220", "e–220" → "e220"
+    #    \b       = kelime başı (yani "kafe 220" içindeki "e" eşleşmez)
+    #    [ \-–]?  = arada boşluk, tire ya da uzun tire OLABİLİR (? = isteğe bağlı)
+    #    (\d{3,4}[a-z]?) = 3-4 rakam + isteğe bağlı harf (E150d gibi); parantez = bu kısmı "yakala"
+    #    r"e\1"   = "e" + yakalanan rakamlar
+    metin = re.sub(r"\be[ \-–]?(\d{3,4}[a-z]?)\b", r"e\1", metin)
     return metin
 
 

@@ -1,0 +1,27 @@
+# Streamlit teması: VitaCheck renkleri (ayrıntı: vitacheck/arayuz.py başındaki palet)
+[theme]
+base = "light"
+primaryColor = "#2F4A2C"              # orman yeşili: ana düğme, seçili öğeler
+backgroundColor = "#F8F4EA"           # krem: etiket kâğıdı gibi sayfa zemini
+secondaryBackgroundColor = "#EFE8D8"  # bir ton koyu krem: giriş kutuları
+textColor = "#0B1A4A"                 # lacivert yazı
+linkColor = "#2F4A2C"
+font = "sans-serif"
+
+# st.success / st.warning / st.error / st.info kutuları da marka tonlarında olsun
+greenColor = "#3E6B35"
+greenBackgroundColor = "#E7F0DC"
+yellowColor = "#9A6215"
+yellowBackgroundColor = "#FBF0D9"
+redColor = "#A3302A"
+redBackgroundColor = "#F8E1DC"
+blueColor = "#0B1A4A"
+blueBackgroundColor = "#E4E8F2"
+grayColor = "#4F5868"
+grayBackgroundColor = "#ECEDF0"
+
+[client]
+toolbarMode = "minimal"    # Sağ üstteki geliştirici menüsünü sadeleştirir
+
+[browser]
+gatherUsageStats = false   # Streamlit'e kullanım istatistiği gönderme (gizlilik)

@@ -31,3 +31,11 @@ def test_turkce_karakterler_ascii_ye_katlanir():
 def test_bos_metin():
     assert normalize_et("") == ""
     assert normalize_et(None) == ""
+
+
+
+def test_e_kodu_birlesir():
+    # Etiketlerdeki farklı E-kodu yazımları tek biçime gelmeli
+    for girdi in ["E 220", "E-220", "E–220", "E220"]:
+        assert normalize_et(girdi) == "e220"
+    assert normalize_et("Koruyucu (E 220)") == "koruyucu (e220)"    

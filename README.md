@@ -11,8 +11,8 @@ Market ürünlerinin etiketleri küçük, uzun ve karmaşıktır; alerjenler far
 
 | Sonuç | Anlamı |
 |---|---|
-| 🟢 YEŞİL | Profille çelişen bileşen bulunamadı ("iz miktarda" uyarısı varsa ayrıca gösterilir) |
-| 🟡 SARI | Kaynağı belirsiz ya da dikkat gerektiren bileşen var (ör. *lesitin*: soya da yumurta da olabilir) |
+| 🟢 YEŞİL | Sözlükte profille ilgili eşleşme bulunamadı (ürünün kesin uygun olduğu anlamına gelmez) |
+| 🟡 SARI | Kaynağı belirsiz bileşen var (ör. *lesitin*: soya da yumurta da olabilir) ya da profildeki alerjen için "iz miktarda içerebilir" uyarısı var |
 | 🔴 KIRMIZI | Profildeki alerjen/kısıt tespit edildi |
 | ⚪ GRİ | Metin güvenilir okunamadı ya da görsel etiket değil; sonuç üretilmez |
 

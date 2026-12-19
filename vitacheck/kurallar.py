@@ -33,10 +33,15 @@ IZ_ANAHTAR_KELIMELERI = ["içerebilir", "iz miktarda", "eser miktarda"]
 
 # Türkçede kelimeler ek alır: "süt" → "sütlü", "sütü"; "yumurta" → "yumurtalı", "yumurtası".
 # Terimden sonra bu eklerden biri gelebilir. (ASCII'ye katlanmış hâlde yazıldı: ı→i, ü→u)
-_EK_DESENI = r"(?:l[iu]|[sy]?[iu]|n[iu]n)?"
+# Başa isteğe bağlı çoğul eki eklendi: "bademler", "fındıkları" (lar/ler + diğer ekler)
+_EK_DESENI = r"(?:l[ae]r)?(?:l[iu]|[sy]?[iu]|n[iu]n)?"
 
 # Harf sayılan karakterler (ASCII'ye katlanmış metinde): a-z ve rakamlar
 _HARF = r"[a-z0-9]"
+
+# Ünsüz yumuşaması: kelime sonundaki k, p, t ünlüyle başlayan ek alınca g(ğ), b, d olur.
+# fındık → fındığı, tavuk → tavuğu, kebap → kebabı. (ASCII'ye katlanmış: ğ → g)
+_YUMUSAMA = {"k": "g", "p": "b", "t": "d"}
 
 
 # --- Veri kutuları ---
@@ -98,6 +103,18 @@ def kisitlari_yukle() -> list[tuple[str, str]]:
 
 
 # --- Yardımcı fonksiyonlar ---
+def _yumusamis_hali(katlanmis: str) -> str | None:
+    """Terimin yumuşamış hâlini döndürür; yumuşama yoksa None.
+
+    Örnek: "findik" → "findig"   (fındığı)
+    Tek heceli kelimeler genelde yumuşamaz: süt → sütü, et → eti. Bu yüzden
+    son kelimede en az 2 ünlü yoksa yumuşatmıyoruz.
+    """
+    son_kelime = katlanmis.split()[-1]                         # "yer fistik" → "fistik"
+    unlu_sayisi = sum(harf in "aeiou" for harf in son_kelime)  # True=1 sayılır; ünlüleri sayar
+    if unlu_sayisi < 2 or son_kelime[-1] not in _YUMUSAMA:
+        return None
+    return katlanmis[:-1] + _YUMUSAMA[son_kelime[-1]]          # son harfi değiştir
 
 def _terim_deseni(terim: str) -> re.Pattern:
     """Bir terimi metinde 'tam kelime (+ Türkçe ek)' olarak arayan deseni üretir.
@@ -106,9 +123,14 @@ def _terim_deseni(terim: str) -> re.Pattern:
     alakasız kelimelerin içinde de geçer. (?<!...) ve (?!...) ifadeleri,
     terimin önünde ve arkasında başka bir harf OLMAMASINI şart koşar.
     """
-    katlanmis = re.escape(ascii_katla(terim))  # re.escape: terimdeki özel karakterleri etkisizleştirir
-    return re.compile(rf"(?<!{_HARF}){katlanmis}{_EK_DESENI}(?!{_HARF})")
-
+    katlanmis = ascii_katla(terim)
+    kok = re.escape(katlanmis)  # re.escape: terimdeki özel karakterleri etkisizleştirir
+    yumusak = _yumusamis_hali(katlanmis)
+    if yumusak:
+        # İki biçimden biri: "findik" YA DA "findig" (ama yumuşamış hâlden sonra ünlü gelmeli).
+        # (?:A|B) = A veya B;  (?=[aeiou]) = arkasından ünlü geliyor mu diye bakar, onu tüketmez
+        kok = rf"(?:{kok}|{re.escape(yumusak)}(?=[aeiou]))"
+    return re.compile(rf"(?<!{_HARF}){kok}{_EK_DESENI}(?!{_HARF})")
 
 def _iz_ve_ana_metni_ayir(metin: str) -> tuple[str, str]:
     """Metni cümlelere böler; 'içerebilir' cümlelerini ana içerikten ayırır.
@@ -118,6 +140,9 @@ def _iz_ve_ana_metni_ayir(metin: str) -> tuple[str, str]:
     cumleler = re.split(r"[.;\n]", metin)  # Nokta, noktalı virgül veya satır sonundan böl
     ana, iz = [], []
     for cumle in cumleler:
+        # Bölme HAM metinde yapıldı; şimdi her cümleyi ayrı normalleştiriyoruz.
+        # (Önce normalleştirseydik satır sonları boşluğa döner, \n bölmesi çalışmazdı.)
+        cumle = ascii_katla(cumle)
         if any(ascii_katla(k) in cumle for k in IZ_ANAHTAR_KELIMELERI):
             iz.append(cumle)
         else:
@@ -151,7 +176,7 @@ def _eslesenleri_bul(metin: str, terimler: list[Terim]) -> list[Terim]:
 
 # --- Ana fonksiyon ---
 
-def kontrol_et(icerik_metni: str, profil: list[str], terimler: list[Terim]) -> Sonuc:
+def kontrol_et(icerik_metni: str, profil: list[str], terimler: list[Terim],e_kodlari: list[str] | None = None) -> Sonuc:
     """Etiket metnini profile göre değerlendirir.
 
     icerik_metni: etiketteki içindekiler yazısı (şimdilik elle, ileride yapay zekadan)
@@ -168,15 +193,19 @@ def kontrol_et(icerik_metni: str, profil: list[str], terimler: list[Terim]) -> S
     if "vegan" in etkin_profil:
         etkin_profil |= VEGAN_KAPSAR
 
-    # 3) Metni karşılaştırmaya hazırla: Türkçe karaktersiz, küçük harf, tek boşluk
-    metin = ascii_katla(icerik_metni)
+        # 3) ÖNCE ham metni cümlelere böl, "içerebilir" cümlelerini ayır.
+    #    Normalleştirme (küçük harf, Türkçe karaktersiz, tek boşluk) fonksiyonun
+    #    içinde her cümleye ayrı ayrı yapılıyor; böylece satır sonları kaybolmuyor.
+    ana_metin, iz_metni = _iz_ve_ana_metni_ayir(icerik_metni)
+        # E-kodlarını ana içeriğe ekle; metinde gözden kaçan bir kod da böylece aranır.
+    # Aynı kod hem metinde hem listede olsa bile bir kez bulgu üretir (eşleşme yazılışa göre gruplanıyor).
+    if e_kodlari:
+        ana_metin += " . " + " , ".join(ascii_katla(kod) for kod in e_kodlari)
 
-    # 4) Güvenli ifadeleri maskele ("hindistan cevizi" → "#")
+    # 4) Güvenli ifadeleri iki metinde de maskele ("hindistan cevizi" → "#")
     for ifade in GUVENLI_IFADELER:
-        metin = metin.replace(ascii_katla(ifade), " # ")
-
-    # 5) "İçerebilir" cümlelerini ayır
-    ana_metin, iz_metni = _iz_ve_ana_metni_ayir(metin)
+        ana_metin = ana_metin.replace(ascii_katla(ifade), " # ")
+        iz_metni = iz_metni.replace(ascii_katla(ifade), " # ")
 
     # 6) Önce TÜM terimlerle eşleştir (en uzun eşleşme kuralı için tüm sözlük gerekli),
     #    sonra sadece profille ilgili olanları tut.
@@ -192,12 +221,23 @@ def kontrol_et(icerik_metni: str, profil: list[str], terimler: list[Terim]) -> S
     if kesinler:
         adlar = ", ".join(sorted({b.terim.terim for b in kesinler}))
         return Sonuc("KIRMIZI", f"Profilinle çelişen içerik bulundu: {adlar}.", bulgular + iz_bulgulari)
-    if belirsizler:
-        adlar = ", ".join(sorted({b.terim.terim for b in belirsizler}))
-        return Sonuc("SARI", f"Dikkat gerektiren içerik var: {adlar}. Kaynağı etikette belirtilmemiş olabilir.",
-                     bulgular + iz_bulgulari)
+        # 7b) SARI: belirsiz terim VEYA "içerebilir" uyarısı.
+    #     "Fındık içerebilir" = üretimde bulaşma riski var demektir.
+    #     Fındık alerjisi olan biri için bu "uygun" sayılamaz → en az SARI.
+    #     (Kesin bulgu varsa yukarıda zaten KIRMIZI döndük; KIRMIZI her zaman önce gelir.)
+    if belirsizler or iz_bulgulari:
+        parcalar = []  # Mesajı parça parça kuruyoruz; iki durum aynı anda da olabilir.
+        if belirsizler:
+            adlar = ", ".join(sorted({b.terim.terim for b in belirsizler}))
+            parcalar.append(f"Dikkat gerektiren içerik var: {adlar}. Kaynağı etikette belirtilmemiş olabilir.")
+        if iz_bulgulari:
+            adlar = ", ".join(sorted({b.terim.terim for b in iz_bulgulari}))
+            parcalar.append(f"Etikette profilinle ilgili 'iz miktarda içerebilir' uyarısı var: {adlar}. "
+                            "Bulaşma riski olduğu için alerjin varsa dikkatli ol.")
+        # " ".join: parçaları aralarına boşluk koyarak tek cümle yapar.
+        return Sonuc("SARI", " ".join(parcalar), bulgular + iz_bulgulari)
 
-    mesaj = "Profilinle çelişen bir içerik bulunamadı. Uygun görünüyor; etiketi yine de kendin kontrol et."
-    if iz_bulgulari:
-        mesaj += " Not: Etikette 'iz miktarda içerebilir' uyarısı var."
-    return Sonuc("YESIL", mesaj, iz_bulgulari)
+    # 7c) Hiçbir bulgu yoksa YEŞİL. Gösterilecek bulgu olmadığı için liste boş.
+    return Sonuc("YESIL",
+                 "Profilinle çelişen bir içerik bulunamadı. Uygun görünüyor; etiketi yine de kendin kontrol et.",
+                 [])

@@ -123,6 +123,14 @@ TERIMLER = [
     ("e471", "vegan", "belirsiz", "Mono ve digliseritler; bitkisel ya da hayvansal olabilir"),
     ("e920", "vegan", "belirsiz", "L-sistein; hayvansal kaynaklı olabilir"),
     ("doğal aroma", "vegan", "belirsiz", "Kaynağı belirtilmemiş aroma hayvansal olabilir"),
+    # Et ve et ürünleri
+    ("et", "vegan", "kesin", "Hayvan eti"), ("et suyu", "vegan", "kesin", "Etten elde edilir"),
+    ("tavuk", "vegan", "kesin", "Kanatlı eti"), ("hindi", "vegan", "kesin", "Kanatlı eti"),
+    ("sığır", "vegan", "kesin", "Kırmızı et"), ("dana", "vegan", "kesin", "Kırmızı et"),
+    ("kuzu", "vegan", "kesin", "Kırmızı et"), ("domuz", "vegan", "kesin", "Domuz eti / yağı"),
+    ("kemik suyu", "vegan", "kesin", "Hayvan kemiğinden elde edilir"),
+    ("hayvansal yağ", "vegan", "kesin", "Hayvansal kaynaklı yağ"), ("iç yağı", "vegan", "kesin", "Hayvansal kaynaklı yağ"),
+    ("kolajen", "vegan", "kesin", "Hayvansal kaynaklı protein"),
 
     # Palm yağı
     ("palm yağı", "palm", "kesin", None), ("palm çekirdek yağı", "palm", "kesin", None),

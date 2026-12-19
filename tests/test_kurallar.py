@@ -28,15 +28,40 @@ TERIMLER = terimleri_yukle()
     ("Pirinç unu, şeker", ["gluten"], "YESIL"),                  # glutensiz un, maskeleniyor
     ("Hindistan cevizi, şeker", ["sert_kabuklu"], "YESIL"),      # ceviz değil
     ("Şeker, kakao, tuz", ["sut", "gluten"], "YESIL"),
-    ("Şeker, kakao. Süt içerebilir.", ["sut"], "YESIL"),         # sadece iz uyarısı
     ("Serin yerde bulunur", ["gluten"], "YESIL"),                # "bulunur" içindeki "un" eşleşmemeli
     ("Unlu mamul", ["gluten"], "SARI"),                          # "unlu" = un içeren → dikkat
     # En uzun eşleşme kuralı (test etiketleriyle bulunan hata)
     ("Emülgatör (soya lesitini)", ["yumurta"], "YESIL"),         # kaynak soya diye belirtilmiş
     ("Emülgatör (soya lesitini)", ["soya"], "KIRMIZI"),
     ("Emülgatör (ayçiçek lesitini)", ["soya", "yumurta"], "YESIL"),
-    ("Bitkisel yağ (palm), şeker", ["palm"], "KIRMIZI"),          # kaynak palm diye belirtilmiş
-    ("Bitkisel yağ, şeker", ["palm"], "SARI"),                    # kaynak belirtilmemiş
+    ("Bitkisel yağ (palm), şeker", ["palm"], "KIRMIZI"),         # kaynak palm diye belirtilmiş
+    ("Bitkisel yağ, şeker", ["palm"], "SARI"),                   # kaynak belirtilmemiş
+    # "İçerebilir" uyarısı → en az SARI (YEŞİL olmamalı)
+    ("Şeker, kakao. Süt içerebilir.", ["sut"], "SARI"),          # sadece iz uyarısı
+    ("Şeker. Fındık içerebilir.", ["sert_kabuklu"], "SARI"),
+    ("Süt tozu, şeker. Fındık içerebilir.", ["sut", "sert_kabuklu"], "KIRMIZI"),  # kesin bulgu önce gelir
+    ("Şeker, kakao. Süt içerebilir.", ["gluten"], "YESIL"),      # uyarı profille ilgisiz
+    # Satır sonuyla ayrılmış "içerebilir" cümlesi (normalleştirmeden önce bölünmeli)
+    ("Buğday unu, şeker\nFındık içerebilir", ["gluten"], "KIRMIZI"),         # buğday unu ana içerikte
+    ("Buğday unu, şeker\nFındık içerebilir", ["sert_kabuklu"], "SARI"),      # fındık sadece iz uyarısı
+    # Farklı biçimler: her biri ayrı bir davranışı kontrol eder
+    ("Süt tozu, kakao\r\nYer fıstığı içerebilir", ["sut"], "KIRMIZI"),       # Windows satır sonu (\r\n)
+    ("Süt tozu, kakao\r\nYer fıstığı içerebilir", ["yer_fistigi"], "SARI"),
+    ("Yulaf, bal; eser miktarda soya bulunabilir", ["soya"], "SARI"),        # noktalı virgül + "eser miktarda"
+    ("SUSAM, TUZ\nİZ MİKTARDA YUMURTA İÇEREBİLİR", ["susam"], "KIRMIZI"),    # büyük harf + satır sonu
+    # E-kodu yazım biçimleri (metin.py'de birleştiriliyor)
+    ("Koruyucu (E 220)", ["sulfit"], "KIRMIZI"),
+    ("Koruyucu (E-220)", ["sulfit"], "KIRMIZI"),
+    # Ünsüz yumuşaması (k→ğ) ve çoğul ekleri (-lar/-ler)
+    ("Fındığı bol çikolata", ["sert_kabuklu"], "KIRMIZI"),
+    ("Tavuğu, tuz", ["vegan"], "KIRMIZI"),
+    ("Bademler, şeker", ["sert_kabuklu"], "KIRMIZI"),
+    ("Fındıklar ve üzüm", ["sert_kabuklu"], "KIRMIZI"),
+    # Vegan: et ürünleri
+    ("Tavuk eti, tuz", ["vegan"], "KIRMIZI"),
+    ("Sığır eti, baharat", ["vegan"], "KIRMIZI"),
+    ("Domuz yağı", ["vegan"], "KIRMIZI"),
+    ("Etiket bilgisi: şeker, tuz", ["vegan"], "YESIL"),          # "etiket" içindeki "et" eşleşmemeli
     # Metin yok → GRİ
     ("", ["sut"], "GRI"),
 ])
@@ -46,7 +71,7 @@ def test_renk(metin, profil, beklenen):
 
 def test_iz_uyarisi_mesajda_belirtilir():
     sonuc = kontrol_et("Şeker. Fındık içerebilir.", ["sert_kabuklu"], TERIMLER)
-    assert sonuc.renk == "YESIL"
+    assert sonuc.renk == "SARI"   # Eskiden YEŞİL'di; alerjisi olan için bulaşma riski var.
     assert "iz miktarda" in sonuc.mesaj
     assert sonuc.bulgular[0].iz_uyarisi is True
 
@@ -55,3 +80,11 @@ def test_bulgu_kaynak_icerir():
     sonuc = kontrol_et("kazein", ["sut"], TERIMLER)
     # Formdaki ilke: her bilgi kaynağıyla gösterilir
     assert "Gıda Kodeksi" in sonuc.bulgular[0].terim.kaynak
+
+
+
+
+def test_e_kodlari_karara_girer():
+    # Metinde E-kodu yazmasa da yapay zekanın ayrıca okuduğu kod karara katılır
+    sonuc = kontrol_et("Şeker, koruyucu", ["sulfit"], TERIMLER, e_kodlari=["E220"])
+    assert sonuc.renk == "KIRMIZI"    

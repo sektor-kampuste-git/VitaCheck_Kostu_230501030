@@ -2,12 +2,17 @@
 # Bu dosya SADECE ekranla ilgilenir.
 # Okuma: vitacheck/okuma.py (yapay zeka)  |  Karar: vitacheck/kurallar.py (kurallar)
 
+from pathlib import Path
+
 import streamlit as st
 
-from vitacheck.kurallar import kisitlari_yukle, kontrol_et, terimleri_yukle
+from vitacheck import arayuz, rag
+from vitacheck.kurallar import Sonuc, kisitlari_yukle, kontrol_et, terimleri_yukle
 from vitacheck.okuma import etiketi_oku
 
-st.set_page_config(page_title="VitaCheck", page_icon="🥗")
+# Sekme ikonu: logodan üretilmiş PNG (emoji yerine ürüne özgü ikon)
+st.set_page_config(page_title="VitaCheck", page_icon=str(Path(__file__).parent / "assets" / "favicon.png"))
+st.markdown(arayuz.CSS, unsafe_allow_html=True)   # Görsel kimlik: vitacheck/arayuz.py
 
 
 # @st.cache_data: fonksiyonun sonucunu hafızada tutar.
@@ -22,20 +27,27 @@ KISITLAR, TERIMLER = sozlugu_yukle()
 # Kod → ekranda görünen ad sözlüğü: {"sut": "Süt (laktoz dahil)", ...}
 KISIT_ADLARI = dict(KISITLAR)
 
-# Her renk için ekranda gösterilecek Streamlit kutusu ve başlık
-RENK_GORUNUMU = {
-    "YESIL":   (st.success, "🟢 Uygun görünüyor"),
-    "SARI":    (st.warning, "🟡 Dikkat"),
-    "KIRMIZI": (st.error,   "🔴 Profilinle çelişiyor"),
-    "GRI":     (st.info,    "⚪ Karar verilemedi"),
-}
 
-st.title("🥗 VitaCheck")
-st.caption("Etiketi oku, sağlığını koru.")
-st.info("VitaCheck tıbbi tavsiye vermez. Sonuçlar öneridir; etiketi her zaman kendin de kontrol et.")
+# @st.cache_resource: veritabanı bağlantısı gibi "kaynakları" bir kez açıp saklar.
+# RAG indeksi yoksa (python -m vitacheck.rag çalıştırılmadıysa) None döner;
+# uygulama RAG açıklamaları olmadan çalışmaya devam eder.
+@st.cache_resource
+def rag_istemcisi():
+    if not rag.QDRANT_KLASORU.exists():
+        return None
+    try:
+        return rag.qdrant_ac()
+    except Exception:
+        return None
+
+# Sonuç kartlarının renk/ikon/başlıkları artık vitacheck/arayuz.py içinde (SONUC_GORUNUMU).
+# unsafe_allow_html=True: kendi yazdığımız HTML'i göstermek için; içine giren metinler arayuz.py'de kaçışlanıyor.
+st.markdown(arayuz.baslik_html(), unsafe_allow_html=True)
+st.info("VitaCheck tıbbi tavsiye vermez. Sonuçlar öneridir; etiketi her zaman kendin de kontrol et.",
+        icon=":material/health_and_safety:")
 
 # --- 1. adım: Profil seçimi ---
-st.header("1. Profilini seç")
+st.markdown(arayuz.adim_html(1, "Profilini seç"), unsafe_allow_html=True)
 # options= artık veritabanındaki KODLAR; format_func= her kodu ekranda okunabilir ADıyla gösterir.
 # Böylece programın içinde "sut" gibi sabit kodlarla, ekranda "Süt (laktoz dahil)" ile çalışırız.
 profil = st.multiselect(
@@ -43,16 +55,32 @@ profil = st.multiselect(
     options=[kod for kod, _ in KISITLAR],
     format_func=lambda kod: KISIT_ADLARI[kod],
     key="profil",
+    placeholder="Alerji ya da diyet tercihi seç",
 )
 # NOT (KVKK): st.session_state yalnızca sekme açıkken yaşar; hiçbir yere kaydetmiyoruz.
 
 # --- 2. adım: Etiket fotoğrafı ---
-st.header("2. Etiketin fotoğrafını ekle")
+st.markdown(arayuz.adim_html(2, "Etiketin fotoğrafını ekle"), unsafe_allow_html=True)
+
+
+def onceki_okumayi_temizle():
+    """Yeni fotoğraf seçilince / kaldırılınca / okuma başlarken çalışır.
+
+    Önceki ürünün okumasını, metnini, hatasını ve onayını siler.
+    Böylece kutuda başka bir ürünün yazısı kalmaz.
+    """
+    st.session_state["okuma"] = None          # önceki yapay zeka okuması
+    st.session_state["icerik"] = ""           # metin kutusu (key="icerik")
+    st.session_state["okuma_hatasi"] = None   # önceki hata mesajı
+    st.session_state["onay"] = False          # onay kutusu (key="onay") yeniden işaretlenmeli
+
 foto = st.file_uploader(
     "İçindekiler bölümünün fotoğrafını çek ya da seç",
     type=["jpg", "jpeg", "png", "webp"],
     help="Telefonda bu düğmeye basınca kamerayı seçebilirsin. Yazılar net ve okunur olsun.",
+    on_change=onceki_okumayi_temizle,   # Yeni fotoğraf seçilince ya da ✕ ile kaldırılınca çalışır
 )
+
 
 
 def fotografi_oku():
@@ -63,19 +91,21 @@ def fotografi_oku():
     Not: Bir kutunun değerini kodla değiştirmek ancak kutu ekrana çizilmeden ÖNCE
     yapılabilir. Callback'ler sayfa yeniden çizilmeden önce çalıştığı için bu yöntemi kullanıyoruz.
     """
-    st.session_state["okuma_hatasi"] = None
+    onceki_okumayi_temizle()   # Okuma başlamadan eskisini sil; hata çıkarsa kutu boş kalsın
     try:
         okuma = etiketi_oku(foto.getvalue())   # getvalue(): yüklenen dosyanın ham baytları
     except Exception as hata:                   # Ağ hatası, anahtar eksik, model cevabı bozuk vb.
         st.session_state["okuma_hatasi"] = str(hata)
         return
     st.session_state["okuma"] = okuma
-    st.session_state["icerik"] = okuma.icindekiler_metni
+    # Metni kutuya SADECE güvenilir okumada yaz; bulanık okumanın metni kullanıcıyı yanıltabilir.
+    if okuma.etiket_mi and okuma.guvenilir_mi():
+        st.session_state["icerik"] = okuma.icindekiler_metni
 
 
 if foto is not None:
     st.image(foto, caption="Yüklenen etiket", width="stretch")
-    st.button("📖 Etiketi oku (yapay zeka)", on_click=fotografi_oku)
+    st.button("Etiketi oku (yapay zeka)", on_click=fotografi_oku, icon=":material/document_scanner:")
 
     # Okuma sırasında hata olduysa kullanıcıya sade bir mesaj, ayrıntıyı açılır kutuda göster
     hata = st.session_state.get("okuma_hatasi")
@@ -99,17 +129,19 @@ if foto is not None:
     okuma = st.session_state.get("okuma")
     if okuma is not None:
         if not okuma.etiket_mi:
-            st.info("⚪ Bu görsel bir gıda etiketi gibi görünmüyor. Lütfen İçindekiler bölümünü çek.")
+            st.info("Bu görsel bir gıda etiketi gibi görünmüyor. Lütfen İçindekiler bölümünü çek.",
+                    icon=":material/image_not_supported:")
         elif not okuma.guvenilir_mi():
-            st.info(f"⚪ Yazı net okunamadı (okuma güveni: %{okuma.okuma_guveni * 100:.0f}). "
-                    "Lütfen daha net bir fotoğraf çek ya da metni aşağıda düzelt.")
+            st.info(f"Yazı net okunamadı (okuma güveni: %{okuma.okuma_guveni * 100:.0f}). "
+                    "Bu okumayla sonuç üretilmez. Daha net bir fotoğraf yükle "
+                    "ya da fotoğrafı kaldırıp (✕) metni elle yaz.", icon=":material/blur_on:")
         else:
             st.caption(f"Okuma güveni: %{okuma.okuma_guveni * 100:.0f}. Lütfen aşağıdaki metni kontrol et.")
 
 # --- 3. adım: İçindekiler metni (kullanıcı onayı) ---
 # Formdaki insan onayı noktası: okunan liste kullanıcıya gösterilir, kullanıcı kontrol eder
 # ve gerekirse düzeltir. Yapay zeka okuduysa kutu dolu gelir; okuyamadıysa elle yazılabilir.
-st.header("3. İçindekiler listesini kontrol et")
+st.markdown(arayuz.adim_html(3, "İçindekiler listesini kontrol et"), unsafe_allow_html=True)
 icerik = st.text_area(
     "Etiketteki içindekiler yazısı (gerekirse düzelt):",
     key="icerik",
@@ -117,20 +149,57 @@ icerik = st.text_area(
     height=120,
 )
 
+# İnsan onayı: kullanıcı okunan metni etiketle karşılaştırdığını onaylamadan sonuç verilmez.
+onay = st.checkbox("Okunan metni etiketle karşılaştırdım", key="onay")
 # --- 4. adım: Sonuç ---
-if st.button("Etiketi kontrol et", type="primary"):
+if st.button("Etiketi kontrol et", type="primary", icon=":material/fact_check:", width="stretch"):
     if not profil:
         st.warning("Önce en az bir alerji veya diyet tercihi seç.")
+    elif not onay:
+        st.warning("Önce metni etiketle karşılaştırıp onay kutusunu işaretle.")
     else:
-        sonuc = kontrol_et(icerik, profil, TERIMLER)
-        kutu, baslik = RENK_GORUNUMU[sonuc.renk]
-        kutu(f"**{baslik}**  \n{sonuc.mesaj}")  # "  \n" = Markdown'da satır sonu
+        okuma = st.session_state.get("okuma")
+        # Yapay zeka okuması var AMA etiket değil ya da güven eşiğin altındaysa → GRİ, sonuç üretme.
+        # (Okuma yoksa kullanıcı metni elle yazmıştır; o zaman normal kontrol yapılır.)
+        if okuma is not None and not (okuma.etiket_mi and okuma.guvenilir_mi()):
+            sonuc = Sonuc("GRI", "Etiket güvenilir şekilde okunamadı; sonuç üretilmedi. "
+                                 "Daha net bir fotoğraf yükle ya da fotoğrafı kaldırıp metni elle yaz.")
+        else:
+                        # Yapay zeka okuması varsa E-kod listesini de karara kat; elle yazılmışsa liste yok.
+            e_kodlari = okuma.e_kodlari if okuma is not None else None
+            sonuc = kontrol_et(icerik, profil, TERIMLER, e_kodlari)
+        st.markdown(arayuz.sonuc_karti(sonuc.renk, sonuc.mesaj), unsafe_allow_html=True)
+
+        
+        # RAG: renk YUKARIDA belirlendi ve ekrana yazıldı; RAG sadece açıklama/uyarı ekler.
+        # Hata olursa (API, indeks yok vb.) sonuç yine gösterilir, sadece açıklamalar eksik kalır.
+        aciklamalar, uyarilar = {}, []
+        istemci = rag_istemcisi()
+        if istemci is not None and sonuc.renk != "GRI":
+            try:
+                aciklamalar = rag.bulgu_aciklamalari(istemci, sonuc)
+                uyarilar = rag.tagsis_uyarilari(istemci, icerik)
+            except Exception:
+                st.caption("Mevzuat açıklamaları şu an yüklenemedi.")
 
         # Formdaki şeffaflık ilkesi: her bulguyu nedeni ve kaynağıyla göster
         for bulgu in sonuc.bulgular:
             t = bulgu.terim
             etiket = "iz uyarısı" if bulgu.iz_uyarisi else t.kesinlik
-            with st.expander(f"{t.terim} → {t.kisit_ad} ({etiket})"):
+            # Açılır kutunun ikonu bulgunun türünü gösterir: kesin / belirsiz / iz uyarısı
+            ikon = (":material/blur_on:" if bulgu.iz_uyarisi
+                    else ":material/block:" if t.kesinlik == "kesin" else ":material/help:")
+            with st.expander(f"{t.terim} → {t.kisit_ad} ({etiket})", icon=ikon):
                 if t.aciklama:
                     st.write(t.aciklama)
                 st.caption(f"Kaynak: {t.kaynak}")
+                # RAG'in getirdiği mevzuat parçaları: belge adı + madde + özet + bağlantı
+                for bulunan in aciklamalar.get(t.terim, []):
+                    p = bulunan.parca
+                    st.markdown(f":material/menu_book: **{p.belge}** — *{p.madde}*  \n{p.metin}")
+                    st.caption(f"Kaynak: {p.kaynak}")
+
+        # Taklit/tağşiş bilgisi: renkten bağımsız, sadece bilgilendirme
+        for bulunan in uyarilar:
+            p = bulunan.parca
+            st.info(f"**{p.madde}** ({p.belge})  \n{p.metin}  \nKaynak: {p.kaynak}", icon=":material/policy:")
