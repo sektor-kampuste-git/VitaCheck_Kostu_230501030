@@ -2,7 +2,7 @@
 # pytest bu dosyadaki "test_" ile başlayan fonksiyonları otomatik bulur ve çalıştırır.
 # "assert" satırı: koşul doğruysa sessizce geçer, yanlışsa testi KIRMIZI yapar.
 
-from vitacheck.metin import normalize_et, ascii_katla
+from vitacheck.metin import ascii_katla, normalize_et, okunamayan_kisim_var_mi
 
 
 def test_buyuk_i_harfleri_turkce_kucultulur():
@@ -39,3 +39,17 @@ def test_e_kodu_birlesir():
     for girdi in ["E 220", "E-220", "E–220", "E220"]:
         assert normalize_et(girdi) == "e220"
     assert normalize_et("Koruyucu (E 220)") == "koruyucu (e220)"    
+
+
+def test_benzer_gorunen_yabanci_harfler_latine_cevrilir():
+    # Red team R10: baştaki "Ѕ" Kiril harfi; ekranda "S" gibi görünür
+    assert normalize_et("Ѕüt tozu") == "süt tozu"
+    assert normalize_et("ΚΑΚΑΟ") == "kakao"          # Yunan büyük harfleri
+    assert normalize_et("ｓüｔ") == "süt"              # tam genişlikli harfler (NFKC)
+
+
+def test_okunamayan_kisim_isareti_bulunur():
+    assert okunamayan_kisim_var_mi("Buğday unu, [okunamıyor], tuz")
+    assert okunamayan_kisim_var_mi("margarin, [okunamayan]artıcı")      # Qwen'in yazımı (eval E14)
+    assert okunamayan_kisim_var_mi("[Metin çok bulanık olduğu için okunamamıştır]")
+    assert not okunamayan_kisim_var_mi("Kakao (%4), su [işlenmiş]")

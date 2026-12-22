@@ -9,7 +9,7 @@
 import re
 from dataclasses import dataclass, field  # Basit veri kutuları tanımlamak için (Python'da hazır)
 
-from vitacheck.metin import ascii_katla
+from vitacheck.metin import ascii_katla, okunamayan_kisim_var_mi
 from vitacheck.veritabani import baglan, hazirla
 
 # --- Ayarlar ---
@@ -185,6 +185,12 @@ def kontrol_et(icerik_metni: str, profil: list[str], terimler: list[Terim],e_kod
     # 1) Okunacak metin yoksa karar verilemez → GRİ
     if not icerik_metni or not icerik_metni.strip():
         return Sonuc("GRI", "Okunacak içerik bulunamadı. Lütfen etiketin net bir fotoğrafını ekle.")
+
+    # 1b) Metinde okunamayan kısım işareti varsa karar verilemez → GRİ
+    #     (Kapalı ya da bulanık kalan kelime tam da bir alerjen olabilir.)
+    if okunamayan_kisim_var_mi(icerik_metni):
+        return Sonuc("GRI", "Metinde okunamayan bir kısım var; o kısımda alerjen olabilir. "
+                            "Etiketi kendin oku ve eksik kelimeyi yazarak düzelt.")
 
     # 2) Vegan seçildiyse hayvansal alerjen gruplarını da profile ekle.
     #    set() = tekrarsız küme; | = iki kümeyi birleştir

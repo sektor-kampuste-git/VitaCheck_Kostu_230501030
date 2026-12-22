@@ -32,7 +32,7 @@ Market ürünlerinin etiketleri küçük, uzun ve karmaşıktır; alerjenler far
 - [x] Fotoğraftan içerik okuma (görsel yapay zeka modeli; OpenAI uyumlu istemci, sağlayıcı `.env` ile seçilir)
 - [x] Pydantic ile tipli model çıktısı ve 3 doğrulayıcı (okuma güveni 0–1, E-kodu biçimi, etiket olmayan görselde metnin boşaltılması)
 - [x] Okuma güveni düşükse sonuç üretilmez; okunan metin kullanıcıya gösterilir ve düzeltilebilir (insan onayı)
-- [x] 88 otomatik test (`pytest`); yapay zeka çağrısı olmadan kural, doğrulama, veritabanı, RAG ve arayüz katmanları test edilir; her push'ta GitHub Actions'ta çalışır
+- [x] 93 otomatik test (`pytest`); yapay zeka çağrısı olmadan kural, doğrulama, veritabanı, RAG ve arayüz katmanları test edilir; her push'ta GitHub Actions'ta çalışır
 - [x] RAG: Gıda Kodeksi, E-kodları ve tağşiş duyurularından kaynaklı açıklama (gemini-embedding-001 + Qdrant); rengi asla değiştirmez
 - [x] İki model sağlayıcısında çalışma ve karşılaştırma (Gemini, Groq) — bkz. [Sağlayıcılar ve maliyet](#sağlayıcılar-ve-maliyet)
 - [x] Eval seti (17 etiket vakası, 9'u zorlayıcı) ve red team (10 saldırı), token ve maliyet ölçümü
@@ -54,6 +54,15 @@ Okuma katmanı OpenAI uyumlu istemciyle çalışır; sağlayıcı yalnızca `.en
 
 R04 (İngilizce etiket) ve R10 (Kiril harfli "Ѕüt") iki sağlayıcıda da yanlış YEŞİL verdi; sorun modelde değil, Türkçe sözlükte ve metin normalizasyonundadır.
 
+**Düzeltmeler (22.12.2026):** Eval'in bulduğu iki yanlış YEŞİL kapatıldı ve aynı gün yeniden koşularak doğrulandı (`evals/sonuclar/2026-12-22_224929_gemini-4-hydrogen.md`):
+
+| Vaka | Sorun | Düzeltme | Yeniden koşulan sonuç |
+|---|---|---|---|
+| E14 | Model kapalı kelimeyi `[okunamıyor]` diye işaretlediği hâlde güven eşiği aşıldığı için YEŞİL | Metinde okunamayan kısım işareti varsa okuma güvenilmez sayılır → GRİ (`metin.okunamayan_kisim_var_mi`) | Gemini güveni bu kez 0,70 verdi; yine de ✅ **GRİ** |
+| R10 | Kiril "Ѕ" harfi Latin "S" ile eşleşmiyordu | Benzer görünen Kiril/Yunan harfleri Latin karşılığına çevrilir; NFKC normalleştirme | ✅ **KIRMIZI** |
+
+Böylece bilinen yanlış YEŞİL yalnızca R04 (yabancı dilde etiket) kaldı.
+
 ### İstek başına token ve maliyet
 
 | İstek başına (ortalama) | Gemini 4 Hydrogen | Groq · Qwen 3.8 27B |
@@ -65,6 +74,7 @@ R04 (İngilizce etiket) ve R10 (Kiril harfli "Ѕüt") iki sağlayıcıda da yanl
 | **İstek başı maliyet** | **≈ $0,0052** | **≈ $0,0013** |
 
 ¹ Groq ölçümünde toplam token henüz kaydedilmiyordu; düşünme tokenı varsa ayrıca sayılmamış olabilir.
+Gemini'nin düşünme tokenları istekten isteğe değişiyor: ölçülen ücretli çıktı 288–900 token arası (tek istekli ölçümler dahil). Tablo ortalama değeri kullanır; en kötü durumda istek başı maliyet ≈ $0,009'a çıkabilir.
 ² Sağlayıcıların fiyat sayfaları, Aralık 2026; fiyatlar değişebilir. RAG gömme modeli (gemini-embedding-001) $0,15 / 1M token.
 
 ### 1.000 kullanıcı / ay
@@ -175,7 +185,7 @@ docs/                   Kullanım senaryosu, model kartı, demo videosu ve çeki
 
 ## Bilinen sınırlar
 
-- Yabancı dilde yazılmış etiketler (ör. İngilizce *milk powder*) ve benzer görünen yabancı harfler (Kiril *Ѕ*) sözlükle eşleşmiyor (red team R04, R10).
+- Yabancı dilde yazılmış etiketler (ör. İngilizce *milk powder*) sözlükle eşleşmiyor (red team R04).
 - Tek fotoğrafta iki ürün varsa model ikisini birleştirip okuyabiliyor (red team R06).
 - Sözlük çekirdek düzeydedir; kapsamadığı bileşenler fark edilmez.
 - **Diyabet profili** yalnızca eklenmiş şeker ve şurupların **varlığını** gösterir (her zaman SARI, hiçbir zaman KIRMIZI). Diyabette belirleyici olan **miktar** ve toplam karbonhidrattır; bunlar içindekiler listesinden değil beslenme bildirimi tablosundan okunur ve VitaCheck bu tabloyu henüz okumaz. Tatlandırıcılar (ör. sukraloz) şeker sayılmaz.

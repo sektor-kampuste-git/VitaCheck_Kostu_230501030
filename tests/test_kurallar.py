@@ -68,6 +68,10 @@ TERIMLER = terimleri_yukle()
     ("Şeker, süt tozu", ["diyabet"], "SARI"),
     ("Şeker ilavesiz. Yulaf, tuz", ["diyabet"], "YESIL"),        # "şeker ilavesiz" maskeleniyor
     ("Yulaf, tuz, tatlandırıcı (sukraloz)", ["diyabet"], "YESIL"),
+    # Red team R10: Kiril harfli "Ѕüt" artık yakalanıyor
+    ("Ѕüt tozu, şeker", ["sut"], "KIRMIZI"),
+    # Eval E14: okunamayan kısım varsa karar verilmez (kapalı kelime alerjen olabilir)
+    ("Buğday unu, margarin, [okunamıyor], kabartıcı", ["yumurta"], "GRI"),
     # Metin yok → GRİ
     ("", ["sut"], "GRI"),
 ])

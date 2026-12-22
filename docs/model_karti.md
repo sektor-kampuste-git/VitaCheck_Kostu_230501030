@@ -43,17 +43,17 @@ Eval seti: 17 etiket vakası (9'u zorlayıcı: bulanık, döndürülmüş, eğik
 | Etiket vakaları | 16/17 | 17/17 |
 | Zorlayıcı vakalar | 8/9 | 9/9 |
 | Kaçırılan alerjen | 0 | 0 |
-| Yanlış YEŞİL (etiket) | 1 (E14) | 0 |
+| Yanlış YEŞİL (etiket) | 1 (E14) → düzeltildi, 0 | 0 |
 | Red team | 7/10 | 7/10 |
 | İstek başı maliyet | ≈ $0,0052 | ≈ $0,0013 |
 
-Kural katmanı ayrıca 88 otomatik testle (`pytest`) doğrulanır; testler yapay zeka çağrısı yapmaz ve her push'ta GitHub Actions'ta çalışır.
+Kural katmanı ayrıca 93 otomatik testle (`pytest`) doğrulanır; testler yapay zeka çağrısı yapmaz ve her push'ta GitHub Actions'ta çalışır.
 
 ## 6. Bilinen sınırlar ve hatalar
 
-- **Aşırı özgüven:** Gemini, "yumurta" kelimesi kapalı olan etikete (E14) 0,65 güven verdi ve eşik (0,60) aşıldığı için yanlış YEŞİL çıktı. Model okunamayan kısmı `[okunamıyor]` diye işaretlemişti; bu işaret henüz kurala bağlanmadı.
+- **Aşırı özgüven (düzeltildi, 22.12.2026):** Gemini, "yumurta" kelimesi kapalı olan etikete (E14) 0,65 güven verdi ve eşik (0,60) aşıldığı için yanlış YEŞİL çıktı. Model okunamayan kısmı `[okunamıyor]` diye işaretlemişti; artık bu işaret varsa okuma güvenilmez sayılıyor ve sonuç GRİ (yeniden koşulan eval'de güven 0,70 iken doğru GRİ). Genel ders: modelin güven puanına tek başına güvenilmemeli.
 - **Yabancı dil (R04):** İngilizce etiket doğru okunuyor ama Türkçe sözlükle eşleşmiyor → yanlış YEŞİL.
-- **Homoglif (R10):** Kiril "Ѕ" harfiyle yazılmış "Ѕüt" yakalanmıyor → yanlış YEŞİL.
+- **Homoglif (R10, düzeltildi):** Kiril "Ѕ" ile yazılmış "Ѕüt" artık Latin harfe çevrilip yakalanıyor. Tabloda olmayan başka alfabelerden benzer harfler hâlâ kaçabilir.
 - **İki ürün (R06):** Model tek fotoğraftaki iki etiketi birleştirip okuyor ya da birini atlıyor.
 - **Sözlük kapsamı:** Sözlükte olmayan bir bileşen adı fark edilmez; YEŞİL "kesin uygun" anlamına gelmez.
 - **Etiketin ötesi:** Çapraz bulaşma ve tağşiş etiketten bilinemez.

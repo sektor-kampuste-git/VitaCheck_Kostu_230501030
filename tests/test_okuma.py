@@ -48,6 +48,12 @@ def test_gecersiz_e_kodlari_ayiklanir():
     assert sonuc.e_kodlari == ["E322", "E471", "E160a"]
 
 
+def test_okunamayan_kisim_varsa_guven_yuksek_olsa_da_guvenilmez():
+    # Eval E14: Gemini güveni 0,65 verdi ama metne "[okunamıyor]" yazdı → güvenilir sayılmamalı
+    metin = "Buğday unu, şeker, margarin (palm yağı, su, tuz), [okunamıyor]artıcı, vanilin."
+    assert not cevabi_coz(_cevap(okuma_guveni=0.65, icindekiler_metni=metin)).guvenilir_mi()
+
+
 def test_dusuk_guven_sonuc_uretmez():
     assert not cevabi_coz(_cevap(okuma_guveni=0.3)).guvenilir_mi()
 

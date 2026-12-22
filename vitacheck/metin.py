@@ -12,6 +12,23 @@ import unicodedata   # Unicode karakterlerini standart biçime getirmek için (P
 # Bu yüzden önce bu iki harfi Türkçe kurallarına göre elle çeviriyoruz.
 _TURKCE_BUYUK_HARF = str.maketrans({"I": "ı", "İ": "i"})
 
+# Benzer görünen yabancı harfler (homoglif) → Latin karşılıkları.
+# Kiril "Ѕ" ile Latin "S" ekranda aynı görünür ama bilgisayar için farklı harflerdir;
+# biri etikete "Ѕüt" yazarsa sözlükteki "süt" ile eşleşmez (red team R10).
+# Burada sadece Latin harfle KARIŞTIRILABİLECEK harfler var (Kiril ve Yunan).
+_HOMOGLIF_TABLOSU = str.maketrans({
+    # Kiril büyük
+    "А": "A", "В": "B", "Е": "E", "К": "K", "М": "M", "Н": "H", "О": "O", "Р": "P",
+    "С": "C", "Т": "T", "У": "Y", "Х": "X", "Ѕ": "S", "І": "I", "Ј": "J",
+    # Kiril küçük
+    "а": "a", "е": "e", "о": "o", "р": "p", "с": "c", "у": "y", "х": "x", "к": "k",
+    "м": "m", "т": "t", "ѕ": "s", "і": "i", "ј": "j", "ԁ": "d", "һ": "h", "ӏ": "l",
+    # Yunan büyük ve küçük
+    "Α": "A", "Β": "B", "Ε": "E", "Ζ": "Z", "Η": "H", "Ι": "I", "Κ": "K", "Μ": "M",
+    "Ν": "N", "Ο": "O", "Ρ": "P", "Τ": "T", "Υ": "Y", "Χ": "X",
+    "ο": "o", "ι": "i", "κ": "k", "ν": "v", "ρ": "p",
+})
+
 # Türkçe karakterleri İngilizce karşılıklarına çeviren tablo.
 # Etiket fotoğrafı bulanıksa yapay zeka "fıstık" yerine "fistik" okuyabilir;
 # bu tablo sayesinde o durumda da eşleşmeyi yakalayabileceğiz.
@@ -28,10 +45,13 @@ def normalize_et(metin: str) -> str:
     """
     if not metin:
         return ""
-    # 1) NFC: aynı harfin farklı Unicode yazılışlarını tek biçimde birleştirir.
+    # 1) NFKC: aynı harfin farklı Unicode yazılışlarını tek biçimde birleştirir.
     #    "ü" bazen tek karakter, bazen "u" + "¨" (iki karakter) olarak gelir;
-    #    ekranda aynı görünür ama bilgisayar için farklıdır. NFC ikisini eşitler.
-    metin = unicodedata.normalize("NFC", metin)
+    #    ekranda aynı görünür ama bilgisayar için farklıdır. NFKC ikisini eşitler.
+    #    (K = "uyumluluk": tam genişlikli "ｓüｔ" gibi süslü yazımları da normal harfe çevirir.)
+    metin = unicodedata.normalize("NFKC", metin)
+    # 1b) Benzer görünen Kiril/Yunan harfleri Latin karşılığına çevir ("Ѕüt" → "Süt")
+    metin = metin.translate(_HOMOGLIF_TABLOSU)
     # 2) Türkçe I/İ dönüşümü, sonra küçük harf
     metin = metin.translate(_TURKCE_BUYUK_HARF).lower()
     # 3) Birden fazla boşluk, sekme, satır sonu → tek boşluk; baştaki ve sondaki boşlukları sil
@@ -53,3 +73,13 @@ def ascii_katla(metin: str) -> str:
     yedek eşleştirme (Türkçe karakteri düşmüş okuma) içindir.
     """
     return normalize_et(metin).translate(_ASCII_TABLOSU)
+
+
+def okunamayan_kisim_var_mi(metin: str) -> bool:
+    """Metinde "[okunamıyor]" gibi okunamayan kısım işareti var mı?
+
+    Yapay zeka okuyamadığı kelimenin yerine bu işareti koyar. Böyle bir metinle karar vermek
+    tehlikelidir: kapalı kalan kelime tam da alerjen olabilir (eval E14: kapalı "yumurta").
+    Köşeli parantez içinde "okunam..." geçen her ifade sayılır: [okunamıyor], [okunamayan] vb.
+    """
+    return re.search(r"\[[^\]]*okunam", ascii_katla(metin)) is not None
