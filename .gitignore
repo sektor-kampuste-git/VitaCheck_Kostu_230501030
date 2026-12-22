@@ -23,3 +23,6 @@ Claude outputs/
 
 # Sözlük veritabanı: vitacheck/veritabani.py'den açılışta otomatik üretilir (kaynağı kod)
 data/vitacheck.db
+
+# Kişisel VS Code ayarları (gezginde önbellek klasörlerini gizler); projenin parçası değil
+.vscode/
