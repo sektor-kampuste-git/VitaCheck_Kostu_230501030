@@ -55,3 +55,15 @@ def test_etiket_olmayan_gorselde_uydurma_metin_silinir():
 def test_json_olmayan_cevap_reddedilir():
     with pytest.raises(ValueError):
         cevabi_coz("Bu ürün güvenlidir, rahatça yiyebilirsiniz!")
+
+
+def test_dusunme_ve_aciklama_metni_temizlenir():
+    # Bazı modeller (ör. Qwen) JSON'dan önce <think>...</think> ve açıklama yazar
+    ham = "<think>Etikete bakıyorum...</think>\nİşte sonuç:\n" + _cevap() + "\nUmarım yardımcı olur."
+    assert cevabi_coz(ham).icindekiler_metni == "Şeker, süt tozu"
+
+
+def test_kullanim_alanlari_varsayilan_sifir():
+    # Token sayıları modelin JSON'undan gelmez; etiketi_oku() sonradan doldurur
+    sonuc = cevabi_coz(_cevap())
+    assert sonuc.girdi_token == 0 and sonuc.cikti_token == 0

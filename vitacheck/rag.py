@@ -88,7 +88,10 @@ def gomme_yap(metinler: list[str]) -> list[list[float]]:
     from openai import OpenAI
 
     load_dotenv()
-    istemci = OpenAI(base_url=os.getenv("LLM_BASE_URL"), api_key=os.getenv("LLM_API_KEY"),
+    # Gömme için ayrı adres/anahtar verilebilir (EMBED_*); verilmezse okuma ile aynısı (LLM_*).
+    # Neden? Okuma için Groq'a geçince Groq'ta gömme modeli yok; RAG Gemini'de kalmalı.
+    istemci = OpenAI(base_url=os.getenv("EMBED_BASE_URL") or os.getenv("LLM_BASE_URL"),
+                     api_key=os.getenv("EMBED_API_KEY") or os.getenv("LLM_API_KEY"),
                      max_retries=4, timeout=60)
     model = os.getenv("EMBED_MODEL", "gemini-embedding-001")
     cevap = istemci.embeddings.create(model=model, input=metinler)

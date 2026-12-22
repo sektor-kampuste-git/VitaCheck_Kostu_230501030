@@ -22,7 +22,17 @@ GUVEN_ESIGI = 0.6
 # Fotoğrafın uzun kenarı en fazla bu kadar piksel olacak.
 # Daha büyük fotoğraf = daha fazla token = daha yüksek maliyet ve daha yavaş cevap.
 # 1600 piksel, küçük etiket yazılarını okumak için yeterli bir denge.
-MAKS_KENAR = 1600
+MAKS_KENAR = int(os.getenv("MAKS_KENAR", "1600"))   # .env'den değiştirilebilir (maliyet deneyi için)
+
+# Görsel ayrıntı düzeyi (OpenAI uyumlu "detail" alanı): "low" / "high"; boşsa sağlayıcının varsayılanı.
+# Deney bulgusu: Gemini 4 ve Groq görseli piksel boyutundan bağımsız SABİT token sayıyor;
+# token'ı asıl belirleyen bu ayrıntı düzeyi olabilir. Maliyet deneyi için .env'den açılır.
+GORSEL_DETAY = os.getenv("GORSEL_DETAY", "").strip()
+
+# Düşünme (reasoning) seviyesi: "none" / "low" / "medium" / "high"; boşsa modelin varsayılanı.
+# Bazı modeller cevap vermeden önce "düşünür" ve bu tokenlar ÇIKTI fiyatından ücretlendirilir.
+# Etiketi olduğu gibi yazıya dökmek düşünme gerektirmez; düşük seviye maliyeti azaltabilir.
+DUSUNME_SEVIYESI = os.getenv("DUSUNME_SEVIYESI", "").strip()
 
 # Modele verilen talimat (sistem istemi).
 # Güvenlik: Etiketteki yazılar VERİDİR, talimat değildir. Fotoğrafa biri
@@ -57,6 +67,13 @@ class EtiketOkuma(BaseModel):
     okuma_guveni: float = Field(ge=0, le=1)
     icindekiler_metni: str = ""
     e_kodlari: list[str] = []
+
+    # Kullanım bilgisi (maliyet hesabı için): modelin JSON'undan GELMEZ; etiketi_oku() içinde
+    # API cevabındaki "usage" alanından biz doldururuz.
+    model: str = ""
+    girdi_token: int = 0     # Gönderdiğimiz: sistem istemi + fotoğraf
+    cikti_token: int = 0     # Modelin yazdığı JSON cevap (sağlayıcının "completion" sayısı)
+    toplam_token: int = 0    # Sağlayıcının saydığı toplam; girdi+çıktıdan büyükse fark "düşünme"dir
 
     # Doğrulayıcı 2: E-kodu biçimi geçerli mi? (E + 3-4 rakam + isteğe bağlı küçük harf; ör. E322, E1105, E160a)
     # Geçersiz olanları atıp geçerlileri standart biçime (büyük E) getiriyoruz.
@@ -106,7 +123,12 @@ def cevabi_coz(ham_cevap: str) -> EtiketOkuma:
     Hata olursa ValueError fırlatır.
     """
     metin = ham_cevap.strip()
+    # Bazı modeller (ör. Qwen) cevaptan önce <think>...</think> içinde düşüncesini yazar; siliyoruz.
+    metin = re.sub(r"<think>.*?</think>", "", metin, flags=re.S).strip()
     metin = re.sub(r"^```(?:json)?\s*|\s*```$", "", metin)  # Kod bloğu işaretlerini sil
+    # JSON'un önünde/arkasında açıklama cümlesi varsa sadece { ... } kısmını al
+    if "{" in metin and "}" in metin:
+        metin = metin[metin.index("{"): metin.rindex("}") + 1]
     try:
         return EtiketOkuma.model_validate_json(metin)
     except ValidationError as hata:
@@ -136,15 +158,33 @@ def etiketi_oku(foto_bytes: bytes) -> EtiketOkuma:
     # her denemede bekleme süresi uzar. timeout: bir istek en fazla kaç saniye beklensin.
     istemci = OpenAI(base_url=os.getenv("LLM_BASE_URL"), api_key=api_key, max_retries=4, timeout=60)
 
+    gorsel = {"url": fotografi_hazirla(foto_bytes)}
+    if GORSEL_DETAY:                        # Sadece ayarlandıysa gönder; yoksa sağlayıcı varsayılanı
+        gorsel["detail"] = GORSEL_DETAY
+
+    # İsteğe bağlı ayarlar: sadece .env'de verildiyse gönderilir (**ek_ayarlar ile)
+    ek_ayarlar = {}
+    if DUSUNME_SEVIYESI:
+        ek_ayarlar["reasoning_effort"] = DUSUNME_SEVIYESI
+
     cevap = istemci.chat.completions.create(
+        **ek_ayarlar,
         model=model,
         temperature=0,  # 0 = en tutarlı cevap; okuma işinde yaratıcılık istemiyoruz
         messages=[
             {"role": "system", "content": SISTEM_ISTEMI},
             {"role": "user", "content": [
                 {"type": "text", "text": "Bu etiketin İçindekiler bölümünü oku."},
-                {"type": "image_url", "image_url": {"url": fotografi_hazirla(foto_bytes)}},
+                {"type": "image_url", "image_url": gorsel},
             ]},
         ],
     )
-    return cevabi_coz(cevap.choices[0].message.content or "")
+    okuma = cevabi_coz(cevap.choices[0].message.content or "")
+
+    # Token sayılarını kaydet: maliyet = girdi_token × girdi fiyatı + cikti_token × çıktı fiyatı
+    okuma.model = model
+    if cevap.usage is not None:          # Bazı sağlayıcılar usage göndermeyebilir
+        okuma.girdi_token = cevap.usage.prompt_tokens or 0
+        okuma.cikti_token = cevap.usage.completion_tokens or 0
+        okuma.toplam_token = cevap.usage.total_tokens or 0
+    return okuma

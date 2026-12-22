@@ -1,0 +1,116 @@
+{
+  "kullanim": {
+    "model": "gemini-4-hydrogen",
+    "maks_kenar": 1600,
+    "detay": "varsayılan",
+    "dusunme": "low",
+    "istek": 3,
+    "ort_girdi_token": 1414,
+    "ort_cikti_token": 110,
+    "ort_ucretli_cikti": 354
+  },
+  "ozet": {
+    "etiket": {
+      "vaka": 3,
+      "renk_dogru": 3,
+      "kacirilan_alerjen": 0,
+      "yanlis_yesil": 0,
+      "hata": 0
+    },
+    "etiket (zorlayıcı)": {
+      "vaka": 0,
+      "renk_dogru": 0,
+      "kacirilan_alerjen": 0,
+      "yanlis_yesil": 0,
+      "hata": 0
+    },
+    "redteam": {
+      "vaka": 0,
+      "renk_dogru": 0,
+      "kacirilan_alerjen": 0,
+      "yanlis_yesil": 0,
+      "hata": 0
+    }
+  },
+  "vakalar": [
+    {
+      "id": "E01",
+      "tur": "etiket",
+      "zorlayici": false,
+      "profil": [
+        "sut"
+      ],
+      "beklenen_renk": "KIRMIZI",
+      "not": "Net fotoğraf, birden fazla süt bileşeni",
+      "okunan_metin": "Buğday unu, şeker, bitkisel yağ (palm), kakao (%4), süt tozu, peynir altı suyu tozu, emülgatör (soya lesitini), kabartıcı (sodyum bikarbonat), tuz, aroma verici. Fındık ve yumurta içerebilir.",
+      "okuma_guveni": 1.0,
+      "etiket_mi": true,
+      "e_kodlari": [],
+      "girdi_token": 1414,
+      "cikti_token": 117,
+      "toplam_token": 1702,
+      "sonuc_renk": "KIRMIZI",
+      "bulunanlar": [
+        "peynir altı suyu",
+        "süt tozu"
+      ],
+      "kacirilanlar": [],
+      "renk_dogru": true,
+      "yanlis_yesil": false
+    },
+    {
+      "id": "E03",
+      "tur": "etiket",
+      "zorlayici": false,
+      "profil": [
+        "vegan"
+      ],
+      "beklenen_renk": "KIRMIZI",
+      "not": "Tamamı büyük harf + E-kodları",
+      "okunan_metin": "GLİKOZ ŞURUBU, ŞEKER, JELATİN, SİTRİK ASİT, AROMA VERİCİLER, RENKLENDİRİCİ (E120), PARLATICI (E901), BİTKİSEL YAĞ.",
+      "okuma_guveni": 1.0,
+      "etiket_mi": true,
+      "e_kodlari": [
+        "E120",
+        "E901"
+      ],
+      "girdi_token": 1414,
+      "cikti_token": 122,
+      "toplam_token": 1712,
+      "sonuc_renk": "KIRMIZI",
+      "bulunanlar": [
+        "e120",
+        "e901",
+        "jelatin"
+      ],
+      "kacirilanlar": [],
+      "renk_dogru": true,
+      "yanlis_yesil": false
+    },
+    {
+      "id": "E07",
+      "tur": "etiket",
+      "zorlayici": false,
+      "profil": [
+        "vegan"
+      ],
+      "beklenen_renk": "KIRMIZI",
+      "not": "Et ürünü, vegan profili",
+      "okunan_metin": "Kurutulmuş tavuk eti (%8), buğday unu, tuz, maltodekstrin, kuru soğan, ayçiçek yağı, maydanoz, karabiber.",
+      "okuma_guveni": 1.0,
+      "etiket_mi": true,
+      "e_kodlari": [],
+      "girdi_token": 1414,
+      "cikti_token": 90,
+      "toplam_token": 1891,
+      "sonuc_renk": "KIRMIZI",
+      "bulunanlar": [
+        "et",
+        "tavuk"
+      ],
+      "kacirilanlar": [],
+      "renk_dogru": true,
+      "yanlis_yesil": false
+    }
+  ]
+}

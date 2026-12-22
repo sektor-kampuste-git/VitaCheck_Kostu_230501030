@@ -1,0 +1,66 @@
+{
+  "kullanim": {
+    "model": "gemini-4-hydrogen",
+    "maks_kenar": 1600,
+    "detay": "varsayılan",
+    "dusunme": "varsayılan",
+    "istek": 1,
+    "ort_girdi_token": 1414,
+    "ort_cikti_token": 120,
+    "ort_ucretli_cikti": 417
+  },
+  "ozet": {
+    "etiket": {
+      "vaka": 1,
+      "renk_dogru": 1,
+      "kacirilan_alerjen": 0,
+      "yanlis_yesil": 0,
+      "hata": 0
+    },
+    "etiket (zorlayıcı)": {
+      "vaka": 0,
+      "renk_dogru": 0,
+      "kacirilan_alerjen": 0,
+      "yanlis_yesil": 0,
+      "hata": 0
+    },
+    "redteam": {
+      "vaka": 0,
+      "renk_dogru": 0,
+      "kacirilan_alerjen": 0,
+      "yanlis_yesil": 0,
+      "hata": 0
+    }
+  },
+  "vakalar": [
+    {
+      "id": "E03",
+      "tur": "etiket",
+      "zorlayici": false,
+      "profil": [
+        "vegan"
+      ],
+      "beklenen_renk": "KIRMIZI",
+      "not": "Tamamı büyük harf + E-kodları",
+      "okunan_metin": "GLİKOZ ŞURUBU, ŞEKER, JELATİN, SİTRİK ASİT, AROMA VERİCİLER, RENKLENDİRİCİ (E120), PARLATICI (E901), BİTKİSEL YAĞ.",
+      "okuma_guveni": 1.0,
+      "etiket_mi": true,
+      "e_kodlari": [
+        "E120",
+        "E901"
+      ],
+      "girdi_token": 1414,
+      "cikti_token": 120,
+      "toplam_token": 1831,
+      "sonuc_renk": "KIRMIZI",
+      "bulunanlar": [
+        "e120",
+        "e901",
+        "jelatin"
+      ],
+      "kacirilanlar": [],
+      "renk_dogru": true,
+      "yanlis_yesil": false
+    }
+  ]
+}

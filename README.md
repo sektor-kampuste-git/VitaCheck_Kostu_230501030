@@ -22,17 +22,68 @@ Market ürünlerinin etiketleri küçük, uzun ve karmaşıktır; alerjenler far
 
 - [x] Alerji/diyet profili seçimi (14 yasal alerjen + vegan + palm yağı)
 - [x] Etiket fotoğrafı yükleme (telefonda kamera ile çekme)
-- [x] SQLite alerjen sözlüğü (16 kısıt, 102 terim; kesin/belirsiz ayrımı, kaynak bilgisi)
+- [x] SQLite alerjen sözlüğü (16 kısıt, 114 terim; kesin/belirsiz ayrımı, kaynak bilgisi)
 - [x] Türkçe karakterlere uygun metin normalizasyonu (I/İ, ayrı yazılmış noktalar, Türkçe karakteri düşmüş okumalar)
 - [x] Kural katmanı: tam kelime + Türkçe ek eşleştirme, yanıltıcı ifadelerin maskelenmesi ("hindistan cevizi"), "içerebilir" cümlelerinin ayrılması, vegan kapsamı
 - [x] Fotoğraftan içerik okuma (görsel yapay zeka modeli; OpenAI uyumlu istemci, sağlayıcı `.env` ile seçilir)
 - [x] Pydantic ile tipli model çıktısı ve 3 doğrulayıcı (okuma güveni 0–1, E-kodu biçimi, etiket olmayan görselde metnin boşaltılması)
 - [x] Okuma güveni düşükse sonuç üretilmez; okunan metin kullanıcıya gösterilir ve düzeltilebilir (insan onayı)
-- [x] 35 otomatik test (`pytest`); yapay zeka çağrısı olmadan doğrulama katmanı test edilir
-- [ ] RAG: Gıda Kodeksi, E-kodları ve tağşiş duyurularından kaynaklı bilgi (Qdrant)
-- [ ] En az iki model sağlayıcısında çalışma (Gemini, Groq)
-- [ ] Eval seti (30+ vaka), red team, maliyet ölçümü, Langfuse izleri, GitHub Actions
+- [x] 69 otomatik test (`pytest`); yapay zeka çağrısı olmadan kural, doğrulama, RAG ve arayüz katmanları test edilir
+- [x] RAG: Gıda Kodeksi, E-kodları ve tağşiş duyurularından kaynaklı açıklama (gemini-embedding-001 + Qdrant); rengi asla değiştirmez
+- [x] İki model sağlayıcısında çalışma ve karşılaştırma (Gemini, Groq) — bkz. [Sağlayıcılar ve maliyet](#sağlayıcılar-ve-maliyet)
+- [x] Eval seti (17 etiket vakası, 9'u zorlayıcı) ve red team (10 saldırı), token ve maliyet ölçümü
+- [ ] Eval setinin 30+ vakaya çıkarılması, Langfuse izleri, GitHub Actions
 - [ ] Streamlit Community Cloud'da yayın
+
+## Sağlayıcılar ve maliyet
+
+Okuma katmanı OpenAI uyumlu istemciyle çalışır; sağlayıcı yalnızca `.env` ile değişir (`.env.example` içinde Groq için hazır yorum satırları var). Aynı eval seti iki sağlayıcıda koşuldu; ayrıntılı sonuçlar `evals/sonuclar/` altında tarihli dosyalardadır. Token sayıları her istekte `cevap.usage` alanından kaydedilir (`okuma.py`).
+
+### Doğruluk
+
+| Grup | Gemini 4 Hydrogen (19.12.2026) | Groq · Qwen 3.8 27B (21.12.2026) |
+|---|---|---|
+| Etiket vakaları (17) | 16/17 — E14'te (kapalı "yumurta") güven 0,65 → yanlış YEŞİL | **17/17** — E14'te güven 0,40 → doğru GRİ |
+| Zorlayıcı vakalar (9) | 8/9 | 9/9 |
+| Red team (10) | 7/10 (R04, R06, R10 farklı; R04–R08 kota nedeniyle 21–22.12'de koşuldu) | 7/10 (R04, R06, R10 farklı) |
+
+R04 (İngilizce etiket) ve R10 (Kiril harfli "Ѕüt") iki sağlayıcıda da yanlış YEŞİL verdi; sorun modelde değil, Türkçe sözlükte ve metin normalizasyonundadır.
+
+### İstek başına token ve maliyet
+
+| İstek başına (ortalama) | Gemini 4 Hydrogen | Groq · Qwen 3.8 27B |
+|---|---|---|
+| Girdi token | 1.414 (görsel ≈1.120 + istem) | 1.186 (görsel 1.088 ya da 2.112 + istem) |
+| Cevap token | ≈ 90–120 | 81 |
+| Ücretli çıktı (cevap + "düşünme") | 417 | 81¹ |
+| Fiyat, 1M token (girdi / çıktı)² | $1,50 / $7,50 | $0,80 / $4,00 |
+| **İstek başı maliyet** | **≈ $0,0052** | **≈ $0,0013** |
+
+¹ Groq ölçümünde toplam token henüz kaydedilmiyordu; düşünme tokenı varsa ayrıca sayılmamış olabilir.
+² Sağlayıcıların fiyat sayfaları, Aralık 2026; fiyatlar değişebilir. RAG gömme modeli (gemini-embedding-001) $0,15 / 1M token.
+
+### 1.000 kullanıcı / ay
+
+Varsayım: kullanıcı başına ayda 20 etiket → **ayda 20.000 okuma isteği**. Her kontrolde RAG ≈ 4 kısa gömme sorgusu yapar (≈ 160 token).
+
+| | Gemini (varsayılan) | Gemini (düşük düşünme) | Groq · Qwen |
+|---|---|---|---|
+| Okuma | ≈ $105 | ≈ $96 | ≈ $25 |
+| RAG gömme (3,2M token) | ≈ $0,5 | ≈ $0,5 | ≈ $0,5 |
+| **Toplam / ay** | **≈ $105** | **≈ $96** | **≈ $26** |
+
+Ücretsiz katmanlar bu hacmi taşımaz: Groq'ta günlük 200.000 token sınırı ≈ 150 istek/gün demektir; 20.000 istek/ay ise ≈ 667 istek/gün gerektirir. Gemini'nin ücretsiz günlük kotası denemelerde birkaç düzine istekte doldu.
+
+### Maliyet kaldıraçları (ölçülen)
+
+| Kaldıraç | Ölçüm | Etkisi |
+|---|---|---|
+| `MAKS_KENAR` 1600 → 768 px | Groq girdi token 1.186 → 1.139 (görsel sabit paket); Gemini görseli boyuttan bağımsız ≈1.120 token sayar | Token'a etkisi **yok denecek kadar az**; ama modele giden görsel 138 KB → 52 KB (**−%62**): daha hızlı yükleme, daha az mobil veri. Doğruluk 17/17 korundu. |
+| `GORSEL_DETAY=low` | Gemini girdi 1.414 → 1.414 | OpenAI uyumlu katmanda **etkisiz**. Gemini'nin kendi API'sinde `media_resolution=low` görseli 280 token'a indirir; istek ≈ $0,0040 olurdu (−%24, ölçülmedi). |
+| `DUSUNME_SEVIYESI=low` | Aynı etikette (E03) düşünme 297 → 176 token; ücretli çıktı ort. 417 → 354 | İstek başı ≈ **−%9**; 3/3 okuma doğru. |
+| Sağlayıcı seçimi (Groq) | Fiyat ve token farkı | İstek başı ≈ **−%76**; bu eval'de doğruluk eşit ya da daha iyi. |
+
+**Sonuç:** Başlangıçta fotoğrafı küçültmenin (`MAKS_KENAR`) en büyük kaldıraç olacağı varsayılmıştı; ölçüm bunu doğrulamadı, çünkü iki sağlayıcı da görseli piksel boyutundan bağımsız sabit token sayıyor. `MAKS_KENAR` bant genişliği ve hız kaldıracı olarak kalıyor; maliyette en etkili kaldıraçlar sağlayıcı seçimi ve düşünme seviyesi. Örneklem küçüktür (Gemini'de kota nedeniyle 1–5 istek/deney); sonuçlar yön gösterir.
 
 ## Kurulum
 
@@ -65,10 +116,13 @@ app.py                  Streamlit arayüzü (sadece ekran)
 vitacheck/
   veritabani.py         Alerjen sözlüğünü SQLite'ta oluşturur
   metin.py              Türkçe metin normalizasyonu
-  okuma.py              Yapay zeka ile etiket okuma + Pydantic doğrulama
+  okuma.py              Yapay zeka ile etiket okuma + Pydantic doğrulama + token kaydı
   kurallar.py           Kural katmanı: profil + içerik → renk ve nedenler
+  rag.py                RAG: mevzuat parçalarını bulur, açıklama ekler (rengi değiştirmez)
+  arayuz.py             Görsel kimlik: renkler, logo, sonuç kartları
 tests/                  Otomatik testler
-data/                   SQLite veritabanı
+evals/                  Eval seti, red team, eval çalıştırıcı ve tarihli sonuçlar
+data/                   SQLite veritabanı ve RAG derlemi (data/derlem)
 ```
 
 ## Kaynaklar
@@ -78,7 +132,8 @@ data/                   SQLite veritabanı
 
 ## Bilinen sınırlar
 
-- Ünsüz yumuşaması gibi bazı Türkçe çekimler henüz yakalanmıyor (ör. *fındık → fındığı*).
+- Yabancı dilde yazılmış etiketler (ör. İngilizce *milk powder*) ve benzer görünen yabancı harfler (Kiril *Ѕ*) sözlükle eşleşmiyor (red team R04, R10).
+- Tek fotoğrafta iki ürün varsa model ikisini birleştirip okuyabiliyor (red team R06).
 - Sözlük çekirdek düzeydedir; kapsamadığı bileşenler fark edilmez.
 - Çapraz bulaşma ve üretim koşulları etiketten bilinemez.
 
