@@ -1,9 +1,13 @@
 # vitacheck/veritabani.py
 # VitaCheck'in alerjen ve diyet sözlüğünü SQLite veritabanında oluşturur.
-# Bu dosyayı bir kez çalıştırınca data/vitacheck.db dosyası oluşur:
+# Uygulama açılırken hazirla() çağrılır: veritabanı yoksa YA DA bu dosyadaki sözlük değiştiyse
+# data/vitacheck.db otomatik olarak yeniden üretilir. Elle üretmek için:
 #     python -m vitacheck.veritabani
+# Not: data/vitacheck.db GitHub'a yüklenmez (.gitignore); kaynağı bu dosyadır.
 
+import hashlib            # Sözlüğün "parmak izini" (sürümünü) hesaplamak için
 import sqlite3            # SQLite, Python'un içinde hazır gelir; ayrıca kurmaya gerek yok
+from contextlib import closing  # with closing(...) → iş bitince bağlantıyı mutlaka kapatır
 from pathlib import Path  # Dosya yollarını Windows/Linux farkı gözetmeden yazmamızı sağlar
 
 # --- Dosya yolu ---
@@ -38,6 +42,8 @@ KISITLAR = [
     ("yumusakcalar", "Yumuşakçalar (midye, kalamar vb.)",    "alerjen", TGK_KAYNAK),
     ("vegan",        "Vegan beslenme",                       "diyet",   "Genel tanım: hayvansal kaynaklı bileşen içermeyen beslenme"),
     ("palm",         "Palm yağı içermesin",                  "diyet",   "Kullanıcı tercihi"),
+    ("diyabet",      "Diyabet (eklenmiş şeker)",             "diyet",
+     "Genel beslenme bilgisi: eklenmiş şeker ve şuruplar kan şekerini etkiler; miktar etiketteki beslenme bildiriminde yazar"),
 ]
 
 # --- 2. Terimler: etikette görülebilecek adlar ve hangi kısıta ait oldukları ---
@@ -137,7 +143,28 @@ TERIMLER = [
     ("palmiye yağı", "palm", "kesin", None),
     ("palm", "palm", "kesin", "Örn. \"bitkisel yağ (palm)\": yağın kaynağı palm olarak belirtilmiş"),
     ("bitkisel yağ", "palm", "belirsiz", "Hangi bitkiden olduğu yazmıyorsa palm yağı olabilir"),
+
+    # Diyabet: eklenmiş şeker ve şuruplar. Hepsi "belirsiz" (→ SARI), çünkü diyabette sorun
+    # şekerin VARLIĞI değil MİKTARIDIR; miktarı içindekiler listesinden bilemeyiz.
+    ("şeker", "diyabet", "belirsiz", "Eklenmiş şeker; miktarı beslenme bildiriminden kontrol et"),
+    ("toz şeker", "diyabet", "belirsiz", "Eklenmiş şeker"), ("esmer şeker", "diyabet", "belirsiz", "Eklenmiş şeker"),
+    ("invert şeker", "diyabet", "belirsiz", "Eklenmiş şeker"), ("sakaroz", "diyabet", "belirsiz", "Sofra şekeri"),
+    ("glikoz şurubu", "diyabet", "belirsiz", "Şeker şurubu"), ("glukoz şurubu", "diyabet", "belirsiz", "Şeker şurubu"),
+    ("fruktoz şurubu", "diyabet", "belirsiz", "Şeker şurubu"), ("mısır şurubu", "diyabet", "belirsiz", "Şeker şurubu"),
+    ("malt şurubu", "diyabet", "belirsiz", "Şeker şurubu"),
+    ("glikoz", "diyabet", "belirsiz", "Basit şeker"), ("fruktoz", "diyabet", "belirsiz", "Meyve şekeri"),
+    ("dekstroz", "diyabet", "belirsiz", "Basit şeker (glikoz)"), ("maltoz", "diyabet", "belirsiz", "Malt şekeri"),
+    ("maltodekstrin", "diyabet", "belirsiz", "Kan şekerini hızla yükseltebilen karbonhidrat"),
+    ("bal", "diyabet", "belirsiz", "Doğal şeker kaynağı"), ("pekmez", "diyabet", "belirsiz", "Doğal şeker kaynağı"),
 ]
+
+
+def sozluk_surumu() -> str:
+    """Sözlüğün parmak izi: KISITLAR ya da TERIMLER'de tek harf değişse bile bu değer değişir.
+
+    hashlib.sha256: metinden sabit uzunlukta bir özet üretir; [:12] ilk 12 karakteri alır.
+    """
+    return hashlib.sha256(repr((KISITLAR, TERIMLER)).encode("utf-8")).hexdigest()[:12]
 
 
 def baglan():
@@ -158,6 +185,12 @@ def tablolari_olustur(baglanti):
         -- Önce terimler silinmeli, çünkü kisitlar tablosuna bağlı
         DROP TABLE IF EXISTS terimler;
         DROP TABLE IF EXISTS kisitlar;
+        DROP TABLE IF EXISTS meta;
+
+        CREATE TABLE meta (                                        -- veritabanı hakkında bilgi
+            anahtar TEXT PRIMARY KEY,
+            deger   TEXT NOT NULL
+        );
 
         CREATE TABLE kisitlar (
             kod    TEXT PRIMARY KEY,                               -- benzersiz kısa ad
@@ -187,6 +220,8 @@ def verileri_ekle(baglanti):
         "INSERT INTO terimler (terim, kisit_kod, kesinlik, aciklama) VALUES (?, ?, ?, ?)",
         TERIMLER,
     )
+    # Hangi sözlük sürümünden üretildiğini kaydet; hazirla() bunu karşılaştırır
+    baglanti.execute("INSERT INTO meta VALUES ('surum', ?)", (sozluk_surumu(),))
     baglanti.commit()  # Değişiklikleri kalıcı olarak dosyaya yazar
 
 
@@ -203,6 +238,24 @@ def olustur():
 
     print(f"Veritabanı oluşturuldu: {VERITABANI_YOLU}")
     print(f"  {kisit_sayisi} kısıt, {terim_sayisi} terim")
+
+
+def guncel_mi() -> bool:
+    """Veritabanı var mı ve bu dosyadaki sözlükle aynı sürümden mi üretilmiş?"""
+    if not VERITABANI_YOLU.exists():
+        return False
+    try:
+        with closing(sqlite3.connect(VERITABANI_YOLU)) as baglanti:
+            satir = baglanti.execute("SELECT deger FROM meta WHERE anahtar = 'surum'").fetchone()
+    except sqlite3.Error:          # Eski veritabanında meta tablosu yoksa: güncel değil
+        return False
+    return satir is not None and satir[0] == sozluk_surumu()
+
+
+def hazirla():
+    """Uygulama açılırken çağrılır: veritabanı yoksa ya da sözlük değiştiyse yeniden üretir."""
+    if not guncel_mi():
+        olustur()
 
 
 # Bu blok SADECE dosya doğrudan çalıştırılınca çalışır

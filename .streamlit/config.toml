@@ -25,3 +25,6 @@ toolbarMode = "minimal"    # Sağ üstteki geliştirici menüsünü sadeleştiri
 
 [browser]
 gatherUsageStats = false   # Streamlit'e kullanım istatistiği gönderme (gizlilik)
+
+[server]
+maxUploadSize = 10         # MB: en büyük fotoğraf boyutu (vitacheck/okuma.py → MAKS_DOSYA_MB ile aynı)

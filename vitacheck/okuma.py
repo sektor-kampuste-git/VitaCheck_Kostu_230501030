@@ -11,13 +11,18 @@ import json
 import os
 import re
 
-from PIL import Image
+from PIL import Image, ImageOps, UnidentifiedImageError
 from pydantic import BaseModel, Field, ValidationError, field_validator, model_validator
 
 # --- Ayarlar ---
 
 # Okuma güveni bu değerin altındaysa sonuç üretmiyoruz (GRİ), kullanıcıdan yeni fotoğraf istiyoruz.
 GUVEN_ESIGI = 0.6
+
+# Yüklenebilecek en büyük fotoğraf (MB). Telefon fotoğrafları genelde 2-8 MB'tır.
+# Daha büyük dosyalar hem yavaş hem de "dekompresyon bombası" gibi kötüye kullanıma açık.
+# Aynı sınır arayüzde de var: .streamlit/config.toml → maxUploadSize
+MAKS_DOSYA_MB = 10
 
 # Fotoğrafın uzun kenarı en fazla bu kadar piksel olacak.
 # Daha büyük fotoğraf = daha fazla token = daha yüksek maliyet ve daha yavaş cevap.
@@ -76,6 +81,10 @@ def saglayici_adi() -> str:
 # Model bazen yanlış tip, eksik alan ya da saçma değer döndürebilir.
 # Pydantic bunları yakalar; hatalı cevap uygulamaya sızmaz.
 
+class FotografHatasi(ValueError):
+    """Fotoğraf okunamadığında ya da çok büyük olduğunda fırlatılır; mesajı kullanıcıya gösterilir."""
+
+
 class EtiketOkuma(BaseModel):
     etiket_mi: bool
     # Doğrulayıcı 1: Field(ge=0, le=1) → okuma güveni 0 ile 1 arasında olmak ZORUNDA
@@ -120,8 +129,16 @@ class EtiketOkuma(BaseModel):
 # --- Yardımcı fonksiyonlar ---
 
 def fotografi_hazirla(foto_bytes: bytes) -> str:
-    """Fotoğrafı küçültür, JPEG'e çevirir ve modele gönderilecek data URL'yi döndürür."""
-    resim = Image.open(io.BytesIO(foto_bytes))
+    """Fotoğrafı düzeltir, küçültür, JPEG'e çevirir ve modele gönderilecek data URL'yi döndürür."""
+    if len(foto_bytes) > MAKS_DOSYA_MB * 1024 * 1024:
+        raise FotografHatasi(f"Fotoğraf çok büyük (en fazla {MAKS_DOSYA_MB} MB).")
+    try:
+        resim = Image.open(io.BytesIO(foto_bytes))
+        # Telefonlar fotoğrafı çoğu zaman yan kaydeder ve "doğru yön"ü EXIF bilgisine yazar.
+        # exif_transpose bu bilgiye göre fotoğrafı gerçekten döndürür; model yazıyı düz görür.
+        resim = ImageOps.exif_transpose(resim)
+    except (UnidentifiedImageError, OSError) as hata:
+        raise FotografHatasi("Fotoğraf açılamadı; JPG, PNG ya da WEBP bir fotoğraf seç.") from hata
     resim = resim.convert("RGB")                   # PNG'deki saydamlık vb. JPEG'de olmaz
     resim.thumbnail((MAKS_KENAR, MAKS_KENAR))      # En-boy oranını koruyarak küçültür
     tampon = io.BytesIO()
@@ -148,6 +165,37 @@ def cevabi_coz(ham_cevap: str) -> EtiketOkuma:
         return EtiketOkuma.model_validate_json(metin)
     except ValidationError as hata:
         raise ValueError(f"Model cevabı beklenen biçimde değil: {hata}") from hata
+
+
+def hata_mesaji(hata: Exception) -> str:
+    """Okuma sırasında oluşan hatayı kullanıcıya gösterilecek sade bir Türkçe mesaja çevirir.
+
+    Hata türünü metinde "429" gibi sayılar arayarak değil, openai kütüphanesinin HATA SINIFLARIYLA
+    buluyoruz: daha güvenilir (mesaj metni sağlayıcıya göre değişebilir) ve test edilebilir.
+    isinstance(hata, X): "hata, X türünde (ya da X'in alt türünde) mi?"
+    """
+    import openai
+
+    if isinstance(hata, FotografHatasi):
+        return str(hata)
+    if isinstance(hata, openai.RateLimitError):                          # 429
+        return "İstek sınırına ulaşıldı (429). Bir dakika bekleyip tekrar dene."
+    if isinstance(hata, (openai.AuthenticationError, openai.PermissionDeniedError)):  # 401, 403
+        return "API anahtarı geçersiz ya da yetkisiz. .env dosyasındaki LLM_API_KEY değerini kontrol et."
+    if isinstance(hata, openai.NotFoundError):                           # 404
+        return "Model bulunamadı (404). .env dosyasındaki LLM_MODEL değerini kontrol et."
+    if isinstance(hata, openai.InternalServerError):                     # 500, 503 ...
+        return ("Yapay zeka servisi şu an yoğun ya da hata verdi. Biraz sonra tekrar dene; "
+                "bu sırada içindekiler metnini aşağıya elle yazabilirsin.")
+    if isinstance(hata, openai.APIConnectionError):                      # internet yok, zaman aşımı
+        return "Yapay zeka servisine bağlanılamadı. İnternet bağlantını kontrol edip tekrar dene."
+    if isinstance(hata, openai.BadRequestError):                         # 400
+        return "Servis isteği reddetti. Fotoğrafı farklı bir biçimde ya da daha küçük boyutta dene."
+    if isinstance(hata, RuntimeError):                                   # .env eksik (etiketi_oku)
+        return str(hata)
+    if isinstance(hata, ValueError):                                     # model cevabı şemaya uymadı
+        return "Yapay zekanın cevabı beklenen biçimde değildi. Tekrar dene ya da metni elle yaz."
+    return "Etiket şu an okunamadı. İçindekiler metnini aşağıya elle yazabilirsin."
 
 
 # --- Ana fonksiyon ---

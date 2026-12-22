@@ -9,6 +9,7 @@ Gıda alerjisi, çölyak hastalığı ya da vegan / palm yağsız gibi beslenme 
 | **Elif, 24** | Çölyak hastası | "Buğday unu", "arpa malt özü" gibi gizli gluten kaynaklarını kaçırmamak |
 | **Mert, 8 yaşında çocuğu olan bir baba** | Çocuğunda fındık ve süt alerjisi var | "Fındık içerebilir" gibi iz uyarılarını da görmek |
 | **Zeynep, 31** | Vegan | Jelatin, karmin (E120), balmumu (E901) gibi hayvansal bileşenleri tanımak |
+| **Ayşe, 58** | Tip 2 diyabet | Glikoz şurubu, dekstroz gibi "şeker" diye yazılmayan eklenmiş şekerleri fark etmek (miktar için beslenme tablosuna bakar) |
 
 ## Sorun
 
@@ -16,7 +17,7 @@ Etiketler küçük, uzun ve teknik yazılır. Aynı alerjen farklı adlarla geç
 
 ## Akış
 
-1. **Profil seçimi:** Kullanıcı kaçınması gereken maddeleri seçer (14 yasal alerjen + vegan + palm yağı). Profil sadece tarayıcı sekmesi açıkken tutulur.
+1. **Profil seçimi:** Kullanıcı kaçınması gereken maddeleri seçer (14 yasal alerjen + vegan + palm yağı + diyabet). Profil sadece tarayıcı sekmesi açıkken tutulur.
 2. **Fotoğraf:** Telefonda ürünün "İçindekiler" bölümünün fotoğrafını çeker. Fotoğrafın yurt dışındaki bir yapay zeka sağlayıcısına gideceği yazılır; kullanıcı kabul eder.
 3. **Okuma (yapay zeka):** Model yalnızca içindekiler yazısını metne döker ve ne kadar emin olduğunu (okuma güveni) bildirir. Karar vermez.
 4. **İnsan onayı:** Okunan metin kullanıcıya gösterilir; kullanıcı etiketle karşılaştırır, gerekirse düzeltir ve "karşılaştırdım" kutusunu işaretler.

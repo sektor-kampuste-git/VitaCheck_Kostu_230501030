@@ -8,7 +8,7 @@ import streamlit as st
 
 from vitacheck import arayuz, rag
 from vitacheck.kurallar import Sonuc, kisitlari_yukle, kontrol_et, terimleri_yukle
-from vitacheck.okuma import etiketi_oku, saglayici_adi
+from vitacheck.okuma import etiketi_oku, hata_mesaji, saglayici_adi
 
 # Sekme ikonu: logodan üretilmiş PNG (emoji yerine ürüne özgü ikon)
 st.set_page_config(page_title="VitaCheck", page_icon=str(Path(__file__).parent / "assets" / "favicon.png"))
@@ -108,7 +108,7 @@ def fotografi_oku():
     try:
         okuma = etiketi_oku(foto.getvalue())   # getvalue(): yüklenen dosyanın ham baytları
     except Exception as hata:                   # Ağ hatası, anahtar eksik, model cevabı bozuk vb.
-        st.session_state["okuma_hatasi"] = str(hata)
+        st.session_state["okuma_hatasi"] = hata   # Hata NESNESİNİ saklıyoruz; türüne göre mesaj seçilecek
         return
     st.session_state["okuma"] = okuma
     # Metni kutuya SADECE güvenilir okumada yaz; bulanık okumanın metni kullanıcıyı yanıltabilir.
@@ -124,23 +124,13 @@ if foto is not None:
     if not aktarim_onayi:
         st.caption("Okuma için yukarıdaki aktarım onayını işaretle ya da içindekiler metnini aşağıya elle yaz.")
 
-    # Okuma sırasında hata olduysa kullanıcıya sade bir mesaj, ayrıntıyı açılır kutuda göster
+    # Okuma sırasında hata olduysa kullanıcıya sade bir mesaj, ayrıntıyı açılır kutuda göster.
+    # hata_mesaji(): hatanın TÜRÜNE (openai.RateLimitError vb.) göre Türkçe mesaj seçer (okuma.py).
     hata = st.session_state.get("okuma_hatasi")
     if hata:
-        # Sık görülen HTTP hata kodlarını anlaşılır mesaja çeviriyoruz
-        if "503" in hata or "overloaded" in hata.lower():
-            st.error("Yapay zeka servisi şu an çok yoğun (503). Biraz sonra tekrar dene; "
-                     "bu sırada içindekiler metnini aşağıya elle yazabilirsin.")
-        elif "429" in hata:
-            st.error("İstek sınırına ulaşıldı (429). Bir dakika bekleyip tekrar dene.")
-        elif "401" in hata or "403" in hata or "API key" in hata:
-            st.error("API anahtarı geçersiz ya da yetkisiz. .env dosyasındaki LLM_API_KEY değerini kontrol et.")
-        elif "404" in hata:
-            st.error("Model bulunamadı (404). .env dosyasındaki LLM_MODEL değerini kontrol et.")
-        else:
-            st.error("Etiket şu an okunamadı. İçindekiler metnini aşağıya elle yazabilirsin.")
+        st.error(hata_mesaji(hata))
         with st.expander("Teknik ayrıntı"):
-            st.code(hata)
+            st.code(f"{type(hata).__name__}: {hata}")
 
     # Okuma yapıldıysa güven durumunu göster
     okuma = st.session_state.get("okuma")

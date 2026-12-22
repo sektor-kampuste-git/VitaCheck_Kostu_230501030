@@ -20,3 +20,6 @@ data/qdrant/
 
 # Claude uygulamasının gönderdiği dosyalar (projenin parçası değil)
 Claude outputs/
+
+# Sözlük veritabanı: vitacheck/veritabani.py'den açılışta otomatik üretilir (kaynağı kod)
+data/vitacheck.db

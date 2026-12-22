@@ -62,6 +62,12 @@ TERIMLER = terimleri_yukle()
     ("Sığır eti, baharat", ["vegan"], "KIRMIZI"),
     ("Domuz yağı", ["vegan"], "KIRMIZI"),
     ("Etiket bilgisi: şeker, tuz", ["vegan"], "YESIL"),          # "etiket" içindeki "et" eşleşmemeli
+    # Diyabet: eklenmiş şeker hiçbir zaman KIRMIZI değil, SARI (miktar bilinmiyor)
+    ("Glikoz şurubu, kakao, tuz", ["diyabet"], "SARI"),
+    ("Şekerli bisküvi", ["diyabet"], "SARI"),                    # şeker + "li" eki
+    ("Şeker, süt tozu", ["diyabet"], "SARI"),
+    ("Şeker ilavesiz. Yulaf, tuz", ["diyabet"], "YESIL"),        # "şeker ilavesiz" maskeleniyor
+    ("Yulaf, tuz, tatlandırıcı (sukraloz)", ["diyabet"], "YESIL"),
     # Metin yok → GRİ
     ("", ["sut"], "GRI"),
 ])
@@ -88,3 +94,9 @@ def test_e_kodlari_karara_girer():
     # Metinde E-kodu yazmasa da yapay zekanın ayrıca okuduğu kod karara katılır
     sonuc = kontrol_et("Şeker, koruyucu", ["sulfit"], TERIMLER, e_kodlari=["E220"])
     assert sonuc.renk == "KIRMIZI"    
+
+
+def test_diyabet_mesaji_miktara_yonlendirir():
+    sonuc = kontrol_et("Şeker, kakao", ["diyabet"], TERIMLER)
+    assert sonuc.renk == "SARI"
+    assert "beslenme bildirimi" in sonuc.mesaj

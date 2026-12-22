@@ -10,7 +10,7 @@ import re
 from dataclasses import dataclass, field  # Basit veri kutuları tanımlamak için (Python'da hazır)
 
 from vitacheck.metin import ascii_katla
-from vitacheck.veritabani import VERITABANI_YOLU, baglan, olustur
+from vitacheck.veritabani import baglan, hazirla
 
 # --- Ayarlar ---
 
@@ -26,6 +26,7 @@ GUVENLI_IFADELER = [
     "pirinç unu", "mısır unu", "nohut unu", "patates unu", "karabuğday unu",  # glutensiz unlar
     "kakao yağı",         # süt ürünü değildir
     "ayçiçek lesitini",   # lesitinin kaynağı ayçiçeği olarak belirtilmiş: soya/yumurta değil
+    "şeker ilavesiz", "ilave şeker içermez", "şeker içermez",  # şeker İÇERMEDİĞİNİ söyleyen ifadeler
 ]
 
 # "İz miktarda ... içerebilir" gibi cümleleri bulmak için anahtar kelimeler.
@@ -79,8 +80,7 @@ def terimleri_yukle() -> list[Terim]:
 
     Veritabanı dosyası yoksa önce oluşturur (Streamlit Cloud'da ilk açılışta işe yarar).
     """
-    if not VERITABANI_YOLU.exists():
-        olustur()
+    hazirla()   # Yoksa ya da sözlük değiştiyse veritabanını yeniden üretir
     baglanti = baglan()
     satirlar = baglanti.execute("""
         SELECT t.terim, t.kisit_kod, k.ad AS kisit_ad, t.kesinlik, t.aciklama, k.kaynak
@@ -94,8 +94,7 @@ def terimleri_yukle() -> list[Terim]:
 
 def kisitlari_yukle() -> list[tuple[str, str]]:
     """Profil ekranında gösterilecek (kod, ad) çiftlerini döndürür."""
-    if not VERITABANI_YOLU.exists():
-        olustur()
+    hazirla()   # Yoksa ya da sözlük değiştiyse veritabanını yeniden üretir
     baglanti = baglan()
     satirlar = baglanti.execute("SELECT kod, ad FROM kisitlar ORDER BY tur, ad").fetchall()
     baglanti.close()
@@ -227,9 +226,16 @@ def kontrol_et(icerik_metni: str, profil: list[str], terimler: list[Terim],e_kod
     #     (Kesin bulgu varsa yukarıda zaten KIRMIZI döndük; KIRMIZI her zaman önce gelir.)
     if belirsizler or iz_bulgulari:
         parcalar = []  # Mesajı parça parça kuruyoruz; iki durum aynı anda da olabilir.
-        if belirsizler:
-            adlar = ", ".join(sorted({b.terim.terim for b in belirsizler}))
+        # Diyabet bulguları ayrı mesaj alır: sorun kaynak değil, şekerin MİKTARIDIR.
+        sekerler = [b for b in belirsizler if b.terim.kisit_kod == "diyabet"]
+        digerleri = [b for b in belirsizler if b.terim.kisit_kod != "diyabet"]
+        if digerleri:
+            adlar = ", ".join(sorted({b.terim.terim for b in digerleri}))
             parcalar.append(f"Dikkat gerektiren içerik var: {adlar}. Kaynağı etikette belirtilmemiş olabilir.")
+        if sekerler:
+            adlar = ", ".join(sorted({b.terim.terim for b in sekerler}))
+            parcalar.append(f"Eklenmiş şeker ya da şurup içeriyor: {adlar}. "
+                            "Miktarını etiketteki beslenme bildiriminden kontrol et.")
         if iz_bulgulari:
             adlar = ", ".join(sorted({b.terim.terim for b in iz_bulgulari}))
             parcalar.append(f"Etikette profilinle ilgili 'iz miktarda içerebilir' uyarısı var: {adlar}. "

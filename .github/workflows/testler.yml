@@ -1,0 +1,28 @@
+# GitHub Actions: her push ve pull request'te testleri otomatik çalıştırır (CI = sürekli entegrasyon).
+# Sonuç README'deki "Testler" rozetinde ve GitHub'daki "Actions" sekmesinde görünür.
+# Testler yapay zeka API'sini ÇAĞIRMAZ; bu yüzden burada API anahtarı gerekmez.
+
+name: Testler
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest            # GitHub'ın verdiği geçici bir Linux makinesi
+    steps:
+      - name: Kodu indir
+        uses: actions/checkout@v5
+
+      - name: Python kur
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.14"      # Geliştirme ortamıyla aynı sürüm
+          cache: pip                  # Paketleri önbellekte tut; sonraki çalıştırmalar hızlanır
+
+      - name: Paketleri kur
+        run: pip install -r requirements.txt
+
+      - name: Testleri çalıştır
+        run: python -m pytest -q

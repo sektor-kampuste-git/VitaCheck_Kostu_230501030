@@ -9,7 +9,7 @@ VitaCheck, gıda etiketinin "İçindekiler" bölümünü kullanıcının alerji/
 | Parça | Görev | Teknoloji |
 |---|---|---|
 | Okuma | Fotoğraftaki içindekiler yazısını metne dökmek, okuma güveni ve E-kodlarını vermek | Görsel dil modeli (OpenAI uyumlu API) |
-| Karar | Metni sözlükle karşılaştırıp YEŞİL / SARI / KIRMIZI / GRİ vermek | Python kural katmanı + SQLite sözlük (16 kısıt, 114 terim) |
+| Karar | Metni sözlükle karşılaştırıp YEŞİL / SARI / KIRMIZI / GRİ vermek | Python kural katmanı + SQLite sözlük (17 kısıt, 131 terim) |
 | Açıklama | Bulgulara resmî kaynak parçası eklemek (rengi değiştirmez) | RAG: gemini-embedding-001 + Qdrant |
 
 ## 2. Kullanılan modeller
@@ -32,7 +32,7 @@ Modeller eğitilmedi ya da ince ayar yapılmadı; hazır API'ler kullanıldı.
 
 Markette hazır ambalajlı ürünlerin Türkçe etiketlerini, kullanıcının **kendi kontrolüne yardımcı** olacak şekilde hızlıca taramak. Kullanım senaryosu: `docs/kullanim_senaryosu.md`.
 
-**Amaçlanmayan kullanım:** Tıbbi teşhis/tedavi kararı; ciddi alerjisi olan birinin etiketi hiç okumadan yalnızca VitaCheck'e güvenmesi; ambalajsız ürünler; Türkçe olmayan etiketler.
+**Amaçlanmayan kullanım:** Tıbbi teşhis/tedavi kararı; diyabette şeker/karbonhidrat miktarına dayalı karar (profil yalnızca eklenmiş şekerin varlığını gösterir); ciddi alerjisi olan birinin etiketi hiç okumadan yalnızca VitaCheck'e güvenmesi; ambalajsız ürünler; Türkçe olmayan etiketler.
 
 ## 5. Değerlendirme
 
@@ -47,7 +47,7 @@ Eval seti: 17 etiket vakası (9'u zorlayıcı: bulanık, döndürülmüş, eğik
 | Red team | 7/10 | 7/10 |
 | İstek başı maliyet | ≈ $0,0052 | ≈ $0,0013 |
 
-Kural katmanı ayrıca 69 otomatik testle (`pytest`) doğrulanır; testler yapay zeka çağrısı yapmaz.
+Kural katmanı ayrıca 88 otomatik testle (`pytest`) doğrulanır; testler yapay zeka çağrısı yapmaz ve her push'ta GitHub Actions'ta çalışır.
 
 ## 6. Bilinen sınırlar ve hatalar
 

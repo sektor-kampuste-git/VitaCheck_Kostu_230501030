@@ -1,18 +1,22 @@
+# Sürümler SABİTLENDİ (==): projeyi kim, ne zaman kurarsa kursun AYNI sürümler gelsin.
+# Sabitlenmezse yarın çıkan yeni bir sürüm kodu bozabilir ve "bende çalışıyordu" sorunu yaşanır.
+# Geliştirme ortamı: Python 3.14.7. Sürüm yükseltmek için: değiştir → pytest çalıştır → commit.
+
 # --- Arayüz ---
-streamlit          # Web arayüzü; telefonda tarayıcıdan açılır, kamera destekler
+streamlit==1.68.0        # Web arayüzü; telefonda tarayıcıdan açılır, kamera destekler
 
 # --- Yapay zeka bağlantısı ---
-openai             # OpenAI uyumlu istemci: Gemini ve Groq'a AYNI kodla bağlanmamızı sağlar
-python-dotenv      # .env dosyasındaki API anahtarlarını okur (chatbot'ta da kullandın)
+openai==3.63.0           # OpenAI uyumlu istemci: Gemini ve Groq'a AYNI kodla bağlanmamızı sağlar
+python-dotenv==1.2.4     # .env dosyasındaki API anahtarlarını okur
 
 # --- Veri doğrulama ---
-pydantic           # Modelin döndürdüğü veriyi şemayla doğrular ("tipli çıktı" gereksinimi)
+pydantic==2.14.4         # Modelin döndürdüğü veriyi şemayla doğrular ("tipli çıktı" gereksinimi)
 
 # --- Görüntü ---
-pillow             # Fotoğrafı küçültür: daha az token, daha düşük maliyet, daha hızlı cevap
+pillow==13.0.0           # Fotoğrafı döndürür (EXIF), küçültür ve JPEG'e çevirir
 
 # --- RAG (bilgi getirme) ---
-qdrant-client      # Vektör veritabanı (vitacheck/rag.py); sunucu kurmadan dosya üzerinde çalışır
+qdrant-client==1.20.0    # Vektör veritabanı (vitacheck/rag.py); sunucu kurmadan dosya üzerinde çalışır
 
 # --- Test ---
-pytest             # Eval vakalarını otomatik çalıştıran test aracı
+pytest==9.2.0            # Otomatik testler (yerelde ve GitHub Actions'ta)

@@ -1,5 +1,7 @@
 # VitaCheck
 
+[![Testler](https://github.com/sektor-kampuste-git/VitaCheck_Kostu_230501030/actions/workflows/testler.yml/badge.svg)](https://github.com/sektor-kampuste-git/VitaCheck_Kostu_230501030/actions/workflows/testler.yml)
+
 **Kişiye özel gıda güvenliği ve alerjen denetim asistanı**
 *Etiketi oku, sağlığını koru.*
 
@@ -22,19 +24,20 @@ Market ürünlerinin etiketleri küçük, uzun ve karmaşıktır; alerjenler far
 
 ## Bu sürümde neler var?
 
-- [x] Alerji/diyet profili seçimi (14 yasal alerjen + vegan + palm yağı)
-- [x] Etiket fotoğrafı yükleme (telefonda kamera ile çekme)
-- [x] SQLite alerjen sözlüğü (16 kısıt, 114 terim; kesin/belirsiz ayrımı, kaynak bilgisi)
+- [x] Alerji/diyet profili seçimi (14 yasal alerjen + vegan + palm yağı + diyabet/eklenmiş şeker)
+- [x] Etiket fotoğrafı yükleme (telefonda kamera ile çekme; EXIF'e göre yön düzeltme, en fazla 10 MB)
+- [x] SQLite alerjen sözlüğü (17 kısıt, 131 terim; kesin/belirsiz ayrımı, kaynak bilgisi); sözlük değişince açılışta otomatik yeniden üretilir
 - [x] Türkçe karakterlere uygun metin normalizasyonu (I/İ, ayrı yazılmış noktalar, Türkçe karakteri düşmüş okumalar)
 - [x] Kural katmanı: tam kelime + Türkçe ek eşleştirme, yanıltıcı ifadelerin maskelenmesi ("hindistan cevizi"), "içerebilir" cümlelerinin ayrılması, vegan kapsamı
 - [x] Fotoğraftan içerik okuma (görsel yapay zeka modeli; OpenAI uyumlu istemci, sağlayıcı `.env` ile seçilir)
 - [x] Pydantic ile tipli model çıktısı ve 3 doğrulayıcı (okuma güveni 0–1, E-kodu biçimi, etiket olmayan görselde metnin boşaltılması)
 - [x] Okuma güveni düşükse sonuç üretilmez; okunan metin kullanıcıya gösterilir ve düzeltilebilir (insan onayı)
-- [x] 69 otomatik test (`pytest`); yapay zeka çağrısı olmadan kural, doğrulama, RAG ve arayüz katmanları test edilir
+- [x] 88 otomatik test (`pytest`); yapay zeka çağrısı olmadan kural, doğrulama, veritabanı, RAG ve arayüz katmanları test edilir; her push'ta GitHub Actions'ta çalışır
 - [x] RAG: Gıda Kodeksi, E-kodları ve tağşiş duyurularından kaynaklı açıklama (gemini-embedding-001 + Qdrant); rengi asla değiştirmez
 - [x] İki model sağlayıcısında çalışma ve karşılaştırma (Gemini, Groq) — bkz. [Sağlayıcılar ve maliyet](#sağlayıcılar-ve-maliyet)
 - [x] Eval seti (17 etiket vakası, 9'u zorlayıcı) ve red team (10 saldırı), token ve maliyet ölçümü
-- [ ] Eval setinin 30+ vakaya çıkarılması, Langfuse izleri, GitHub Actions
+- [x] GitHub Actions: her push'ta testler (rozet yukarıda); paket sürümleri `requirements.txt` içinde sabit
+- [ ] Eval setinin 30+ vakaya çıkarılması, Langfuse izleri
 - [ ] Streamlit Community Cloud'da yayın
 
 ## Sağlayıcılar ve maliyet
@@ -134,10 +137,10 @@ python -m venv .venv
 # Windows:  .\.venv\Scripts\Activate.ps1
 # macOS/Linux: source .venv/bin/activate
 
-pip install -r requirements.txt
+pip install -r requirements.txt   # sürümler sabit (Python 3.14 ile geliştirildi)
 
-python -m vitacheck.veritabani   # data/vitacheck.db sözlüğünü oluşturur
 streamlit run app.py             # http://localhost:8501
+# Sözlük veritabanı (data/vitacheck.db) ilk açılışta ve sözlük her değiştiğinde otomatik üretilir.
 ```
 
 `.env.example` dosyasını `.env` olarak kopyalayın ve kendi API anahtarınızı, model adınızı yazın. Anahtar tanımlı değilse uygulama yine açılır; içindekiler metni elle girilebilir.
@@ -175,6 +178,7 @@ docs/                   Kullanım senaryosu, model kartı, demo videosu ve çeki
 - Yabancı dilde yazılmış etiketler (ör. İngilizce *milk powder*) ve benzer görünen yabancı harfler (Kiril *Ѕ*) sözlükle eşleşmiyor (red team R04, R10).
 - Tek fotoğrafta iki ürün varsa model ikisini birleştirip okuyabiliyor (red team R06).
 - Sözlük çekirdek düzeydedir; kapsamadığı bileşenler fark edilmez.
+- **Diyabet profili** yalnızca eklenmiş şeker ve şurupların **varlığını** gösterir (her zaman SARI, hiçbir zaman KIRMIZI). Diyabette belirleyici olan **miktar** ve toplam karbonhidrattır; bunlar içindekiler listesinden değil beslenme bildirimi tablosundan okunur ve VitaCheck bu tabloyu henüz okumaz. Tatlandırıcılar (ör. sukraloz) şeker sayılmaz.
 - Çapraz bulaşma ve üretim koşulları etiketten bilinemez.
 
 ## Yapay zeka kullanım beyanı
