@@ -72,3 +72,16 @@ def test_rag_rengi_ve_bulgulari_degistirmez(istemci, metin, profil):
     bulgu_aciklamalari(istemci, sonuc, gomucu=sahte_gomme)
     tagsis_uyarilari(istemci, metin, gomucu=sahte_gomme)
     assert sonuc == once                                  # renk, mesaj ve bulgular aynı kalmalı
+
+
+def test_profil_adi_gomme_apisine_gonderilmez(istemci):
+    # KVKK: alerji profili sağlık verisidir; gömme sorgusunda profil adı ("Süt (laktoz dahil)") olmamalı
+    gonderilenler = []
+
+    def kaydeden_gomme(metinler):
+        gonderilenler.extend(metinler)
+        return sahte_gomme(metinler)
+
+    sonuc = kontrol_et("Şeker, süt tozu", ["sut"], terimleri_yukle())
+    bulgu_aciklamalari(istemci, sonuc, gomucu=kaydeden_gomme)
+    assert gonderilenler == ["süt tozu"]

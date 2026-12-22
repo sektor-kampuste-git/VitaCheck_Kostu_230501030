@@ -155,13 +155,15 @@ def bulgu_aciklamalari(istemci, sonuc, gomucu=None) -> dict[str, list[Bulunan]]:
     """Her bulgu için ilgili mevzuat parçalarını döndürür: {"süt tozu": [Bulunan, ...], ...}
 
     DİKKAT: sonuc'u sadece OKUR; rengi ve bulguları değiştirmez.
+    GİZLİLİK: Sorguya sadece etikette bulunan terim ("süt tozu") yazılır; kullanıcının profil
+    adı ("Süt (laktoz dahil)") gömme API'sine gönderilmez (KVKK: sağlık verisini dışarı çıkarmama).
     """
     aciklamalar = {}
     for bulgu in sonuc.bulgular:
         t = bulgu.terim
         if t.terim in aciklamalar:                     # Aynı terim iki kez sorulmasın
             continue
-        aciklamalar[t.terim] = ara(istemci, f"{t.terim} ({t.kisit_ad})", gomucu=gomucu)
+        aciklamalar[t.terim] = ara(istemci, t.terim, gomucu=gomucu)
     return aciklamalar
 
 

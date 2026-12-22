@@ -56,6 +56,21 @@ Cevabın YALNIZCA şu JSON nesnesi olsun, başka hiçbir şey yazma:
 }"""
 
 
+def saglayici_adi() -> str:
+    """Arayüzde kullanıcıya fotoğrafın NEREYE gittiğini söylemek için sağlayıcının adı.
+
+    KVKK aydınlatma yükümlülüğü: kullanıcı, verisinin hangi şirkete gönderildiğini bilmeli.
+    """
+    from dotenv import load_dotenv
+    load_dotenv()
+    adres = os.getenv("LLM_BASE_URL", "")
+    if "googleapis" in adres:
+        return "Google (Gemini)"
+    if "groq" in adres:
+        return "Groq"
+    return "harici bir yapay zeka sağlayıcısı"
+
+
 # --- Pydantic şeması: modelden gelen cevabın doğrulanması ---
 # Formdaki gereksinim: "tipli, şemayla doğrulanmış çıktı; en az 3 doğrulayıcı".
 # Model bazen yanlış tip, eksik alan ya da saçma değer döndürebilir.

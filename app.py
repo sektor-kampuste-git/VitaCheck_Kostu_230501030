@@ -8,7 +8,7 @@ import streamlit as st
 
 from vitacheck import arayuz, rag
 from vitacheck.kurallar import Sonuc, kisitlari_yukle, kontrol_et, terimleri_yukle
-from vitacheck.okuma import etiketi_oku
+from vitacheck.okuma import etiketi_oku, saglayici_adi
 
 # Sekme ikonu: logodan üretilmiş PNG (emoji yerine ürüne özgü ikon)
 st.set_page_config(page_title="VitaCheck", page_icon=str(Path(__file__).parent / "assets" / "favicon.png"))
@@ -81,6 +81,19 @@ foto = st.file_uploader(
     on_change=onceki_okumayi_temizle,   # Yeni fotoğraf seçilince ya da ✕ ile kaldırılınca çalışır
 )
 
+# KVKK (md. 9 yurt dışına aktarım, md. 10 aydınlatma) + EU AI Act md. 50 (şeffaflık):
+# Kullanıcıya fotoğrafın nereye gittiği, neyin GİTMEDİĞİ ve yapay zeka kullanıldığı söylenir;
+# kabul etmeden okuma düğmesi çalışmaz.
+st.caption(
+    f":material/public: Fotoğraf, yazısının okunması için **yurt dışındaki** bir yapay zeka sağlayıcısına "
+    f"(**{saglayici_adi()}**) gönderilir. Fotoğraf VitaCheck'te saklanmaz; **alerji profilin gönderilmez**. "
+    "Fotoğrafta yüz, isim ya da adres gibi kişisel bilgi olmasın."
+)
+aktarim_onayi = st.checkbox(
+    "Fotoğrafın okunmak üzere yurt dışındaki yapay zeka sağlayıcısına gönderileceğini anladım ve kabul ediyorum.",
+    key="aktarim_onayi",
+)
+
 
 
 def fotografi_oku():
@@ -105,7 +118,11 @@ def fotografi_oku():
 
 if foto is not None:
     st.image(foto, caption="Yüklenen etiket", width="stretch")
-    st.button("Etiketi oku (yapay zeka)", on_click=fotografi_oku, icon=":material/document_scanner:")
+    # disabled=: kullanıcı aktarımı kabul etmeden düğme tıklanamaz
+    st.button("Etiketi oku (yapay zeka)", on_click=fotografi_oku, icon=":material/document_scanner:",
+              disabled=not aktarim_onayi)
+    if not aktarim_onayi:
+        st.caption("Okuma için yukarıdaki aktarım onayını işaretle ya da içindekiler metnini aşağıya elle yaz.")
 
     # Okuma sırasında hata olduysa kullanıcıya sade bir mesaj, ayrıntıyı açılır kutuda göster
     hata = st.session_state.get("okuma_hatasi")
@@ -203,3 +220,22 @@ if st.button("Etiketi kontrol et", type="primary", icon=":material/fact_check:",
         for bulunan in uyarilar:
             p = bulunan.parca
             st.info(f"**{p.madde}** ({p.belge})  \n{p.metin}  \nKaynak: {p.kaynak}", icon=":material/policy:")
+
+
+# --- Gizlilik ve yapay zeka bilgilendirmesi (KVKK md. 10 aydınlatma, EU AI Act md. 50) ---
+st.divider()
+with st.expander("Gizlilik ve yapay zeka bilgilendirmesi", icon=":material/shield:"):
+    st.markdown(
+        f"""
+- **Yapay zeka nerede kullanılıyor?** Etiket fotoğrafındaki yazıyı okumak için bir yapay zeka modeli
+  (**{saglayici_adi()}**) kullanılır. **Uygun / uygun değil kararını yapay zeka vermez**; kararı, kaynağı
+  belli bir sözlük ve test edilmiş kurallar verir.
+- **Alerji profilin** sağlık verisidir (KVKK md. 6). Sadece bu tarayıcı sekmesi açıkken bellekte tutulur;
+  hiçbir yere kaydedilmez ve yapay zeka sağlayıcısına gönderilmez. Sekmeyi kapatınca silinir.
+- **Fotoğraf** yalnızca okuma için yurt dışındaki sağlayıcıya gönderilir, VitaCheck'te saklanmaz.
+  Fotoğrafa kişisel bilgi girmemesine dikkat et.
+- **Mevzuat açıklamaları** için etikette bulunan bileşen adı (ör. "süt tozu") gömme servisine gönderilir;
+  profilin adı gönderilmez.
+- VitaCheck tıbbi tavsiye vermez. Ciddi alerjin varsa etiketi her zaman kendin de kontrol et.
+"""
+    )

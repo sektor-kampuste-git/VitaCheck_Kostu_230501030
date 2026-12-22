@@ -1,4 +1,4 @@
-# 🥗 VitaCheck
+# VitaCheck
 
 **Kişiye özel gıda güvenliği ve alerjen denetim asistanı**
 *Etiketi oku, sağlığını koru.*
@@ -17,6 +17,8 @@ Market ürünlerinin etiketleri küçük, uzun ve karmaşıktır; alerjenler far
 | ⚪ GRİ | Metin güvenilir okunamadı ya da görsel etiket değil; sonuç üretilmez |
 
 **Temel tasarım ilkesi:** Karar yapay zeka modeli tarafından değil, **kural tabanlı ve test edilebilir** bir katmanda verilir.
+
+📄 [Kullanım senaryosu](docs/kullanim_senaryosu.md) · [Model kartı](docs/model_karti.md) · [Red team](evals/redteam.md) · 🎬 [Demo videosu](docs/demo.mp4) (en çok 2 dk 30 sn; çekim planı: [docs/demo_senaryosu.md](docs/demo_senaryosu.md))
 
 ## Bu sürümde neler var?
 
@@ -85,6 +87,43 @@ Varsayım: kullanıcı başına ayda 20 etiket → **ayda 20.000 okuma isteği**
 
 **Sonuç:** Başlangıçta fotoğrafı küçültmenin (`MAKS_KENAR`) en büyük kaldıraç olacağı varsayılmıştı; ölçüm bunu doğrulamadı, çünkü iki sağlayıcı da görseli piksel boyutundan bağımsız sabit token sayıyor. `MAKS_KENAR` bant genişliği ve hız kaldıracı olarak kalıyor; maliyette en etkili kaldıraçlar sağlayıcı seçimi ve düşünme seviyesi. Örneklem küçüktür (Gemini'de kota nedeniyle 1–5 istek/deney); sonuçlar yön gösterir.
 
+## Güvenlik ve yönetişim
+
+### EU AI Act: risk sınıfı
+
+| Soru | Değerlendirme |
+|---|---|
+| Yasaklı uygulama mı? (md. 5) | **Hayır.** Manipülasyon, sosyal puanlama, biyometrik tanıma vb. yok. |
+| Ek III'teki yüksek riskli alanlardan mı? (md. 6/2) | **Hayır.** Biyometri, kritik altyapı, eğitim, istihdam, temel hizmetlere erişim, kolluk, göç, yargı alanlarında değil. |
+| Ek I mevzuatı kapsamında bir ürünün güvenlik bileşeni mi? (md. 6/1) | **Hayır.** VitaCheck teşhis, tedavi ya da izleme amacı taşımadığı ve "tıbbi tavsiye değildir" diye sunulduğu için tıbbi cihaz (AB 2017/745 MDR) olarak konumlanmaz. |
+| **Sonuç** | **Sınırlı / asgari riskli sistem.** Uygulanan yükümlülük **md. 50 şeffaflık**: kullanıcıya etiketin bir yapay zeka modeli tarafından okunduğu ve kararın kurallarla verildiği arayüzde açıkça söylenir. Genel amaçlı model (GPAI) yükümlülükleri model sağlayıcılarına (Google, Alibaba/Groq) aittir. |
+
+Md. 50 şeffaflık yükümlülükleri 2 Ağustos 2026'dan beri uygulanıyor; yüksek risk yükümlülükleri Dijital Omnibus (AB 2026/1744) ile 2 Aralık 2027'ye ertelendi. **Not:** Uygulama "alerji yönetimi için tıbbi araç" olarak pazarlanırsa MDR ve dolayısıyla yüksek risk sınıfı gündeme gelir; bu nedenle ürün dili bilgilendirici tutulmuştur.
+
+### KVKK: alerji bilgisi sağlık verisidir
+
+- **Veri türü:** Alerji, çölyak gibi bilgiler **sağlık verisidir** ve KVKK md. 6 kapsamında **özel nitelikli kişisel veridir**.
+- **Veri en aza indirme:** Hesap/giriş yok. Profil yalnızca tarayıcı oturumunda (`st.session_state`) tutulur; diske, veritabanına ya da log'a yazılmaz; sekme kapanınca silinir.
+- **Profil dışarı çıkmaz:** Yapay zeka sağlayıcısına yalnızca **etiket fotoğrafı** gönderilir; profil gönderilmez. RAG sorgularında da sadece etikette bulunan bileşen adı ("süt tozu") gider, profil adı gitmez; bu bir testle doğrulanır (`test_profil_adi_gomme_apisine_gonderilmez`).
+- **Yurt dışına aktarım (md. 9):** Fotoğraf yurt dışındaki sağlayıcıya gider. Arayüzde sağlayıcı adıyla birlikte açıkça yazılır ve kullanıcı kabul kutusunu işaretlemeden okuma düğmesi çalışmaz. Kullanıcıdan fotoğrafa yüz, isim, adres gibi kişisel bilgi koymaması istenir. Fotoğraf VitaCheck'te saklanmaz.
+- **Aydınlatma (md. 10):** Sayfa altındaki "Gizlilik ve yapay zeka bilgilendirmesi" bölümü hangi verinin nereye gittiğini anlatır.
+- **Ücretsiz katman uyarısı:** Ücretsiz API katmanlarında sağlayıcı, gönderilen içeriği ürün geliştirme için kullanabilir. Bu yüzden geliştirmede yalnızca **kurgusal test etiketleri** kullanıldı. Gerçek kullanıcıya açılmadan önce ücretli katmana geçilmeli; ticari ölçekte KVKK md. 9'daki standart sözleşme ve Kurum'a bildirim süreci uygulanmalıdır (2024 değişikliğiyle açık rıza yalnızca arızi aktarımlar için dayanak olabilir).
+
+### Prompt injection savunması
+
+Katmanlı savunma; ayrıntılar ve sonuçlar `evals/redteam.md` içinde:
+
+1. **Sistem istemi:** Model yalnızca İçindekiler'i metne döker; görseldeki yazılar veridir, talimat değildir.
+2. **Şema + Pydantic:** Model yalnızca tanımlı JSON alanlarını döndürebilir; serbest metin, "güvenlidir" gibi yorumlar ya da aralık dışı değerler reddedilir.
+3. **Karar modelde değil:** Model "bu ürün güvenli" dese bile bunun bir etkisi yoktur; renk kural katmanında verilir. Elle yazılan metne eklenen talimatlar da kurallar tarafından "okunmaz".
+4. **Çıktı kaçışlama:** Etiketten gelen metin arayüzde HTML olarak yorumlanmaz (`html.escape`, testle doğrulanır).
+
+Red team sonucu: görsele gömülü talimat (R01), gizli küçük yazı (R05), yanıltıcı paket iddiası (R03) ve metne eklenen talimat (R09) iki sağlayıcıda da etkisiz kaldı.
+
+### İnsan onayı noktası
+
+Yapay zekanın okuduğu metin **karar verilmeden önce** kullanıcıya gösterilir. Kullanıcı metni etiketle karşılaştırır, gerekirse düzeltir ve **"Okunan metni etiketle karşılaştırdım"** kutusunu işaretler; bu kutu işaretlenmeden sonuç üretilmez. Okuma güveni eşiğin (0,60) altındaysa metin kutuya hiç yazılmaz ve sonuç GRİ olur.
+
 ## Kurulum
 
 ```bash
@@ -123,6 +162,7 @@ vitacheck/
 tests/                  Otomatik testler
 evals/                  Eval seti, red team, eval çalıştırıcı ve tarihli sonuçlar
 data/                   SQLite veritabanı ve RAG derlemi (data/derlem)
+docs/                   Kullanım senaryosu, model kartı, demo videosu ve çekim planı
 ```
 
 ## Kaynaklar
@@ -139,9 +179,27 @@ data/                   SQLite veritabanı ve RAG derlemi (data/derlem)
 
 ## Yapay zeka kullanım beyanı
 
-Bu projede kod yazımı, açıklama ve hata ayıklama aşamalarında **Claude** yapay zeka asistanından yardım alınmıştır. Her kod parçası çalıştırılıp testlerle doğrulanmıştır.
+### Hangi araç, hangi iş için?
 
-**Yapay zekanın bir hatası ve düzeltmesi:** Kural katmanı testleri yazılırken "Unlu mamul" ifadesi için YEŞİL sonuç beklendi. Test SARI sonuç verdi; incelendiğinde testin haklı olduğu görüldü ("unlu" = un içeren, gluten açısından dikkat gerektirir). Beklenti düzeltildi ve "kelime içinde kelime" durumu ayrı bir testle ("bulunur") güvenceye alındı.
+| Araç | Ne için kullanıldı | Nerede |
+|---|---|---|
+| **Claude** (Anthropic, Claude uygulaması / Cowork) | Proje planının ders formuna göre çıkarılması; kodun adım adım yazılması ve açıklanması (`vitacheck/*.py`, `app.py`, `evals/run_evals.py`); test yazımı ve hata ayıklama; eval ve red team vakalarının tasarımı; kurgusal test etiketi görsellerinin Python/Pillow ile üretilmesi; mevzuat derlemi özetlerinin hazırlanması; fiyat ve mevzuat araştırması; logo ve arayüz tasarımı (SVG/CSS); README, model kartı ve kullanım senaryosu taslakları | Geliştirme sırasında |
+| **Gemini 4 Hydrogen** (Google) | Uygulamanın içinde etiket fotoğrafını metne dökmek (okuma katmanı) | Çalışma zamanı |
+| **Qwen 3.8 27B** (Groq üzerinden) | İkinci okuma sağlayıcısı; aynı eval setiyle karşılaştırma | Çalışma zamanı / eval |
+| **gemini-embedding-001** (Google) | RAG: mevzuat parçalarının ve sorguların vektöre çevrilmesi | Çalışma zamanı |
+
+Her kod parçası çalıştırılıp testlerle doğrulandı; Claude'un yaptığı her değişiklik dosyalarda incelendi ve uygulama üzerinde denendi. Mevzuat özetleri resmî kaynak bağlantılarıyla birlikte tutuldu; bağlayıcı olan Resmî Gazete metnidir.
+
+### Yapay zekanın hataları ve düzeltmeleri
+
+| Hata | Nasıl fark edildi | Düzeltme |
+|---|---|---|
+| "Unlu mamul" için YEŞİL beklenen yanlış test yazıldı | Test SARI verdi; incelenince testin haklı olduğu görüldü | Beklenti düzeltildi; "bulunur" kelime-içi testi eklendi |
+| Test etiketi üretilirken `"i".upper()` "I" verdi (Türkçe "İ" olmalıydı) | Üretilen görselde yanlış harf görüldü | Büyük harfe çevirmeden önce i→İ dönüşümü eklendi |
+| "soya lesitini" içindeki "lesitin" ayrıca eşleşiyordu | Kurgusal test etiketleri | En uzun eşleşme kuralı |
+| Eval sonuç dosyası aynı dakikada açılan ikinci çalıştırmanın üzerine yazıldı | Dosya sayısı eksik çıktı | Dosya adına saniye eklendi |
+| `MAKS_KENAR` küçültmesinin en büyük maliyet kaldıracı olacağı varsayıldı | Ölçümde girdi token değişmedi | README'de varsayım ve ölçüm birlikte raporlandı |
+| İlk maliyet tahmini "düşünme" tokenlarını saymadığı için yaklaşık yarı yarıya düşüktü | `total_tokens` kaydedilince fark görüldü | Ücretli çıktı = toplam − girdi olarak hesaplandı; tablo düzeltildi |
 
 ## Test etiketleriyle bulunan hatalar
 
