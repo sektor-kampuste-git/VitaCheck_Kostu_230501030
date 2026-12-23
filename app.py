@@ -29,14 +29,16 @@ KISIT_ADLARI = dict(KISITLAR)
 
 
 # @st.cache_resource: veritabanı bağlantısı gibi "kaynakları" bir kez açıp saklar.
-# RAG indeksi yoksa (python -m vitacheck.rag çalıştırılmadıysa) None döner;
-# uygulama RAG açıklamaları olmadan çalışmaya devam eder.
+# RAG indeksi yoksa (ör. Streamlit Cloud'da ilk açılış; data/qdrant GitHub'a gitmiyor)
+# derlemden BİR KEZ kurulur (36 parça, tek gömme isteği). Kurulamazsa (anahtar yok, kota dolu)
+# None döner; uygulama RAG açıklamaları olmadan çalışmaya devam eder, renk etkilenmez.
 @st.cache_resource
 def rag_istemcisi():
-    if not rag.QDRANT_KLASORU.exists():
-        return None
     try:
-        return rag.qdrant_ac()
+        istemci = rag.qdrant_ac()
+        if not istemci.collection_exists(rag.KOLEKSIYON):
+            rag.indeksi_olustur(istemci, rag.parcalari_oku())
+        return istemci
     except Exception:
         return None
 
