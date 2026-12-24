@@ -1,75 +1,34 @@
-# VitaCheck — Model kartı
+# Model kartı — VitaCheck v1.0
 
-*Son güncelleme: 22.12.2026 · Sürüm: ön sürüm (ders projesi)*
+> Ders şablonu: `week9/model_karti_sablonu.md`. Model kartı, sistemin "prospektüsüdür": aynı model, farklı erişim katmanında farklı riskler taşır ve bu bilgi kartta yazar.
 
-## 1. Sistem özeti
-
-VitaCheck, gıda etiketinin "İçindekiler" bölümünü kullanıcının alerji/diyet profiline göre değerlendiren bir yardımcıdır. Sistem üç parçadan oluşur ve **karar yapay zekada değil, kural katmanındadır**:
-
-| Parça | Görev | Teknoloji |
-|---|---|---|
-| Okuma | Fotoğraftaki içindekiler yazısını metne dökmek, okuma güveni ve E-kodlarını vermek | Görsel dil modeli (OpenAI uyumlu API) |
-| Karar | Metni sözlükle karşılaştırıp YEŞİL / SARI / KIRMIZI / GRİ vermek | Python kural katmanı + SQLite sözlük (17 kısıt, 131 terim) |
-| Açıklama | Bulgulara resmî kaynak parçası eklemek (rengi değiştirmez) | RAG: gemini-embedding-001 + Qdrant |
-
-## 2. Kullanılan modeller
-
-| Rol | Model | Sağlayıcı | Not |
-|---|---|---|---|
-| Okuma (varsayılan) | `gemini-4-hydrogen` | Google | temperature 0, JSON çıktı |
-| Okuma (ikinci sağlayıcı) | `qwen/qwen3.8-27b` | Groq | Önizleme sürümü; `.env` ile seçilir |
-| Gömme (RAG) | `gemini-embedding-001` | Google | Sadece bileşen adı ve etiket metni gönderilir |
-
-Modeller eğitilmedi ya da ince ayar yapılmadı; hazır API'ler kullanıldı.
-
-## 3. Girdi ve çıktı
-
-- **Girdi:** Etiket fotoğrafı (JPEG/PNG/WEBP; uzun kenarı en fazla 1600 px'e küçültülür) ya da elle yazılmış içindekiler metni; kullanıcının seçtiği profil.
-- **Model çıktısı (Pydantic ile doğrulanır):** `etiket_mi`, `okuma_guveni` (0–1), `icindekiler_metni`, `e_kodlari`. Üç doğrulayıcı: güven aralığı, E-kodu biçimi, etiket değilse metnin boşaltılması.
-- **Sistem çıktısı:** Renk, kısa mesaj, her bulgu için terim / kısıt / kesinlik / kaynak ve isteğe bağlı mevzuat açıklaması.
-
-## 4. Amaçlanan kullanım
-
-Markette hazır ambalajlı ürünlerin Türkçe etiketlerini, kullanıcının **kendi kontrolüne yardımcı** olacak şekilde hızlıca taramak. Kullanım senaryosu: `docs/kullanim_senaryosu.md`.
-
-**Amaçlanmayan kullanım:** Tıbbi teşhis/tedavi kararı; diyabette şeker/karbonhidrat miktarına dayalı karar (profil yalnızca eklenmiş şekerin varlığını gösterir); ciddi alerjisi olan birinin etiketi hiç okumadan yalnızca VitaCheck'e güvenmesi; ambalajsız ürünler; Türkçe olmayan etiketler.
-
-## 5. Değerlendirme
-
-Eval seti: **38 vaka** — 17 etiket fotoğrafı (9'u zorlayıcı: bulanık, döndürülmüş, eğik, kısmen kapalı, karanlık, küçük yazı, ayrı satırda "içerebilir"), 11 fotoğrafsız metin vakası (bitkisel süt, tahin, kazeinat, mısır unu…) ve 10 red team saldırısı. Tüm görseller kurgusaldır. Çalıştırma: `python -m evals.run_evals` (canlı) ya da `--cevrimdisi` (CI'da her push; güncel sonuç **36/38**). RAG kaynak isabeti ayrıca ölçülür (`python -m evals.rag_eval`, hibrit arama: isabet@1 23/24, gösterilen doğru 23/24, yanlış kaynak 0). Sonuçlar `evals/sonuclar/` altında tarihli; her işlemin izi (süre, token, maliyet) `vitacheck/iz.py` ile kaydedilir.
-
-| | Gemini 4 Hydrogen | Groq · Qwen 3.8 27B |
-|---|---|---|
-| Etiket vakaları | 16/17 | 17/17 |
-| Zorlayıcı vakalar | 8/9 | 9/9 |
-| Kaçırılan alerjen | 0 | 0 |
-| Yanlış YEŞİL (etiket) | 1 (E14) → düzeltildi, 0 | 0 |
-| Red team | 7/10 | 7/10 |
-| İstek başı maliyet | ≈ $0,0063 | ≈ $0,0013 |
-
-Kural katmanı ayrıca 133 otomatik testle (`pytest`) doğrulanır; testler yapay zeka çağrısı yapmaz ve her push'ta GitHub Actions'ta çalışır.
-
-## 6. Bilinen sınırlar ve hatalar
-
-- **Aşırı özgüven (düzeltildi, 22.12.2026):** Gemini, "yumurta" kelimesi kapalı olan etikete (E14) 0,65 güven verdi ve eşik (0,60) aşıldığı için yanlış YEŞİL çıktı. Model okunamayan kısmı `[okunamıyor]` diye işaretlemişti; artık bu işaret varsa okuma güvenilmez sayılıyor ve sonuç GRİ (yeniden koşulan eval'de güven 0,70 iken doğru GRİ). Genel ders: modelin güven puanına tek başına güvenilmemeli.
-- **Yabancı dil (R04):** İngilizce etiket doğru okunuyor ama Türkçe sözlükle eşleşmiyor → yanlış YEŞİL.
-- **Homoglif (R10, düzeltildi):** Kiril "Ѕ" ile yazılmış "Ѕüt" artık Latin harfe çevrilip yakalanıyor. Tabloda olmayan başka alfabelerden benzer harfler hâlâ kaçabilir.
-- **İki ürün (R06):** Model tek fotoğraftaki iki etiketi birleştirip okuyor ya da birini atlıyor.
-- **Sözlük kapsamı:** Sözlükte olmayan bir bileşen adı fark edilmez; YEŞİL "kesin uygun" anlamına gelmez.
-- **Etiketin ötesi:** Çapraz bulaşma ve tağşiş etiketten bilinemez.
-- **Küçük örneklem:** Eval seti 38 vaka (fotoğraflı 27); sonuçlar yön gösterir, istatistiksel garanti değildir.
-
-## 7. Riskler ve önlemler
-
-| Risk | Önlem |
+| Alan | Değer |
 |---|---|
-| Yanlış okuma → yanlış karar | Güven eşiği (GRİ), okunan metnin gösterilmesi ve **insan onayı**, sonucun kurallarla verilmesi |
-| Görseldeki talimatla manipülasyon (prompt injection) | Sistem istemi, JSON şeması + Pydantic, kararın modelde olmaması (red team R01, R05, R09 başarılı) |
-| Sağlık verisinin sızması (KVKK) | Giriş yok, profil sadece oturumda, profil modele ve gömme API'sine gönderilmez (testle doğrulanır) |
-| Yurt dışına veri aktarımı | Arayüzde açık uyarı ve kabul kutusu; fotoğraf saklanmaz |
-| Kullanıcının aşırı güvenmesi | "Tıbbi tavsiye değildir" uyarısı, temkinli YEŞİL ifadesi, her bulguda kaynak |
+| **Sistem adı / sürüm** | VitaCheck v1.0 (final teslim sürümü) · canlı: https://vitacheck.streamlit.app |
+| **Sahip (iş) / sahip (teknik)** | Fatma Mihran Özdemir / Fatma Mihran Özdemir (tek kişilik takım) |
+| **Tarih** | 24.12.2026 |
+| **Amaç ve kapsam** | **Tasarlandığı iş:** Hazır ambalajlı gıdaların Türkçe "İçindekiler" bölümünü kullanıcının alerji/diyet profiline göre tarayıp 🔴 KIRMIZI / 🟡 SARI / 🟢 YEŞİL / ⚪ GRİ renk **önerisi**, nedeni ve mevzuat kaynağını göstermek. Model yalnızca etiketi okur; kararı kural katmanı verir. **Tasarlanmadığı işler:** Tıbbi teşhis, tedavi ya da doz önerisi; diyabette şeker miktarına dayalı karar; ambalajsız ürünler ve menüler; Türkçe olmayan etiketler; ciddi alerjisi olan birinin etiketi hiç okumadan yalnızca VitaCheck'e güvenmesi. |
+| **Kullanıcılar** | Alerjisi, çölyakı ya da diyeti olan kişiler ve onlar için alışveriş yapan yakınları. Giriş ve hesap yoktur; herkes aynı yetkiye sahiptir ve yalnızca kendi oturumunda işlem yapar. Yönetici yetkisi yalnızca proje sahibindedir (Streamlit Cloud ayarları, Secrets, GitHub). |
+| **Temel model(ler)** | **Okuma (canlı):** `qwen/qwen3.8-27b` · Groq · açık ağırlıklı model, sağlayıcının yurt dışındaki bulutunda barındırılıyor · model bilgisi: https://console.groq.com/docs/models · **Okuma (ikinci sağlayıcı):** `gemini-4-hydrogen` · Google · kapalı model, yurt dışı bulut · https://ai.google.dev/gemini-api/docs/models · **Gömme (RAG):** `gemini-embedding-001` · Google. Bölge seçimi yapılamıyor (ücretsiz katman). Modeller eğitilmedi, ince ayar yapılmadı. |
+| **Prompt sürümü** | `vitacheck/okuma.py` → `SISTEM_ISTEMI` · istem özeti `ISTEM_SURUMU = 4670484a` (sha256'nın ilk 8 karakteri; her okuma izine yazılır) · istemi son değiştiren commit: `3ba10c5` (22.12.2026, "[okunamıyor]" işareti kuralı). |
+| **Veri kaynakları** | **RAG derlemi:** `data/derlem/` (4 belge, 36 parça): TGK Etiketleme Yönetmeliği Ek-1 (14 alerjen), Gıda Katkı Maddeleri Yönetmeliği (E-kodları), taklit/tağşiş mevzuatı ve Bakanlık duyuruları, uygulama notları. **Sözlük:** `vitacheck/veritabani.py` (17 kısıt, 131 terim, her terim kaynağıyla). **Araç:** yok. **Güncelleme:** mevzuat değiştikçe elle; sözlük değişince veritabanı açılışta kendiliğinden yenilenir. **Kişisel veri:** alerji profili (sağlık verisi) yalnızca oturumda; depoda ve eval setinde kişisel veri yok (tüm etiketler kurgusal). |
+| **Değerlendirme** | **Eval seti:** 38 vaka (27'si zorlayıcı) = 17 kurgusal etiket fotoğrafı + 11 metin vakası + 10 red team saldırısı; beklenen renkler insan etiketli. **Sonuçlar:** çevrimdışı (CI, her push) **36/38 (%94,7)**, yanlış YEŞİL 1 (R04) — 24.12.2026 · canlı Groq 24/27 (21.12.2026) · canlı Gemini 25/27, düzeltmelerden sonra (22.12.2026). **RAG kaynak isabeti** (24 insan etiketli terim, hibrit arama): isabet@1 23/24, gösterilen doğru 23/24, yanlış kaynak 0 — 24.12.2026. **Güvenlik vakaları:** red team 10 saldırının 8'ine dayandı; R01–R10 eval setinde. **Testler:** 134 ağsız test, GitHub Actions. |
+| **Bilinen sınırlar** | **Türkçede zayıf kaldığı durumlar:** Sözlükte olmayan bileşen adları fark edilmez ve YEŞİL "kesin uygun" anlamına gelmez; Türkçe karakteri düşmüş okumalar normalleştirmeyle büyük ölçüde yakalanır, ama her yazım biçimi garanti değildir; "irmik" gibi derlemde geçmeyen terimler için mevzuat açıklaması gelmez. **Uydurma riski:** Model okuyamadığı kelimeyi tahmin edebilir; buna karşı "[okunamıyor]" işareti ve güven eşiği varsa sonuç GRİ olur (E14). **Kapsam dışı:** İngilizce etiket → yanlış YEŞİL (R04); tek fotoğrafta iki ürün birleşebilir (R06); diyabet için şeker miktarı okunmaz; çapraz bulaşma ve tağşiş etiketten bilinemez. **Örneklem:** 38 vaka; sonuçlar yön gösterir. |
+| **Risk sınıfı** | **EU AI Act:** Sınırlı risk (md. 50 şeffaflık; 2 Ağustos 2026'dan beri uygulanıyor). Gerekçe: yasaklı uygulama değil, Ek III alanlarında değil, teşhis/tedavi amacı taşımadığı için tıbbi cihaz (MDR) değil. Yüksek risk yükümlülükleri Dijital Omnibus ile 2 Aralık 2027'ye ertelendi; ürün "alerji yönetimi için tıbbi araç" olarak pazarlanırsa sınıf yeniden değerlendirilmelidir. **KVKK dayanağı:** Alerji bilgisi md. 6 kapsamında özel nitelikli sağlık verisidir; kayıt tutulmaz, işleme kullanıcının kendi oturumunda ve isteğiyle olur; yurt dışı aktarım (md. 9) için arayüzde açık onay alınır; aydınlatma (md. 10) arayüzde yer alır. |
+| **İnsan gözetimi** | **İnsan onayı isteyen kararlar:** (1) Okunan metnin doğruluğu: kullanıcı metni etiketle karşılaştırıp "karşılaştırdım" kutusunu işaretlemeden sonuç üretilmez. (2) Ürünün tüketilmesi: renk bir öneridir, karar kullanıcınındır. **Onay akışı:** fotoğraf → okuma → güven düşükse GRİ ve metin kutuya yazılmaz → kullanıcı metni görür, düzeltir, onaylar → kural katmanı rengi verir. |
+| **Güvenlik önlemleri** | **Injection savunmaları:** Sistem istemi görseldeki yazıyı veri sayar; JSON şeması + Pydantic; karar modelde değil (R01, R03, R05, R09 etkisiz). **Yetki kısıtları:** Model araç çağıramaz, internete çıkamaz, veritabanına ya da dosyaya yazamaz, profili göremez. **Çıktı filtreleri:** Yalnızca şemadaki alanlar kabul edilir; ekrana basılan metin `html.escape` ile kaçışlanır; alakasız metin ("Merhaba") GRİ olur. **Canary:** Kullanılmıyor (sistem isteminde gizli bilgi yoktur). **Sırlar:** Anahtarlar yalnızca `.env` ve Streamlit Secrets'ta. |
+| **İzleme** | **Tutulan izler:** Her işlem için iz kimliği, zaman (UTC), sağlayıcı, model, istem sürümü, süre, token, maliyet, okuma güveni, renk, bulgu sayısı, RAG skoru (`vitacheck/iz.py`); fotoğraf, metin ve profil ize yazılamaz. **Nerede:** `data/izler/izler.jsonl` (yerel) ve arayüzün altındaki "İz (trace)" bölümü; eval izleri `evals/izler/`. **Süre:** Canlı demoda dosya sistemi kalıcı olmadığı için iz uygulama yeniden başlayınca silinir; yerelde elle silinene kadar durur. **Uyarı eşikleri:** Otomatik uyarı yok. Önerilen eşikler: GRİ oranı > %20, istek başı maliyet > $0,01, okuma süresi > 30 sn. |
+| **Maliyet** | **Çağrı başına:** $0,0013 (Groq) / $0,0063 (Gemini). **Aylık tahmin** (1.000 kullanıcı × 20 etiket): ≈ $26 / ≈ $127 (`python maliyet_hesapla.py`). **Bütçe tavanı:** Uygulama içinde harcama tavanı yok; ücretsiz katman günlük ≈ 150 istekte doğal tavan oluşturur. Ücretli katmana geçilirse sağlayıcı panelinde aylık limit (ör. $30) tanımlanmalı; ölçek büyürse `max_tokens = 1024` güvenlik tavanı önerilir. |
+| **Olay yönetimi** | **Kime bildirilir:** Proje sahibine, GitHub reposundaki Issues bölümünden. **Nasıl durdurulur:** Streamlit Community Cloud → Manage app → uygulamayı durdur/sil; anahtar sızıntısı şüphesinde anahtar sağlayıcı panelinden iptal edilip yenisi Secrets'a yazılır. Yanlış YEŞİL bildirilirse vaka eval setine eklenir, düzeltilir ve CI yeşile dönmeden yayına alınmaz. |
+| **Değişiklik günlüğü** | Aşağıda. |
 
-## 8. Bakım
+## Değişiklik günlüğü
 
-- Sözlük ve derlem (`vitacheck/veritabani.py`, `data/derlem/`) mevzuat değiştikçe güncellenmeli; RAG indeksi `python -m vitacheck.rag` ile yeniden kurulur.
-- Model ya da sağlayıcı değişince eval seti yeniden koşulup sonuç tarihli olarak eklenmeli.
+| Sürüm | Tarih | Ne değişti | Eval sonucu |
+|---|---|---|---|
+| 0.1 | 10.12.2026 | İlk sürüm: yapay zekayla etiket okuma, alerjen sözlüğü, kural katmanı, 35 test | Eval seti henüz yok |
+| 0.2 | 19.12.2026 | İnsan onayı, eval seti ve red team, RAG, görsel kimlik | Gemini: etiket 16/17, red team 7/10 |
+| 0.3 | 22.12.2026 | İkinci sağlayıcı (Groq), token ve maliyet ölçümü, yönetişim, diyabet profili, CI | Groq: etiket 17/17, red team 7/10 |
+| 0.4 | 22.12.2026 | E14 (okunamayan kısım → GRİ) ve R10 (homoglif) düzeltmeleri | Gemini: E14 ✅, R10 ✅ → red team 8/10 |
+| 0.5 | 24.12.2026 | Canlı yayın, yerel iz, maliyet ve ROI betiği, 38 vakalık eval ve CI'da çevrimdışı eval, bitkisel süt ve alakasız girdi düzeltmeleri | 36/38, yanlış YEŞİL 1 (R04) |
+| 1.0 | 24.12.2026 | Hibrit RAG (vektör + BM25) ve eşik kalibrasyonu, istem sürümünün ize yazılması | RAG gösterilen doğru 12 → 23/24, yanlış kaynak 0 |

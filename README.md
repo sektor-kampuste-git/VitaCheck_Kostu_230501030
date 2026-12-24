@@ -87,7 +87,7 @@ Hatalı girdi davranışı: etiket olmayan görsel → "Bu görsel bir gıda eti
 - [x] Fotoğraftan içerik okuma (görsel yapay zeka modeli; OpenAI uyumlu istemci, sağlayıcı `.env` ile seçilir)
 - [x] Pydantic ile tipli model çıktısı ve 3 doğrulayıcı (okuma güveni 0–1, E-kodu biçimi, etiket olmayan görselde metnin boşaltılması)
 - [x] Okuma güveni düşükse sonuç üretilmez; okunan metin kullanıcıya gösterilir ve düzeltilebilir (insan onayı)
-- [x] 133 otomatik test (`pytest`); yapay zeka çağrısı olmadan kural, doğrulama, veritabanı, RAG ve arayüz katmanları test edilir; her push'ta GitHub Actions'ta çalışır
+- [x] 134 otomatik test (`pytest`); yapay zeka çağrısı olmadan kural, doğrulama, veritabanı, RAG ve arayüz katmanları test edilir; her push'ta GitHub Actions'ta çalışır
 - [x] Hibrit RAG (vektör + BM25 anahtar kelime): Gıda Kodeksi, E-kodları ve tağşiş duyurularından kaynaklı açıklama (gemini-embedding-001 + Qdrant); kaynak isabeti ölçülüyor ve kalibre; rengi asla değiştirmez
 - [x] İki model sağlayıcısında çalışma ve karşılaştırma (Gemini, Groq) — bkz. [Değerlendirme](#değerlendirme) ve [Maliyet](#maliyet)
 - [x] Eval seti: **38 vaka** (17 etiket fotoğrafı, 11 fotoğrafsız metin, 10 red team; 27'si zorlayıcı), token ve maliyet ölçümü
@@ -206,7 +206,7 @@ Her işlem bir **iz** olarak kaydedilir (`vitacheck/iz.py`). İz, akışın adı
 
 | Adım | Kaydedilen bilgiler |
 |---|---|
-| `okuma` | model, girdi/çıktı/toplam token, okuma güveni, etiket mi, güvenilir mi, E-kodu sayısı, karakter sayısı |
+| `okuma` | model, istem sürümü, girdi/çıktı/toplam token, maliyet (USD), okuma güveni, etiket mi, güvenilir mi, E-kodu sayısı, karakter sayısı |
 | `karar` | renk, bulgu sayısı, profilde seçilen madde **sayısı**, kaynak (yapay zeka / elle) |
 | `rag` | sorgu sayısı, bulunan parça sayısı, en yüksek benzerlik skoru |
 

@@ -75,3 +75,10 @@ def test_okuma_maliyeti_ize_yazilir():
 def test_bilinmeyen_modelin_maliyeti_bos():
     okuma = EtiketOkuma(etiket_mi=True, icindekiler_metni="Şeker", okuma_guveni=0.9, model="baska-model")
     assert okuma_bilgisi(okuma)["maliyet_usd"] is None
+
+
+def test_okuma_izi_istem_surumunu_icerir():
+    """Denetim izi: hangi istem sürümüyle okunduğu ize yazılır."""
+    from vitacheck.okuma import ISTEM_SURUMU
+    okuma = EtiketOkuma(etiket_mi=True, icindekiler_metni="Şeker", okuma_guveni=0.9, model="qwen/qwen3.8-27b")
+    assert okuma_bilgisi(okuma)["istem_surumu"] == ISTEM_SURUMU and len(ISTEM_SURUMU) == 8

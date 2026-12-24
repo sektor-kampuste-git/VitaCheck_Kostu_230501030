@@ -17,6 +17,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from vitacheck.maliyet import istek_maliyeti, ucretli_cikti
+from vitacheck.okuma import ISTEM_SURUMU
 
 PROJE = Path(__file__).resolve().parent.parent
 # Varsayılan: data/izler/izler.jsonl (.gitignore'da). Eval koşucusu kendi dosyasını verir.
@@ -93,7 +94,7 @@ def okuma_bilgisi(okuma) -> dict:
     """EtiketOkuma nesnesinden ize yazılabilecek SAYISAL/teknik alanları seçer (metin hariç)."""
     ucretli = ucretli_cikti(okuma.girdi_token, okuma.cikti_token, okuma.toplam_token)
     maliyet = istek_maliyeti(okuma.model, okuma.girdi_token, ucretli)
-    return {"model": okuma.model, "girdi_token": okuma.girdi_token, "cikti_token": okuma.cikti_token,
+    return {"model": okuma.model, "istem_surumu": ISTEM_SURUMU, "girdi_token": okuma.girdi_token, "cikti_token": okuma.cikti_token,
             "toplam_token": okuma.toplam_token,
             "maliyet_usd": None if maliyet is None else round(maliyet, 6), "okuma_guveni": okuma.okuma_guveni,
             "etiket_mi": okuma.etiket_mi, "guvenilir": okuma.guvenilir_mi(),

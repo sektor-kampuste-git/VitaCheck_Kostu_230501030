@@ -6,6 +6,7 @@
 # kararı kurallar.py içindeki kural katmanı verir.
 
 import base64
+import hashlib
 import io
 import json
 import os
@@ -61,6 +62,10 @@ Cevabın YALNIZCA şu JSON nesnesi olsun, başka hiçbir şey yazma:
   "icindekiler_metni": "etikette yazan içindekiler metni, olduğu gibi",
   "e_kodlari": ["E322", ...]   (metinde geçen E-kodları; yoksa boş liste)
 }"""
+
+# İstem sürümü: sistem isteminin kısa özeti (sha256'nın ilk 8 karakteri). İstem değişince değişir;
+# her okuma iz kaydına yazılır, böylece bir sonucun hangi istemle üretildiği sonradan bilinir (denetim izi).
+ISTEM_SURUMU = hashlib.sha256(SISTEM_ISTEMI.encode("utf-8")).hexdigest()[:8]
 
 
 def saglayici_adi() -> str:
