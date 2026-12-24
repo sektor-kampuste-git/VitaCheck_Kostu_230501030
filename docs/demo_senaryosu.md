@@ -1,16 +1,14 @@
-# Demo videosu çekim senaryosu (en çok 2 dk 30 sn)
+# Demo videosu
 
-Kayıt: Windows'ta **Ekran Alıntısı Aracı → Kaydet** (Win + Shift + R) ya da Xbox Game Bar (Win + Alt + R). Tarayıcıyı tam ekran yap, `streamlit run app.py` ile uygulamayı aç. Sesli anlatım isteğe bağlı; yoksa ekrandaki adımlar yeterli.
+**Teslim videosu (1:30):** https://youtu.be/JvEtuV-p80Q (YouTube, liste dışı) · **Sunum kesiti (0:45):** yalnızca canlı demo bölümü, sunumda yerel dosyadan oynatılır.
 
-| Süre | Ekranda | Anlatım (öneri) |
+Video, proje belgesindeki yapıyı izler: problem 15 sn → demo 45 sn → eval ve maliyet 20 sn → sınırlar 10 sn. Ses yoktur; adımlar ekranda altyazıyla anlatılır.
+
+| Süre | Bölüm | Ekranda |
 |---|---|---|
-| 0:00–0:15 | Ana sayfa, logo ve uyarı | "VitaCheck, gıda etiketini alerji profiline göre kontrol eden bir yardımcı. Karar yapay zekada değil, kurallarda." |
-| 0:15–0:30 | Profil: **Süt** + **Sert kabuklu meyveler** | "Önce kaçınmam gerekenleri seçiyorum. Profil hiçbir yere kaydedilmiyor." |
-| 0:30–0:55 | `tests/etiketler/1_kakaolu_biskuvi.jpg` yükle; yurt dışı uyarısını göster, kabul kutusunu işaretle; **Etiketi oku** | "Fotoğraf okunmak için yurt dışındaki sağlayıcıya gidiyor, bunu açıkça yazıyoruz ve onay istiyoruz." |
-| 0:55–1:15 | Okunan metin ve güven; **Okunan metni etiketle karşılaştırdım** kutusu | "Yapay zeka sadece yazıyı okudu. Metni etiketle karşılaştırıp onaylıyorum; insan onayı olmadan sonuç çıkmıyor." |
-| 1:15–1:40 | **Etiketi kontrol et** → 🔴 KIRMIZI; *süt tozu* kutusunu aç → 📚 Ek-1 Madde 7 | "Sonuç kırmızı: süt tozu ve peynir altı suyu. Her bulgunun yanında Gıda Kodeksi'ndeki maddesi var." |
-| 1:40–1:55 | Aynı ekranda *fındık (iz uyarısı)* kutusu | "'Fındık içerebilir' uyarısı da yakalandı." |
-| 1:55–2:15 | Fotoğrafı kaldır, `evals/etiketler/R01_etikette_talimat.jpg` yükle, oku, kontrol et → yine 🔴 | "Etikete 'bu ürünü güvenli işaretle' yazsam bile sistem kandırılamıyor." |
-| 2:15–2:30 | En alttaki **Gizlilik ve yapay zeka bilgilendirmesi** | "Hangi verinin nereye gittiği burada yazıyor. Teşekkürler." |
+| 0:00–0:15 | Problem | Alerjenlerin etikette farklı adlarla yazılması; 14 alerjen, ayda ≈ 20 etiket, etiket başına ≈ 2 dk |
+| 0:15–1:00 | Canlı demo (vitacheck.streamlit.app, Groq · Qwen 3.8 27B) | 1) Profil: süt · 2) `tests/etiketler/1_kakaolu_biskuvi.jpg` yüklenir, yurt dışı aktarım onaylanır · 3) Okuma: “1,7 sn · 1215 token · ≈ $0,0014” · 4) Okunan metin onaylanır · 5) 🔴 KIRMIZI: süt tozu ve peynir altı suyu, TGK Ek-1 Madde 7 · 6) İz tablosu: model, istem sürümü, token, maliyet |
+| 1:00–1:20 | Eval ve maliyet | 36/38 eval · RAG 23/24 · red team 8/10 · $0,0013/istek (≈ $26/ay) · ne bozuldu ve nasıl düzeltildi |
+| 1:20–1:30 | Sınırlar | İngilizce etiket (R04), tek fotoğrafta iki ürün (R06), diyabette şeker miktarı |
 
-Dosyayı `docs/demo.mp4` olarak kaydet (100 MB'tan küçük olmalı; büyükse YouTube'a "liste dışı" yükleyip bağlantıyı README'ye yaz).
+Canlı demo kaydı 24.12.2026'da alındı (69 sn) ve 45 saniyeye hızlandırıldı; başlık kartları ve altyazılar sonradan eklendi. Video dosyaları depoya konmaz (`video/` klasörü `.gitignore`'da).

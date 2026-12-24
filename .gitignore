@@ -33,3 +33,6 @@ data/izler/
 # Çevrimdışı eval çıktıları: CI her push'ta yeniden üretir (Actions özet sayfasında görünür)
 evals/sonuclar/*_cevrimdisi.*
 evals/izler/*_cevrimdisi.jsonl
+
+# Demo videoları: YouTube/Drive'a yüklenir, depoya girmez
+video/

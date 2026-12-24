@@ -7,7 +7,7 @@
 
 > Gıda alerjisi, çölyak, vegan ya da diyabet nedeniyle ürün içeriğini kontrol eden kişiler için, etiket fotoğrafını görsel bir LLM'e okutup kararı kural tabanlı bir sözlükle veren ve sonucu mevzuat kaynağıyla gösteren, Streamlit arayüzlü, eval'li bir asistan.
 
-🔗 **Canlı demo:** https://vitacheck.streamlit.app (Streamlit Community Cloud, giriş gerekmez) · 🎬 **Video (2 dk):** ⏳ eklenecek · **Durum:** prototip · 📜 **Lisans:** [MIT](LICENSE)
+🔗 **Canlı demo:** https://vitacheck.streamlit.app (Streamlit Community Cloud, giriş gerekmez) · 🎬 **Video (1:30):** https://youtu.be/JvEtuV-p80Q · **Durum:** prototip · 📜 **Lisans:** [MIT](LICENSE)
 
 > ⚠️ **Final teslim sürümü (Aralık 2026).** VitaCheck tıbbi tavsiye vermez; sonuçlar öneridir, karar kullanıcıya aittir.
 
@@ -75,7 +75,7 @@ Uygulama bu beş girdiyle uçtan uca denenir (canlı demoda ve videoda da bunlar
 
 Hatalı girdi davranışı: etiket olmayan görsel → "Bu görsel bir gıda etiketi gibi görünmüyor"; 10 MB'tan büyük ya da bozuk dosya → anlaşılır hata mesajı; API hatası → türüne göre Türkçe mesaj (429, anahtar, bağlantı).
 
-📄 [Kullanım senaryosu](docs/kullanim_senaryosu.md) · [Model kartı](docs/model_karti.md) · [Red team](evals/redteam.md) · 🎬 Demo videosu: ⏳ (en çok 2 dk; çekim planı: [docs/demo_senaryosu.md](docs/demo_senaryosu.md))
+📄 [Kullanım senaryosu](docs/kullanim_senaryosu.md) · [Model kartı](docs/model_karti.md) · [Red team](evals/redteam.md) · 🎬 [Demo videosu (1:30)](https://youtu.be/JvEtuV-p80Q) · [Video akışı](docs/demo_senaryosu.md)
 
 ## Bu sürümde neler var?
 
