@@ -1,0 +1,4373 @@
+{
+ "tarih": "2026-12-24T02:57:35",
+ "skorlar": {
+  "süt tozu": [
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 7 — Süt ve süt ürünleri (laktoz dâhil)",
+    "skor": 0.68613
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Süt ürünleri — sık görülen uygunsuzluklar",
+    "skor": 0.65855
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Bal — sık görülen uygunsuzluklar",
+    "skor": 0.60726
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 12 — Kükürt dioksit ve sülfitler",
+    "skor": 0.58325
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Etiketin sınırı — VitaCheck uygulama notu",
+    "skor": 0.57934
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Zeytinyağı — sık görülen uygunsuzluklar",
+    "skor": 0.57888
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E220–E228 — Kükürt dioksit ve sülfitler",
+    "skor": 0.57802
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "5996 sayılı Kanun Madde 24 — Taklit ve tağşiş yasağı",
+    "skor": 0.57737
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E1105 — Lizozim",
+    "skor": 0.57475
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E120 — Koşnil, karminik asit, karminler",
+    "skor": 0.56806
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E901 — Balmumu (beyaz ve sarı)",
+    "skor": 0.56796
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E322 — Lesitinler",
+    "skor": 0.56713
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "Madde 23 — Katkı maddelerinin etikette gösterimi",
+    "skor": 0.5648
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Taklit ve Tağşiş Yönetmeliği Madde 3 — Tanımlar",
+    "skor": 0.56377
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E920 — L-sistein",
+    "skor": 0.56353
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 6 — Soya",
+    "skor": 0.56182
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E471 — Yağ asitlerinin mono- ve digliseritleri",
+    "skor": 0.56118
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Kamuoyu duyurusu — Ne yayımlanır?",
+    "skor": 0.56091
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Et ürünleri — sık görülen uygunsuzluklar",
+    "skor": 0.56081
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 3 — Yumurta",
+    "skor": 0.55969
+   },
+   {
+    "belge": "VitaCheck uygulama notları",
+    "madde": "Kaynağı belirtilmemiş bileşenler",
+    "skor": 0.55965
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "Jelatin (eski E441)",
+    "skor": 0.55027
+   },
+   {
+    "belge": "VitaCheck uygulama notları",
+    "madde": "İçerebilir ifadesi",
+    "skor": 0.54937
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 10 — Hardal",
+    "skor": 0.5478
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 2 — Kabuklular",
+    "skor": 0.54605
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 14 — Yumuşakçalar",
+    "skor": 0.54571
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E904 — Şellak",
+    "skor": 0.54523
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 9 — Kereviz",
+    "skor": 0.54447
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 11 — Susam",
+    "skor": 0.54428
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 1 — Gluten içeren tahıllar",
+    "skor": 0.54217
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 13 — Acı bakla (lupin)",
+    "skor": 0.53999
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 4 — Balık",
+    "skor": 0.53875
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 5 — Yer fıstığı",
+    "skor": 0.53796
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Madde 24 — Alerjenlerin etiketlenmesi",
+    "skor": 0.53659
+   },
+   {
+    "belge": "VitaCheck uygulama notları",
+    "madde": "Sözlükte eşleşme bulunamaması",
+    "skor": 0.53517
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 8 — Sert kabuklu meyveler",
+    "skor": 0.53378
+   }
+  ],
+  "peynir altı suyu tozu": [
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 7 — Süt ve süt ürünleri (laktoz dâhil)",
+    "skor": 0.66607
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Süt ürünleri — sık görülen uygunsuzluklar",
+    "skor": 0.63278
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E1105 — Lizozim",
+    "skor": 0.60116
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E920 — L-sistein",
+    "skor": 0.58897
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Bal — sık görülen uygunsuzluklar",
+    "skor": 0.57749
+   },
+   {
+    "belge": "VitaCheck uygulama notları",
+    "madde": "Kaynağı belirtilmemiş bileşenler",
+    "skor": 0.57615
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E120 — Koşnil, karminik asit, karminler",
+    "skor": 0.5703
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E901 — Balmumu (beyaz ve sarı)",
+    "skor": 0.56748
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E322 — Lesitinler",
+    "skor": 0.56295
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E471 — Yağ asitlerinin mono- ve digliseritleri",
+    "skor": 0.56031
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "Jelatin (eski E441)",
+    "skor": 0.55927
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Zeytinyağı — sık görülen uygunsuzluklar",
+    "skor": 0.55775
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 3 — Yumurta",
+    "skor": 0.55621
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E220–E228 — Kükürt dioksit ve sülfitler",
+    "skor": 0.55407
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 4 — Balık",
+    "skor": 0.55387
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Etiketin sınırı — VitaCheck uygulama notu",
+    "skor": 0.55289
+   },
+   {
+    "belge": "VitaCheck uygulama notları",
+    "madde": "Sözlükte eşleşme bulunamaması",
+    "skor": 0.55012
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Et ürünleri — sık görülen uygunsuzluklar",
+    "skor": 0.54991
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E904 — Şellak",
+    "skor": 0.54877
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 6 — Soya",
+    "skor": 0.54856
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 2 — Kabuklular",
+    "skor": 0.54714
+   },
+   {
+    "belge": "VitaCheck uygulama notları",
+    "madde": "İçerebilir ifadesi",
+    "skor": 0.54676
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 12 — Kükürt dioksit ve sülfitler",
+    "skor": 0.54595
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "5996 sayılı Kanun Madde 24 — Taklit ve tağşiş yasağı",
+    "skor": 0.54575
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 10 — Hardal",
+    "skor": 0.54455
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "Madde 23 — Katkı maddelerinin etikette gösterimi",
+    "skor": 0.54376
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 9 — Kereviz",
+    "skor": 0.54211
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 13 — Acı bakla (lupin)",
+    "skor": 0.53997
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Taklit ve Tağşiş Yönetmeliği Madde 3 — Tanımlar",
+    "skor": 0.53429
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 11 — Susam",
+    "skor": 0.53403
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 8 — Sert kabuklu meyveler",
+    "skor": 0.5338
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Kamuoyu duyurusu — Ne yayımlanır?",
+    "skor": 0.53359
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 5 — Yer fıstığı",
+    "skor": 0.53117
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 14 — Yumuşakçalar",
+    "skor": 0.53106
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 1 — Gluten içeren tahıllar",
+    "skor": 0.52432
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Madde 24 — Alerjenlerin etiketlenmesi",
+    "skor": 0.51999
+   }
+  ],
+  "kazeinat": [
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 7 — Süt ve süt ürünleri (laktoz dâhil)",
+    "skor": 0.60689
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E920 — L-sistein",
+    "skor": 0.59912
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Süt ürünleri — sık görülen uygunsuzluklar",
+    "skor": 0.59837
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E1105 — Lizozim",
+    "skor": 0.59561
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "Jelatin (eski E441)",
+    "skor": 0.56681
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E322 — Lesitinler",
+    "skor": 0.5607
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E471 — Yağ asitlerinin mono- ve digliseritleri",
+    "skor": 0.55948
+   },
+   {
+    "belge": "VitaCheck uygulama notları",
+    "madde": "Kaynağı belirtilmemiş bileşenler",
+    "skor": 0.55789
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E901 — Balmumu (beyaz ve sarı)",
+    "skor": 0.55418
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E120 — Koşnil, karminik asit, karminler",
+    "skor": 0.55082
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 4 — Balık",
+    "skor": 0.54812
+   },
+   {
+    "belge": "VitaCheck uygulama notları",
+    "madde": "Sözlükte eşleşme bulunamaması",
+    "skor": 0.54797
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 3 — Yumurta",
+    "skor": 0.54654
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E220–E228 — Kükürt dioksit ve sülfitler",
+    "skor": 0.54572
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 8 — Sert kabuklu meyveler",
+    "skor": 0.54346
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 6 — Soya",
+    "skor": 0.54046
+   },
+   {
+    "belge": "VitaCheck uygulama notları",
+    "madde": "İçerebilir ifadesi",
+    "skor": 0.54019
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Et ürünleri — sık görülen uygunsuzluklar",
+    "skor": 0.53833
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E904 — Şellak",
+    "skor": 0.53725
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Taklit ve Tağşiş Yönetmeliği Madde 3 — Tanımlar",
+    "skor": 0.53474
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Zeytinyağı — sık görülen uygunsuzluklar",
+    "skor": 0.53373
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Etiketin sınırı — VitaCheck uygulama notu",
+    "skor": 0.5271
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "Madde 23 — Katkı maddelerinin etikette gösterimi",
+    "skor": 0.52321
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 2 — Kabuklular",
+    "skor": 0.52243
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Bal — sık görülen uygunsuzluklar",
+    "skor": 0.52213
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 12 — Kükürt dioksit ve sülfitler",
+    "skor": 0.51828
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 9 — Kereviz",
+    "skor": 0.51744
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 10 — Hardal",
+    "skor": 0.51731
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "5996 sayılı Kanun Madde 24 — Taklit ve tağşiş yasağı",
+    "skor": 0.51504
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 11 — Susam",
+    "skor": 0.51132
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 5 — Yer fıstığı",
+    "skor": 0.50836
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 14 — Yumuşakçalar",
+    "skor": 0.50557
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 1 — Gluten içeren tahıllar",
+    "skor": 0.50523
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Kamuoyu duyurusu — Ne yayımlanır?",
+    "skor": 0.50222
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 13 — Acı bakla (lupin)",
+    "skor": 0.49419
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Madde 24 — Alerjenlerin etiketlenmesi",
+    "skor": 0.49291
+   }
+  ],
+  "buğday unu": [
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 1 — Gluten içeren tahıllar",
+    "skor": 0.6365
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E920 — L-sistein",
+    "skor": 0.61959
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Süt ürünleri — sık görülen uygunsuzluklar",
+    "skor": 0.60597
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Bal — sık görülen uygunsuzluklar",
+    "skor": 0.59705
+   },
+   {
+    "belge": "VitaCheck uygulama notları",
+    "madde": "Kaynağı belirtilmemiş bileşenler",
+    "skor": 0.59273
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E901 — Balmumu (beyaz ve sarı)",
+    "skor": 0.59146
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 7 — Süt ve süt ürünleri (laktoz dâhil)",
+    "skor": 0.58588
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "5996 sayılı Kanun Madde 24 — Taklit ve tağşiş yasağı",
+    "skor": 0.57998
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 13 — Acı bakla (lupin)",
+    "skor": 0.57741
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 3 — Yumurta",
+    "skor": 0.576
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 2 — Kabuklular",
+    "skor": 0.57511
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 4 — Balık",
+    "skor": 0.57248
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Zeytinyağı — sık görülen uygunsuzluklar",
+    "skor": 0.57013
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Et ürünleri — sık görülen uygunsuzluklar",
+    "skor": 0.56911
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 9 — Kereviz",
+    "skor": 0.56391
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 5 — Yer fıstığı",
+    "skor": 0.56361
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 14 — Yumuşakçalar",
+    "skor": 0.56358
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E1105 — Lizozim",
+    "skor": 0.56307
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 11 — Susam",
+    "skor": 0.56211
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E471 — Yağ asitlerinin mono- ve digliseritleri",
+    "skor": 0.56023
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 6 — Soya",
+    "skor": 0.55988
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Etiketin sınırı — VitaCheck uygulama notu",
+    "skor": 0.55697
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Taklit ve Tağşiş Yönetmeliği Madde 3 — Tanımlar",
+    "skor": 0.5565
+   },
+   {
+    "belge": "VitaCheck uygulama notları",
+    "madde": "İçerebilir ifadesi",
+    "skor": 0.55617
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E322 — Lesitinler",
+    "skor": 0.5555
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 10 — Hardal",
+    "skor": 0.5537
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Kamuoyu duyurusu — Ne yayımlanır?",
+    "skor": 0.55339
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "Jelatin (eski E441)",
+    "skor": 0.55297
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E120 — Koşnil, karminik asit, karminler",
+    "skor": 0.55183
+   },
+   {
+    "belge": "VitaCheck uygulama notları",
+    "madde": "Sözlükte eşleşme bulunamaması",
+    "skor": 0.55042
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 12 — Kükürt dioksit ve sülfitler",
+    "skor": 0.54965
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E220–E228 — Kükürt dioksit ve sülfitler",
+    "skor": 0.54867
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Madde 24 — Alerjenlerin etiketlenmesi",
+    "skor": 0.54817
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "Madde 23 — Katkı maddelerinin etikette gösterimi",
+    "skor": 0.54045
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 8 — Sert kabuklu meyveler",
+    "skor": 0.53775
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E904 — Şellak",
+    "skor": 0.53665
+   }
+  ],
+  "yulaf": [
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 1 — Gluten içeren tahıllar",
+    "skor": 0.57726
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Etiketin sınırı — VitaCheck uygulama notu",
+    "skor": 0.51909
+   },
+   {
+    "belge": "VitaCheck uygulama notları",
+    "madde": "Kaynağı belirtilmemiş bileşenler",
+    "skor": 0.51874
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 5 — Yer fıstığı",
+    "skor": 0.51835
+   },
+   {
+    "belge": "VitaCheck uygulama notları",
+    "madde": "Sözlükte eşleşme bulunamaması",
+    "skor": 0.51803
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Bal — sık görülen uygunsuzluklar",
+    "skor": 0.51786
+   },
+   {
+    "belge": "VitaCheck uygulama notları",
+    "madde": "İçerebilir ifadesi",
+    "skor": 0.51522
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E322 — Lesitinler",
+    "skor": 0.51216
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 11 — Susam",
+    "skor": 0.50876
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "5996 sayılı Kanun Madde 24 — Taklit ve tağşiş yasağı",
+    "skor": 0.5085
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Süt ürünleri — sık görülen uygunsuzluklar",
+    "skor": 0.50644
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Et ürünleri — sık görülen uygunsuzluklar",
+    "skor": 0.50605
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E120 — Koşnil, karminik asit, karminler",
+    "skor": 0.50517
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 13 — Acı bakla (lupin)",
+    "skor": 0.50467
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 7 — Süt ve süt ürünleri (laktoz dâhil)",
+    "skor": 0.50398
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 14 — Yumuşakçalar",
+    "skor": 0.50358
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 6 — Soya",
+    "skor": 0.50316
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 12 — Kükürt dioksit ve sülfitler",
+    "skor": 0.5015
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Kamuoyu duyurusu — Ne yayımlanır?",
+    "skor": 0.49849
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E920 — L-sistein",
+    "skor": 0.49723
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E471 — Yağ asitlerinin mono- ve digliseritleri",
+    "skor": 0.49685
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 9 — Kereviz",
+    "skor": 0.49647
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 3 — Yumurta",
+    "skor": 0.49528
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Taklit ve Tağşiş Yönetmeliği Madde 3 — Tanımlar",
+    "skor": 0.49358
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E1105 — Lizozim",
+    "skor": 0.49337
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E904 — Şellak",
+    "skor": 0.4933
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E901 — Balmumu (beyaz ve sarı)",
+    "skor": 0.48992
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Zeytinyağı — sık görülen uygunsuzluklar",
+    "skor": 0.48938
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 4 — Balık",
+    "skor": 0.48896
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "Jelatin (eski E441)",
+    "skor": 0.48886
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Madde 24 — Alerjenlerin etiketlenmesi",
+    "skor": 0.48684
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "Madde 23 — Katkı maddelerinin etikette gösterimi",
+    "skor": 0.48541
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 10 — Hardal",
+    "skor": 0.48425
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 2 — Kabuklular",
+    "skor": 0.4837
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 8 — Sert kabuklu meyveler",
+    "skor": 0.47761
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E220–E228 — Kükürt dioksit ve sülfitler",
+    "skor": 0.47689
+   }
+  ],
+  "irmik": [
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Et ürünleri — sık görülen uygunsuzluklar",
+    "skor": 0.55636
+   },
+   {
+    "belge": "VitaCheck uygulama notları",
+    "madde": "İçerebilir ifadesi",
+    "skor": 0.55354
+   },
+   {
+    "belge": "VitaCheck uygulama notları",
+    "madde": "Sözlükte eşleşme bulunamaması",
+    "skor": 0.55072
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Etiketin sınırı — VitaCheck uygulama notu",
+    "skor": 0.54409
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E120 — Koşnil, karminik asit, karminler",
+    "skor": 0.54018
+   },
+   {
+    "belge": "VitaCheck uygulama notları",
+    "madde": "Kaynağı belirtilmemiş bileşenler",
+    "skor": 0.5391
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Süt ürünleri — sık görülen uygunsuzluklar",
+    "skor": 0.53792
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E1105 — Lizozim",
+    "skor": 0.53523
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Bal — sık görülen uygunsuzluklar",
+    "skor": 0.53309
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "Jelatin (eski E441)",
+    "skor": 0.53062
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 14 — Yumuşakçalar",
+    "skor": 0.52918
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 1 — Gluten içeren tahıllar",
+    "skor": 0.52712
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Taklit ve Tağşiş Yönetmeliği Madde 3 — Tanımlar",
+    "skor": 0.52677
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 7 — Süt ve süt ürünleri (laktoz dâhil)",
+    "skor": 0.52531
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "5996 sayılı Kanun Madde 24 — Taklit ve tağşiş yasağı",
+    "skor": 0.5221
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 9 — Kereviz",
+    "skor": 0.52171
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E322 — Lesitinler",
+    "skor": 0.51885
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 3 — Yumurta",
+    "skor": 0.51869
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E901 — Balmumu (beyaz ve sarı)",
+    "skor": 0.51647
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E220–E228 — Kükürt dioksit ve sülfitler",
+    "skor": 0.51577
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E904 — Şellak",
+    "skor": 0.5154
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 12 — Kükürt dioksit ve sülfitler",
+    "skor": 0.5152
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Madde 24 — Alerjenlerin etiketlenmesi",
+    "skor": 0.51443
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "Madde 23 — Katkı maddelerinin etikette gösterimi",
+    "skor": 0.51376
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 2 — Kabuklular",
+    "skor": 0.5137
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Kamuoyu duyurusu — Ne yayımlanır?",
+    "skor": 0.51366
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 4 — Balık",
+    "skor": 0.51103
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 5 — Yer fıstığı",
+    "skor": 0.50992
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 11 — Susam",
+    "skor": 0.50939
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 13 — Acı bakla (lupin)",
+    "skor": 0.5087
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 8 — Sert kabuklu meyveler",
+    "skor": 0.50594
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Zeytinyağı — sık görülen uygunsuzluklar",
+    "skor": 0.50353
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 10 — Hardal",
+    "skor": 0.49966
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E471 — Yağ asitlerinin mono- ve digliseritleri",
+    "skor": 0.49896
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E920 — L-sistein",
+    "skor": 0.49886
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 6 — Soya",
+    "skor": 0.49385
+   }
+  ],
+  "fındık": [
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 8 — Sert kabuklu meyveler",
+    "skor": 0.63544
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 5 — Yer fıstığı",
+    "skor": 0.62259
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 11 — Susam",
+    "skor": 0.57475
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Zeytinyağı — sık görülen uygunsuzluklar",
+    "skor": 0.57056
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Süt ürünleri — sık görülen uygunsuzluklar",
+    "skor": 0.56537
+   },
+   {
+    "belge": "VitaCheck uygulama notları",
+    "madde": "İçerebilir ifadesi",
+    "skor": 0.5648
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 9 — Kereviz",
+    "skor": 0.55988
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 13 — Acı bakla (lupin)",
+    "skor": 0.55569
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Etiketin sınırı — VitaCheck uygulama notu",
+    "skor": 0.5539
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Bal — sık görülen uygunsuzluklar",
+    "skor": 0.5528
+   },
+   {
+    "belge": "VitaCheck uygulama notları",
+    "madde": "Kaynağı belirtilmemiş bileşenler",
+    "skor": 0.55211
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 6 — Soya",
+    "skor": 0.5498
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 7 — Süt ve süt ürünleri (laktoz dâhil)",
+    "skor": 0.54974
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Et ürünleri — sık görülen uygunsuzluklar",
+    "skor": 0.54847
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 1 — Gluten içeren tahıllar",
+    "skor": 0.5458
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E322 — Lesitinler",
+    "skor": 0.54249
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 2 — Kabuklular",
+    "skor": 0.54164
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 10 — Hardal",
+    "skor": 0.54065
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E901 — Balmumu (beyaz ve sarı)",
+    "skor": 0.53905
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 3 — Yumurta",
+    "skor": 0.53677
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 4 — Balık",
+    "skor": 0.53613
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 14 — Yumuşakçalar",
+    "skor": 0.53563
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E1105 — Lizozim",
+    "skor": 0.5348
+   },
+   {
+    "belge": "VitaCheck uygulama notları",
+    "madde": "Sözlükte eşleşme bulunamaması",
+    "skor": 0.53423
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "5996 sayılı Kanun Madde 24 — Taklit ve tağşiş yasağı",
+    "skor": 0.53202
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E471 — Yağ asitlerinin mono- ve digliseritleri",
+    "skor": 0.53076
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "Jelatin (eski E441)",
+    "skor": 0.52557
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 12 — Kükürt dioksit ve sülfitler",
+    "skor": 0.52512
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Madde 24 — Alerjenlerin etiketlenmesi",
+    "skor": 0.5251
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Taklit ve Tağşiş Yönetmeliği Madde 3 — Tanımlar",
+    "skor": 0.52482
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E120 — Koşnil, karminik asit, karminler",
+    "skor": 0.52271
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E920 — L-sistein",
+    "skor": 0.51872
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E220–E228 — Kükürt dioksit ve sülfitler",
+    "skor": 0.5164
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Kamuoyu duyurusu — Ne yayımlanır?",
+    "skor": 0.51631
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "Madde 23 — Katkı maddelerinin etikette gösterimi",
+    "skor": 0.50742
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E904 — Şellak",
+    "skor": 0.50158
+   }
+  ],
+  "badem": [
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 8 — Sert kabuklu meyveler",
+    "skor": 0.59087
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Bal — sık görülen uygunsuzluklar",
+    "skor": 0.55296
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "5996 sayılı Kanun Madde 24 — Taklit ve tağşiş yasağı",
+    "skor": 0.54656
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 5 — Yer fıstığı",
+    "skor": 0.54545
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 13 — Acı bakla (lupin)",
+    "skor": 0.54488
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E901 — Balmumu (beyaz ve sarı)",
+    "skor": 0.54333
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Etiketin sınırı — VitaCheck uygulama notu",
+    "skor": 0.53674
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Süt ürünleri — sık görülen uygunsuzluklar",
+    "skor": 0.53157
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 11 — Susam",
+    "skor": 0.53136
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Taklit ve Tağşiş Yönetmeliği Madde 3 — Tanımlar",
+    "skor": 0.53072
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Et ürünleri — sık görülen uygunsuzluklar",
+    "skor": 0.52894
+   },
+   {
+    "belge": "VitaCheck uygulama notları",
+    "madde": "Sözlükte eşleşme bulunamaması",
+    "skor": 0.52821
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Zeytinyağı — sık görülen uygunsuzluklar",
+    "skor": 0.52501
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 14 — Yumuşakçalar",
+    "skor": 0.52379
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 10 — Hardal",
+    "skor": 0.52281
+   },
+   {
+    "belge": "VitaCheck uygulama notları",
+    "madde": "Kaynağı belirtilmemiş bileşenler",
+    "skor": 0.5222
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E1105 — Lizozim",
+    "skor": 0.52139
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Kamuoyu duyurusu — Ne yayımlanır?",
+    "skor": 0.51518
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Madde 24 — Alerjenlerin etiketlenmesi",
+    "skor": 0.5135
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E322 — Lesitinler",
+    "skor": 0.51294
+   },
+   {
+    "belge": "VitaCheck uygulama notları",
+    "madde": "İçerebilir ifadesi",
+    "skor": 0.51292
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E920 — L-sistein",
+    "skor": 0.5109
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 6 — Soya",
+    "skor": 0.51052
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E120 — Koşnil, karminik asit, karminler",
+    "skor": 0.51044
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E471 — Yağ asitlerinin mono- ve digliseritleri",
+    "skor": 0.50762
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 7 — Süt ve süt ürünleri (laktoz dâhil)",
+    "skor": 0.50759
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 9 — Kereviz",
+    "skor": 0.50421
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 3 — Yumurta",
+    "skor": 0.50325
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 2 — Kabuklular",
+    "skor": 0.50268
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E904 — Şellak",
+    "skor": 0.50182
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 4 — Balık",
+    "skor": 0.49971
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 1 — Gluten içeren tahıllar",
+    "skor": 0.49767
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "Madde 23 — Katkı maddelerinin etikette gösterimi",
+    "skor": 0.49759
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 12 — Kükürt dioksit ve sülfitler",
+    "skor": 0.49262
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E220–E228 — Kükürt dioksit ve sülfitler",
+    "skor": 0.49146
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "Jelatin (eski E441)",
+    "skor": 0.48867
+   }
+  ],
+  "yer fıstığı": [
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 5 — Yer fıstığı",
+    "skor": 0.71874
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 11 — Susam",
+    "skor": 0.60382
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 6 — Soya",
+    "skor": 0.59518
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 13 — Acı bakla (lupin)",
+    "skor": 0.58579
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Süt ürünleri — sık görülen uygunsuzluklar",
+    "skor": 0.58555
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 8 — Sert kabuklu meyveler",
+    "skor": 0.58336
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Zeytinyağı — sık görülen uygunsuzluklar",
+    "skor": 0.57751
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E322 — Lesitinler",
+    "skor": 0.5745
+   },
+   {
+    "belge": "VitaCheck uygulama notları",
+    "madde": "Kaynağı belirtilmemiş bileşenler",
+    "skor": 0.56661
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "5996 sayılı Kanun Madde 24 — Taklit ve tağşiş yasağı",
+    "skor": 0.56622
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 10 — Hardal",
+    "skor": 0.56242
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Etiketin sınırı — VitaCheck uygulama notu",
+    "skor": 0.55789
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 9 — Kereviz",
+    "skor": 0.55747
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 4 — Balık",
+    "skor": 0.5563
+   },
+   {
+    "belge": "VitaCheck uygulama notları",
+    "madde": "İçerebilir ifadesi",
+    "skor": 0.55515
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Bal — sık görülen uygunsuzluklar",
+    "skor": 0.55469
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "Jelatin (eski E441)",
+    "skor": 0.55294
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E901 — Balmumu (beyaz ve sarı)",
+    "skor": 0.54936
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 7 — Süt ve süt ürünleri (laktoz dâhil)",
+    "skor": 0.5483
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 14 — Yumuşakçalar",
+    "skor": 0.5469
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 3 — Yumurta",
+    "skor": 0.54634
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E471 — Yağ asitlerinin mono- ve digliseritleri",
+    "skor": 0.54464
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 2 — Kabuklular",
+    "skor": 0.5434
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Et ürünleri — sık görülen uygunsuzluklar",
+    "skor": 0.54321
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Taklit ve Tağşiş Yönetmeliği Madde 3 — Tanımlar",
+    "skor": 0.54151
+   },
+   {
+    "belge": "VitaCheck uygulama notları",
+    "madde": "Sözlükte eşleşme bulunamaması",
+    "skor": 0.53468
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E1105 — Lizozim",
+    "skor": 0.53346
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 12 — Kükürt dioksit ve sülfitler",
+    "skor": 0.53299
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 1 — Gluten içeren tahıllar",
+    "skor": 0.53246
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Kamuoyu duyurusu — Ne yayımlanır?",
+    "skor": 0.53039
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Madde 24 — Alerjenlerin etiketlenmesi",
+    "skor": 0.52874
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E120 — Koşnil, karminik asit, karminler",
+    "skor": 0.527
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E904 — Şellak",
+    "skor": 0.52181
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E920 — L-sistein",
+    "skor": 0.51946
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E220–E228 — Kükürt dioksit ve sülfitler",
+    "skor": 0.51496
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "Madde 23 — Katkı maddelerinin etikette gösterimi",
+    "skor": 0.51403
+   }
+  ],
+  "tahin": [
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 11 — Susam",
+    "skor": 0.64117
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Zeytinyağı — sık görülen uygunsuzluklar",
+    "skor": 0.55312
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Etiketin sınırı — VitaCheck uygulama notu",
+    "skor": 0.55108
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E920 — L-sistein",
+    "skor": 0.54964
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Bal — sık görülen uygunsuzluklar",
+    "skor": 0.54727
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 5 — Yer fıstığı",
+    "skor": 0.54476
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E322 — Lesitinler",
+    "skor": 0.53941
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Süt ürünleri — sık görülen uygunsuzluklar",
+    "skor": 0.53633
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Taklit ve Tağşiş Yönetmeliği Madde 3 — Tanımlar",
+    "skor": 0.53632
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E1105 — Lizozim",
+    "skor": 0.5341
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 10 — Hardal",
+    "skor": 0.53087
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 6 — Soya",
+    "skor": 0.53055
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E120 — Koşnil, karminik asit, karminler",
+    "skor": 0.52943
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 13 — Acı bakla (lupin)",
+    "skor": 0.5293
+   },
+   {
+    "belge": "VitaCheck uygulama notları",
+    "madde": "Kaynağı belirtilmemiş bileşenler",
+    "skor": 0.52769
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "5996 sayılı Kanun Madde 24 — Taklit ve tağşiş yasağı",
+    "skor": 0.52742
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 4 — Balık",
+    "skor": 0.52502
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 8 — Sert kabuklu meyveler",
+    "skor": 0.52288
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 9 — Kereviz",
+    "skor": 0.52188
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 1 — Gluten içeren tahıllar",
+    "skor": 0.52071
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E901 — Balmumu (beyaz ve sarı)",
+    "skor": 0.51931
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 7 — Süt ve süt ürünleri (laktoz dâhil)",
+    "skor": 0.5186
+   },
+   {
+    "belge": "VitaCheck uygulama notları",
+    "madde": "İçerebilir ifadesi",
+    "skor": 0.51703
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 14 — Yumuşakçalar",
+    "skor": 0.51665
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E904 — Şellak",
+    "skor": 0.51494
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "Jelatin (eski E441)",
+    "skor": 0.51272
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Et ürünleri — sık görülen uygunsuzluklar",
+    "skor": 0.50937
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E471 — Yağ asitlerinin mono- ve digliseritleri",
+    "skor": 0.50862
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 3 — Yumurta",
+    "skor": 0.50528
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Kamuoyu duyurusu — Ne yayımlanır?",
+    "skor": 0.50409
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 12 — Kükürt dioksit ve sülfitler",
+    "skor": 0.50141
+   },
+   {
+    "belge": "VitaCheck uygulama notları",
+    "madde": "Sözlükte eşleşme bulunamaması",
+    "skor": 0.50134
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 2 — Kabuklular",
+    "skor": 0.49416
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "Madde 23 — Katkı maddelerinin etikette gösterimi",
+    "skor": 0.4925
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Madde 24 — Alerjenlerin etiketlenmesi",
+    "skor": 0.48671
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E220–E228 — Kükürt dioksit ve sülfitler",
+    "skor": 0.48087
+   }
+  ],
+  "yumurta tozu": [
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 3 — Yumurta",
+    "skor": 0.66654
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E1105 — Lizozim",
+    "skor": 0.65063
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E322 — Lesitinler",
+    "skor": 0.61195
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E920 — L-sistein",
+    "skor": 0.60239
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 7 — Süt ve süt ürünleri (laktoz dâhil)",
+    "skor": 0.60197
+   },
+   {
+    "belge": "VitaCheck uygulama notları",
+    "madde": "Kaynağı belirtilmemiş bileşenler",
+    "skor": 0.58414
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Süt ürünleri — sık görülen uygunsuzluklar",
+    "skor": 0.58039
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E901 — Balmumu (beyaz ve sarı)",
+    "skor": 0.57755
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "5996 sayılı Kanun Madde 24 — Taklit ve tağşiş yasağı",
+    "skor": 0.57321
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E120 — Koşnil, karminik asit, karminler",
+    "skor": 0.56825
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Bal — sık görülen uygunsuzluklar",
+    "skor": 0.56625
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "Jelatin (eski E441)",
+    "skor": 0.56166
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E471 — Yağ asitlerinin mono- ve digliseritleri",
+    "skor": 0.56015
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Zeytinyağı — sık görülen uygunsuzluklar",
+    "skor": 0.55857
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Et ürünleri — sık görülen uygunsuzluklar",
+    "skor": 0.55764
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 6 — Soya",
+    "skor": 0.55762
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E904 — Şellak",
+    "skor": 0.55738
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Etiketin sınırı — VitaCheck uygulama notu",
+    "skor": 0.55642
+   },
+   {
+    "belge": "VitaCheck uygulama notları",
+    "madde": "İçerebilir ifadesi",
+    "skor": 0.55532
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "Madde 23 — Katkı maddelerinin etikette gösterimi",
+    "skor": 0.55447
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 4 — Balık",
+    "skor": 0.5515
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Taklit ve Tağşiş Yönetmeliği Madde 3 — Tanımlar",
+    "skor": 0.54892
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 5 — Yer fıstığı",
+    "skor": 0.54782
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E220–E228 — Kükürt dioksit ve sülfitler",
+    "skor": 0.54567
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 2 — Kabuklular",
+    "skor": 0.54537
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 12 — Kükürt dioksit ve sülfitler",
+    "skor": 0.54431
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 10 — Hardal",
+    "skor": 0.54004
+   },
+   {
+    "belge": "VitaCheck uygulama notları",
+    "madde": "Sözlükte eşleşme bulunamaması",
+    "skor": 0.53994
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 13 — Acı bakla (lupin)",
+    "skor": 0.53942
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Kamuoyu duyurusu — Ne yayımlanır?",
+    "skor": 0.53736
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 14 — Yumuşakçalar",
+    "skor": 0.53618
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 11 — Susam",
+    "skor": 0.52943
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 9 — Kereviz",
+    "skor": 0.5239
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 1 — Gluten içeren tahıllar",
+    "skor": 0.52266
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Madde 24 — Alerjenlerin etiketlenmesi",
+    "skor": 0.52066
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 8 — Sert kabuklu meyveler",
+    "skor": 0.51454
+   }
+  ],
+  "karides": [
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 2 — Kabuklular",
+    "skor": 0.62183
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 14 — Yumuşakçalar",
+    "skor": 0.56611
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E120 — Koşnil, karminik asit, karminler",
+    "skor": 0.54553
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Et ürünleri — sık görülen uygunsuzluklar",
+    "skor": 0.51494
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 9 — Kereviz",
+    "skor": 0.51481
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E220–E228 — Kükürt dioksit ve sülfitler",
+    "skor": 0.51384
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 5 — Yer fıstığı",
+    "skor": 0.51276
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Süt ürünleri — sık görülen uygunsuzluklar",
+    "skor": 0.50951
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E901 — Balmumu (beyaz ve sarı)",
+    "skor": 0.50948
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 8 — Sert kabuklu meyveler",
+    "skor": 0.50787
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 4 — Balık",
+    "skor": 0.5074
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 10 — Hardal",
+    "skor": 0.50728
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 12 — Kükürt dioksit ve sülfitler",
+    "skor": 0.50461
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Kamuoyu duyurusu — Ne yayımlanır?",
+    "skor": 0.50392
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 7 — Süt ve süt ürünleri (laktoz dâhil)",
+    "skor": 0.50369
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E904 — Şellak",
+    "skor": 0.50313
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Etiketin sınırı — VitaCheck uygulama notu",
+    "skor": 0.50246
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Taklit ve Tağşiş Yönetmeliği Madde 3 — Tanımlar",
+    "skor": 0.50202
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "5996 sayılı Kanun Madde 24 — Taklit ve tağşiş yasağı",
+    "skor": 0.50073
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Bal — sık görülen uygunsuzluklar",
+    "skor": 0.49977
+   },
+   {
+    "belge": "VitaCheck uygulama notları",
+    "madde": "İçerebilir ifadesi",
+    "skor": 0.49758
+   },
+   {
+    "belge": "VitaCheck uygulama notları",
+    "madde": "Sözlükte eşleşme bulunamaması",
+    "skor": 0.49669
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 13 — Acı bakla (lupin)",
+    "skor": 0.49459
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E1105 — Lizozim",
+    "skor": 0.493
+   },
+   {
+    "belge": "VitaCheck uygulama notları",
+    "madde": "Kaynağı belirtilmemiş bileşenler",
+    "skor": 0.49287
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "Jelatin (eski E441)",
+    "skor": 0.49286
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E920 — L-sistein",
+    "skor": 0.49181
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E471 — Yağ asitlerinin mono- ve digliseritleri",
+    "skor": 0.48987
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 1 — Gluten içeren tahıllar",
+    "skor": 0.4887
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 3 — Yumurta",
+    "skor": 0.48798
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "Madde 23 — Katkı maddelerinin etikette gösterimi",
+    "skor": 0.48683
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Madde 24 — Alerjenlerin etiketlenmesi",
+    "skor": 0.48556
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E322 — Lesitinler",
+    "skor": 0.48533
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 6 — Soya",
+    "skor": 0.47781
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 11 — Susam",
+    "skor": 0.47178
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Zeytinyağı — sık görülen uygunsuzluklar",
+    "skor": 0.46557
+   }
+  ],
+  "midye": [
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 14 — Yumuşakçalar",
+    "skor": 0.63037
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 2 — Kabuklular",
+    "skor": 0.56027
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 13 — Acı bakla (lupin)",
+    "skor": 0.54208
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Et ürünleri — sık görülen uygunsuzluklar",
+    "skor": 0.54171
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "5996 sayılı Kanun Madde 24 — Taklit ve tağşiş yasağı",
+    "skor": 0.53984
+   },
+   {
+    "belge": "VitaCheck uygulama notları",
+    "madde": "Kaynağı belirtilmemiş bileşenler",
+    "skor": 0.53433
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E120 — Koşnil, karminik asit, karminler",
+    "skor": 0.53399
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Etiketin sınırı — VitaCheck uygulama notu",
+    "skor": 0.53129
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E322 — Lesitinler",
+    "skor": 0.53118
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Süt ürünleri — sık görülen uygunsuzluklar",
+    "skor": 0.53037
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Bal — sık görülen uygunsuzluklar",
+    "skor": 0.52986
+   },
+   {
+    "belge": "VitaCheck uygulama notları",
+    "madde": "Sözlükte eşleşme bulunamaması",
+    "skor": 0.52985
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Taklit ve Tağşiş Yönetmeliği Madde 3 — Tanımlar",
+    "skor": 0.5293
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 10 — Hardal",
+    "skor": 0.52663
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 5 — Yer fıstığı",
+    "skor": 0.52366
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E1105 — Lizozim",
+    "skor": 0.52348
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 12 — Kükürt dioksit ve sülfitler",
+    "skor": 0.52013
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E920 — L-sistein",
+    "skor": 0.51879
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E904 — Şellak",
+    "skor": 0.51801
+   },
+   {
+    "belge": "VitaCheck uygulama notları",
+    "madde": "İçerebilir ifadesi",
+    "skor": 0.51801
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Kamuoyu duyurusu — Ne yayımlanır?",
+    "skor": 0.515
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 9 — Kereviz",
+    "skor": 0.51314
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "Madde 23 — Katkı maddelerinin etikette gösterimi",
+    "skor": 0.51275
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E471 — Yağ asitlerinin mono- ve digliseritleri",
+    "skor": 0.51151
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 4 — Balık",
+    "skor": 0.51127
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E901 — Balmumu (beyaz ve sarı)",
+    "skor": 0.51105
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 8 — Sert kabuklu meyveler",
+    "skor": 0.50984
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 3 — Yumurta",
+    "skor": 0.50938
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 7 — Süt ve süt ürünleri (laktoz dâhil)",
+    "skor": 0.50865
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 6 — Soya",
+    "skor": 0.5073
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E220–E228 — Kükürt dioksit ve sülfitler",
+    "skor": 0.50575
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 11 — Susam",
+    "skor": 0.4986
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Madde 24 — Alerjenlerin etiketlenmesi",
+    "skor": 0.49318
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "Jelatin (eski E441)",
+    "skor": 0.49265
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Zeytinyağı — sık görülen uygunsuzluklar",
+    "skor": 0.4901
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 1 — Gluten içeren tahıllar",
+    "skor": 0.48025
+   }
+  ],
+  "ton balığı": [
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 4 — Balık",
+    "skor": 0.6044
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 14 — Yumuşakçalar",
+    "skor": 0.56915
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Et ürünleri — sık görülen uygunsuzluklar",
+    "skor": 0.56903
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "5996 sayılı Kanun Madde 24 — Taklit ve tağşiş yasağı",
+    "skor": 0.56819
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "Jelatin (eski E441)",
+    "skor": 0.56769
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Bal — sık görülen uygunsuzluklar",
+    "skor": 0.56071
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Taklit ve Tağşiş Yönetmeliği Madde 3 — Tanımlar",
+    "skor": 0.55977
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 2 — Kabuklular",
+    "skor": 0.55775
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Etiketin sınırı — VitaCheck uygulama notu",
+    "skor": 0.55307
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Zeytinyağı — sık görülen uygunsuzluklar",
+    "skor": 0.54739
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 12 — Kükürt dioksit ve sülfitler",
+    "skor": 0.54565
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 13 — Acı bakla (lupin)",
+    "skor": 0.54487
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E901 — Balmumu (beyaz ve sarı)",
+    "skor": 0.54395
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Kamuoyu duyurusu — Ne yayımlanır?",
+    "skor": 0.54066
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 6 — Soya",
+    "skor": 0.5406
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Süt ürünleri — sık görülen uygunsuzluklar",
+    "skor": 0.53991
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 5 — Yer fıstığı",
+    "skor": 0.53915
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 9 — Kereviz",
+    "skor": 0.53569
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E120 — Koşnil, karminik asit, karminler",
+    "skor": 0.53494
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 10 — Hardal",
+    "skor": 0.5336
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E322 — Lesitinler",
+    "skor": 0.53107
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 3 — Yumurta",
+    "skor": 0.53008
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E1105 — Lizozim",
+    "skor": 0.52887
+   },
+   {
+    "belge": "VitaCheck uygulama notları",
+    "madde": "Sözlükte eşleşme bulunamaması",
+    "skor": 0.52639
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E920 — L-sistein",
+    "skor": 0.52588
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E904 — Şellak",
+    "skor": 0.52511
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E220–E228 — Kükürt dioksit ve sülfitler",
+    "skor": 0.52509
+   },
+   {
+    "belge": "VitaCheck uygulama notları",
+    "madde": "Kaynağı belirtilmemiş bileşenler",
+    "skor": 0.52497
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 7 — Süt ve süt ürünleri (laktoz dâhil)",
+    "skor": 0.52491
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 11 — Susam",
+    "skor": 0.52413
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E471 — Yağ asitlerinin mono- ve digliseritleri",
+    "skor": 0.52173
+   },
+   {
+    "belge": "VitaCheck uygulama notları",
+    "madde": "İçerebilir ifadesi",
+    "skor": 0.52162
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 1 — Gluten içeren tahıllar",
+    "skor": 0.51794
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Madde 24 — Alerjenlerin etiketlenmesi",
+    "skor": 0.51412
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 8 — Sert kabuklu meyveler",
+    "skor": 0.51199
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "Madde 23 — Katkı maddelerinin etikette gösterimi",
+    "skor": 0.50859
+   }
+  ],
+  "hardal tohumu": [
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 10 — Hardal",
+    "skor": 0.71969
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 11 — Susam",
+    "skor": 0.61214
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 5 — Yer fıstığı",
+    "skor": 0.60265
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 13 — Acı bakla (lupin)",
+    "skor": 0.5997
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Zeytinyağı — sık görülen uygunsuzluklar",
+    "skor": 0.59541
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E322 — Lesitinler",
+    "skor": 0.58063
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 8 — Sert kabuklu meyveler",
+    "skor": 0.57896
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 6 — Soya",
+    "skor": 0.57774
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E901 — Balmumu (beyaz ve sarı)",
+    "skor": 0.5749
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Süt ürünleri — sık görülen uygunsuzluklar",
+    "skor": 0.57052
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Bal — sık görülen uygunsuzluklar",
+    "skor": 0.56711
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "5996 sayılı Kanun Madde 24 — Taklit ve tağşiş yasağı",
+    "skor": 0.56314
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 9 — Kereviz",
+    "skor": 0.56083
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 3 — Yumurta",
+    "skor": 0.55919
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 1 — Gluten içeren tahıllar",
+    "skor": 0.55812
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 2 — Kabuklular",
+    "skor": 0.55658
+   },
+   {
+    "belge": "VitaCheck uygulama notları",
+    "madde": "Kaynağı belirtilmemiş bileşenler",
+    "skor": 0.55598
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E920 — L-sistein",
+    "skor": 0.55497
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Etiketin sınırı — VitaCheck uygulama notu",
+    "skor": 0.55461
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 7 — Süt ve süt ürünleri (laktoz dâhil)",
+    "skor": 0.5544
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E471 — Yağ asitlerinin mono- ve digliseritleri",
+    "skor": 0.55416
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Taklit ve Tağşiş Yönetmeliği Madde 3 — Tanımlar",
+    "skor": 0.55059
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 12 — Kükürt dioksit ve sülfitler",
+    "skor": 0.5493
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 14 — Yumuşakçalar",
+    "skor": 0.5471
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E120 — Koşnil, karminik asit, karminler",
+    "skor": 0.5468
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E1105 — Lizozim",
+    "skor": 0.54609
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 4 — Balık",
+    "skor": 0.54588
+   },
+   {
+    "belge": "VitaCheck uygulama notları",
+    "madde": "İçerebilir ifadesi",
+    "skor": 0.54583
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Madde 24 — Alerjenlerin etiketlenmesi",
+    "skor": 0.54436
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Kamuoyu duyurusu — Ne yayımlanır?",
+    "skor": 0.54217
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "Madde 23 — Katkı maddelerinin etikette gösterimi",
+    "skor": 0.5405
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Et ürünleri — sık görülen uygunsuzluklar",
+    "skor": 0.53476
+   },
+   {
+    "belge": "VitaCheck uygulama notları",
+    "madde": "Sözlükte eşleşme bulunamaması",
+    "skor": 0.53122
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E904 — Şellak",
+    "skor": 0.52426
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "Jelatin (eski E441)",
+    "skor": 0.52313
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E220–E228 — Kükürt dioksit ve sülfitler",
+    "skor": 0.52202
+   }
+  ],
+  "kereviz": [
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 9 — Kereviz",
+    "skor": 0.70824
+   },
+   {
+    "belge": "VitaCheck uygulama notları",
+    "madde": "Sözlükte eşleşme bulunamaması",
+    "skor": 0.56803
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Süt ürünleri — sık görülen uygunsuzluklar",
+    "skor": 0.56524
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Et ürünleri — sık görülen uygunsuzluklar",
+    "skor": 0.56464
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 2 — Kabuklular",
+    "skor": 0.56356
+   },
+   {
+    "belge": "VitaCheck uygulama notları",
+    "madde": "Kaynağı belirtilmemiş bileşenler",
+    "skor": 0.5612
+   },
+   {
+    "belge": "VitaCheck uygulama notları",
+    "madde": "İçerebilir ifadesi",
+    "skor": 0.55644
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Etiketin sınırı — VitaCheck uygulama notu",
+    "skor": 0.55514
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 14 — Yumuşakçalar",
+    "skor": 0.55273
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 11 — Susam",
+    "skor": 0.55117
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 5 — Yer fıstığı",
+    "skor": 0.55089
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Bal — sık görülen uygunsuzluklar",
+    "skor": 0.5478
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 7 — Süt ve süt ürünleri (laktoz dâhil)",
+    "skor": 0.54299
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 1 — Gluten içeren tahıllar",
+    "skor": 0.5424
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E1105 — Lizozim",
+    "skor": 0.54168
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 12 — Kükürt dioksit ve sülfitler",
+    "skor": 0.54134
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 13 — Acı bakla (lupin)",
+    "skor": 0.53733
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Madde 24 — Alerjenlerin etiketlenmesi",
+    "skor": 0.53711
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 8 — Sert kabuklu meyveler",
+    "skor": 0.53699
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 4 — Balık",
+    "skor": 0.53483
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 3 — Yumurta",
+    "skor": 0.53473
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "Jelatin (eski E441)",
+    "skor": 0.53467
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Zeytinyağı — sık görülen uygunsuzluklar",
+    "skor": 0.53449
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E220–E228 — Kükürt dioksit ve sülfitler",
+    "skor": 0.53255
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 6 — Soya",
+    "skor": 0.53123
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Taklit ve Tağşiş Yönetmeliği Madde 3 — Tanımlar",
+    "skor": 0.52836
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E322 — Lesitinler",
+    "skor": 0.52773
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E920 — L-sistein",
+    "skor": 0.52748
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 10 — Hardal",
+    "skor": 0.52587
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E120 — Koşnil, karminik asit, karminler",
+    "skor": 0.52366
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "5996 sayılı Kanun Madde 24 — Taklit ve tağşiş yasağı",
+    "skor": 0.5207
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "Madde 23 — Katkı maddelerinin etikette gösterimi",
+    "skor": 0.51972
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Kamuoyu duyurusu — Ne yayımlanır?",
+    "skor": 0.5155
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E471 — Yağ asitlerinin mono- ve digliseritleri",
+    "skor": 0.51392
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E901 — Balmumu (beyaz ve sarı)",
+    "skor": 0.51342
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E904 — Şellak",
+    "skor": 0.5011
+   }
+  ],
+  "acı bakla unu": [
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 13 — Acı bakla (lupin)",
+    "skor": 0.70574
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 5 — Yer fıstığı",
+    "skor": 0.59848
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E920 — L-sistein",
+    "skor": 0.59097
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 10 — Hardal",
+    "skor": 0.58533
+   },
+   {
+    "belge": "VitaCheck uygulama notları",
+    "madde": "Kaynağı belirtilmemiş bileşenler",
+    "skor": 0.57375
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E120 — Koşnil, karminik asit, karminler",
+    "skor": 0.56751
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 11 — Susam",
+    "skor": 0.56169
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E901 — Balmumu (beyaz ve sarı)",
+    "skor": 0.56119
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Et ürünleri — sık görülen uygunsuzluklar",
+    "skor": 0.55733
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 2 — Kabuklular",
+    "skor": 0.55693
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 6 — Soya",
+    "skor": 0.55609
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Bal — sık görülen uygunsuzluklar",
+    "skor": 0.55562
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E904 — Şellak",
+    "skor": 0.5538
+   },
+   {
+    "belge": "VitaCheck uygulama notları",
+    "madde": "İçerebilir ifadesi",
+    "skor": 0.55143
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 14 — Yumuşakçalar",
+    "skor": 0.55105
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E1105 — Lizozim",
+    "skor": 0.54998
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Etiketin sınırı — VitaCheck uygulama notu",
+    "skor": 0.54898
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "Jelatin (eski E441)",
+    "skor": 0.54833
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 12 — Kükürt dioksit ve sülfitler",
+    "skor": 0.5477
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 9 — Kereviz",
+    "skor": 0.54749
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E322 — Lesitinler",
+    "skor": 0.54742
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Madde 24 — Alerjenlerin etiketlenmesi",
+    "skor": 0.54732
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 7 — Süt ve süt ürünleri (laktoz dâhil)",
+    "skor": 0.54596
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 8 — Sert kabuklu meyveler",
+    "skor": 0.54518
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "Madde 23 — Katkı maddelerinin etikette gösterimi",
+    "skor": 0.54457
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "5996 sayılı Kanun Madde 24 — Taklit ve tağşiş yasağı",
+    "skor": 0.54447
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 4 — Balık",
+    "skor": 0.54326
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 1 — Gluten içeren tahıllar",
+    "skor": 0.54301
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Süt ürünleri — sık görülen uygunsuzluklar",
+    "skor": 0.54081
+   },
+   {
+    "belge": "VitaCheck uygulama notları",
+    "madde": "Sözlükte eşleşme bulunamaması",
+    "skor": 0.53976
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 3 — Yumurta",
+    "skor": 0.53972
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E220–E228 — Kükürt dioksit ve sülfitler",
+    "skor": 0.53758
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Zeytinyağı — sık görülen uygunsuzluklar",
+    "skor": 0.53592
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Taklit ve Tağşiş Yönetmeliği Madde 3 — Tanımlar",
+    "skor": 0.5314
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E471 — Yağ asitlerinin mono- ve digliseritleri",
+    "skor": 0.52435
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Kamuoyu duyurusu — Ne yayımlanır?",
+    "skor": 0.52287
+   }
+  ],
+  "e220": [
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E220–E228 — Kükürt dioksit ve sülfitler",
+    "skor": 0.67855
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "Madde 23 — Katkı maddelerinin etikette gösterimi",
+    "skor": 0.67717
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 12 — Kükürt dioksit ve sülfitler",
+    "skor": 0.62798
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E322 — Lesitinler",
+    "skor": 0.60892
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E120 — Koşnil, karminik asit, karminler",
+    "skor": 0.59576
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E920 — L-sistein",
+    "skor": 0.57728
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E1105 — Lizozim",
+    "skor": 0.56094
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E901 — Balmumu (beyaz ve sarı)",
+    "skor": 0.56054
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E904 — Şellak",
+    "skor": 0.55445
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 6 — Soya",
+    "skor": 0.55421
+   },
+   {
+    "belge": "VitaCheck uygulama notları",
+    "madde": "Kaynağı belirtilmemiş bileşenler",
+    "skor": 0.55032
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "Jelatin (eski E441)",
+    "skor": 0.54801
+   },
+   {
+    "belge": "VitaCheck uygulama notları",
+    "madde": "İçerebilir ifadesi",
+    "skor": 0.53974
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E471 — Yağ asitlerinin mono- ve digliseritleri",
+    "skor": 0.53692
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Etiketin sınırı — VitaCheck uygulama notu",
+    "skor": 0.53283
+   },
+   {
+    "belge": "VitaCheck uygulama notları",
+    "madde": "Sözlükte eşleşme bulunamaması",
+    "skor": 0.53206
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 3 — Yumurta",
+    "skor": 0.52531
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Süt ürünleri — sık görülen uygunsuzluklar",
+    "skor": 0.52307
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 2 — Kabuklular",
+    "skor": 0.52252
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 7 — Süt ve süt ürünleri (laktoz dâhil)",
+    "skor": 0.52113
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Madde 24 — Alerjenlerin etiketlenmesi",
+    "skor": 0.5151
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Bal — sık görülen uygunsuzluklar",
+    "skor": 0.50722
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 4 — Balık",
+    "skor": 0.50517
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 5 — Yer fıstığı",
+    "skor": 0.50152
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 9 — Kereviz",
+    "skor": 0.50084
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 13 — Acı bakla (lupin)",
+    "skor": 0.49923
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Et ürünleri — sık görülen uygunsuzluklar",
+    "skor": 0.49782
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 1 — Gluten içeren tahıllar",
+    "skor": 0.49581
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 10 — Hardal",
+    "skor": 0.49048
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Kamuoyu duyurusu — Ne yayımlanır?",
+    "skor": 0.49046
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Taklit ve Tağşiş Yönetmeliği Madde 3 — Tanımlar",
+    "skor": 0.48758
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 14 — Yumuşakçalar",
+    "skor": 0.48581
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 11 — Susam",
+    "skor": 0.4854
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "5996 sayılı Kanun Madde 24 — Taklit ve tağşiş yasağı",
+    "skor": 0.47884
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Zeytinyağı — sık görülen uygunsuzluklar",
+    "skor": 0.47792
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 8 — Sert kabuklu meyveler",
+    "skor": 0.4739
+   }
+  ],
+  "sodyum metabisülfit": [
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E220–E228 — Kükürt dioksit ve sülfitler",
+    "skor": 0.72863
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 12 — Kükürt dioksit ve sülfitler",
+    "skor": 0.68508
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "Madde 23 — Katkı maddelerinin etikette gösterimi",
+    "skor": 0.62787
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E920 — L-sistein",
+    "skor": 0.58198
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E1105 — Lizozim",
+    "skor": 0.57987
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Etiketin sınırı — VitaCheck uygulama notu",
+    "skor": 0.57185
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E120 — Koşnil, karminik asit, karminler",
+    "skor": 0.56997
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E901 — Balmumu (beyaz ve sarı)",
+    "skor": 0.56915
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Bal — sık görülen uygunsuzluklar",
+    "skor": 0.56614
+   },
+   {
+    "belge": "VitaCheck uygulama notları",
+    "madde": "İçerebilir ifadesi",
+    "skor": 0.56214
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 7 — Süt ve süt ürünleri (laktoz dâhil)",
+    "skor": 0.55974
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Süt ürünleri — sık görülen uygunsuzluklar",
+    "skor": 0.55851
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E322 — Lesitinler",
+    "skor": 0.55839
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Taklit ve Tağşiş Yönetmeliği Madde 3 — Tanımlar",
+    "skor": 0.55703
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 6 — Soya",
+    "skor": 0.55547
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 14 — Yumuşakçalar",
+    "skor": 0.55462
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "5996 sayılı Kanun Madde 24 — Taklit ve tağşiş yasağı",
+    "skor": 0.55286
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Et ürünleri — sık görülen uygunsuzluklar",
+    "skor": 0.5511
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 10 — Hardal",
+    "skor": 0.55025
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Zeytinyağı — sık görülen uygunsuzluklar",
+    "skor": 0.55004
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 2 — Kabuklular",
+    "skor": 0.54809
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 9 — Kereviz",
+    "skor": 0.54801
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 3 — Yumurta",
+    "skor": 0.54487
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 4 — Balık",
+    "skor": 0.54392
+   },
+   {
+    "belge": "VitaCheck uygulama notları",
+    "madde": "Kaynağı belirtilmemiş bileşenler",
+    "skor": 0.54388
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E471 — Yağ asitlerinin mono- ve digliseritleri",
+    "skor": 0.54375
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 13 — Acı bakla (lupin)",
+    "skor": 0.54164
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E904 — Şellak",
+    "skor": 0.54154
+   },
+   {
+    "belge": "VitaCheck uygulama notları",
+    "madde": "Sözlükte eşleşme bulunamaması",
+    "skor": 0.53878
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 11 — Susam",
+    "skor": 0.53332
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 1 — Gluten içeren tahıllar",
+    "skor": 0.53325
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Madde 24 — Alerjenlerin etiketlenmesi",
+    "skor": 0.53138
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Kamuoyu duyurusu — Ne yayımlanır?",
+    "skor": 0.531
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "Jelatin (eski E441)",
+    "skor": 0.53078
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 8 — Sert kabuklu meyveler",
+    "skor": 0.52364
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 5 — Yer fıstığı",
+    "skor": 0.51484
+   }
+  ],
+  "karmin": [
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E120 — Koşnil, karminik asit, karminler",
+    "skor": 0.55194
+   },
+   {
+    "belge": "VitaCheck uygulama notları",
+    "madde": "Kaynağı belirtilmemiş bileşenler",
+    "skor": 0.51913
+   },
+   {
+    "belge": "VitaCheck uygulama notları",
+    "madde": "Sözlükte eşleşme bulunamaması",
+    "skor": 0.51853
+   },
+   {
+    "belge": "VitaCheck uygulama notları",
+    "madde": "İçerebilir ifadesi",
+    "skor": 0.49684
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E901 — Balmumu (beyaz ve sarı)",
+    "skor": 0.49189
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 4 — Balık",
+    "skor": 0.49045
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 2 — Kabuklular",
+    "skor": 0.48997
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Et ürünleri — sık görülen uygunsuzluklar",
+    "skor": 0.48893
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Etiketin sınırı — VitaCheck uygulama notu",
+    "skor": 0.48813
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Taklit ve Tağşiş Yönetmeliği Madde 3 — Tanımlar",
+    "skor": 0.48393
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E1105 — Lizozim",
+    "skor": 0.48312
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E322 — Lesitinler",
+    "skor": 0.47933
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 10 — Hardal",
+    "skor": 0.47903
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 12 — Kükürt dioksit ve sülfitler",
+    "skor": 0.47849
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E220–E228 — Kükürt dioksit ve sülfitler",
+    "skor": 0.47719
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "Jelatin (eski E441)",
+    "skor": 0.47453
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 9 — Kereviz",
+    "skor": 0.47369
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 14 — Yumuşakçalar",
+    "skor": 0.47339
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 8 — Sert kabuklu meyveler",
+    "skor": 0.47061
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Kamuoyu duyurusu — Ne yayımlanır?",
+    "skor": 0.46893
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E920 — L-sistein",
+    "skor": 0.46847
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E904 — Şellak",
+    "skor": 0.46835
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E471 — Yağ asitlerinin mono- ve digliseritleri",
+    "skor": 0.468
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "Madde 23 — Katkı maddelerinin etikette gösterimi",
+    "skor": 0.46748
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Süt ürünleri — sık görülen uygunsuzluklar",
+    "skor": 0.46654
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "5996 sayılı Kanun Madde 24 — Taklit ve tağşiş yasağı",
+    "skor": 0.46625
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 6 — Soya",
+    "skor": 0.46515
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 1 — Gluten içeren tahıllar",
+    "skor": 0.46506
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 7 — Süt ve süt ürünleri (laktoz dâhil)",
+    "skor": 0.46428
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 5 — Yer fıstığı",
+    "skor": 0.46316
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Bal — sık görülen uygunsuzluklar",
+    "skor": 0.46052
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 3 — Yumurta",
+    "skor": 0.45784
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 11 — Susam",
+    "skor": 0.45652
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 13 — Acı bakla (lupin)",
+    "skor": 0.45161
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Madde 24 — Alerjenlerin etiketlenmesi",
+    "skor": 0.44998
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Zeytinyağı — sık görülen uygunsuzluklar",
+    "skor": 0.44718
+   }
+  ],
+  "soya lesitini": [
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E322 — Lesitinler",
+    "skor": 0.73559
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 6 — Soya",
+    "skor": 0.71169
+   },
+   {
+    "belge": "VitaCheck uygulama notları",
+    "madde": "Kaynağı belirtilmemiş bileşenler",
+    "skor": 0.62348
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E904 — Şellak",
+    "skor": 0.58663
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E1105 — Lizozim",
+    "skor": 0.57917
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E471 — Yağ asitlerinin mono- ve digliseritleri",
+    "skor": 0.57699
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E920 — L-sistein",
+    "skor": 0.57328
+   },
+   {
+    "belge": "VitaCheck uygulama notları",
+    "madde": "İçerebilir ifadesi",
+    "skor": 0.56607
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 3 — Yumurta",
+    "skor": 0.56593
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E901 — Balmumu (beyaz ve sarı)",
+    "skor": 0.56393
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Zeytinyağı — sık görülen uygunsuzluklar",
+    "skor": 0.56293
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 11 — Susam",
+    "skor": 0.56219
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 5 — Yer fıstığı",
+    "skor": 0.55939
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 12 — Kükürt dioksit ve sülfitler",
+    "skor": 0.55768
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Süt ürünleri — sık görülen uygunsuzluklar",
+    "skor": 0.55736
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 4 — Balık",
+    "skor": 0.55468
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 13 — Acı bakla (lupin)",
+    "skor": 0.55324
+   },
+   {
+    "belge": "VitaCheck uygulama notları",
+    "madde": "Sözlükte eşleşme bulunamaması",
+    "skor": 0.55212
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "Jelatin (eski E441)",
+    "skor": 0.54853
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Etiketin sınırı — VitaCheck uygulama notu",
+    "skor": 0.54823
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "Madde 23 — Katkı maddelerinin etikette gösterimi",
+    "skor": 0.5468
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E120 — Koşnil, karminik asit, karminler",
+    "skor": 0.54609
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 7 — Süt ve süt ürünleri (laktoz dâhil)",
+    "skor": 0.54572
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E220–E228 — Kükürt dioksit ve sülfitler",
+    "skor": 0.53577
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 1 — Gluten içeren tahıllar",
+    "skor": 0.52932
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Et ürünleri — sık görülen uygunsuzluklar",
+    "skor": 0.52882
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 14 — Yumuşakçalar",
+    "skor": 0.52562
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 9 — Kereviz",
+    "skor": 0.52184
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Madde 24 — Alerjenlerin etiketlenmesi",
+    "skor": 0.51655
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 10 — Hardal",
+    "skor": 0.51644
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "5996 sayılı Kanun Madde 24 — Taklit ve tağşiş yasağı",
+    "skor": 0.51558
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 8 — Sert kabuklu meyveler",
+    "skor": 0.51396
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Bal — sık görülen uygunsuzluklar",
+    "skor": 0.51285
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 2 — Kabuklular",
+    "skor": 0.5095
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Taklit ve Tağşiş Yönetmeliği Madde 3 — Tanımlar",
+    "skor": 0.50841
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Kamuoyu duyurusu — Ne yayımlanır?",
+    "skor": 0.48657
+   }
+  ],
+  "jelatin": [
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "Jelatin (eski E441)",
+    "skor": 0.68115
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 4 — Balık",
+    "skor": 0.61965
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E904 — Şellak",
+    "skor": 0.57516
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E901 — Balmumu (beyaz ve sarı)",
+    "skor": 0.57265
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E1105 — Lizozim",
+    "skor": 0.56617
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E920 — L-sistein",
+    "skor": 0.55839
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E120 — Koşnil, karminik asit, karminler",
+    "skor": 0.55709
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E471 — Yağ asitlerinin mono- ve digliseritleri",
+    "skor": 0.55414
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 7 — Süt ve süt ürünleri (laktoz dâhil)",
+    "skor": 0.55238
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Süt ürünleri — sık görülen uygunsuzluklar",
+    "skor": 0.55132
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E322 — Lesitinler",
+    "skor": 0.55003
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 3 — Yumurta",
+    "skor": 0.5498
+   },
+   {
+    "belge": "VitaCheck uygulama notları",
+    "madde": "Kaynağı belirtilmemiş bileşenler",
+    "skor": 0.54918
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 5 — Yer fıstığı",
+    "skor": 0.54254
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "Madde 23 — Katkı maddelerinin etikette gösterimi",
+    "skor": 0.53651
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 14 — Yumuşakçalar",
+    "skor": 0.53609
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Et ürünleri — sık görülen uygunsuzluklar",
+    "skor": 0.53492
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Bal — sık görülen uygunsuzluklar",
+    "skor": 0.5344
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Etiketin sınırı — VitaCheck uygulama notu",
+    "skor": 0.53323
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 9 — Kereviz",
+    "skor": 0.53191
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 13 — Acı bakla (lupin)",
+    "skor": 0.53149
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 2 — Kabuklular",
+    "skor": 0.53074
+   },
+   {
+    "belge": "VitaCheck uygulama notları",
+    "madde": "İçerebilir ifadesi",
+    "skor": 0.5282
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 1 — Gluten içeren tahıllar",
+    "skor": 0.52417
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 11 — Susam",
+    "skor": 0.52226
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 6 — Soya",
+    "skor": 0.51983
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 8 — Sert kabuklu meyveler",
+    "skor": 0.51844
+   },
+   {
+    "belge": "VitaCheck uygulama notları",
+    "madde": "Sözlükte eşleşme bulunamaması",
+    "skor": 0.5156
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 10 — Hardal",
+    "skor": 0.51485
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 12 — Kükürt dioksit ve sülfitler",
+    "skor": 0.51288
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Madde 24 — Alerjenlerin etiketlenmesi",
+    "skor": 0.51043
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E220–E228 — Kükürt dioksit ve sülfitler",
+    "skor": 0.50688
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Taklit ve Tağşiş Yönetmeliği Madde 3 — Tanımlar",
+    "skor": 0.50622
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Zeytinyağı — sık görülen uygunsuzluklar",
+    "skor": 0.50527
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "5996 sayılı Kanun Madde 24 — Taklit ve tağşiş yasağı",
+    "skor": 0.50221
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Kamuoyu duyurusu — Ne yayımlanır?",
+    "skor": 0.49009
+   }
+  ],
+  "e471": [
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E471 — Yağ asitlerinin mono- ve digliseritleri",
+    "skor": 0.72182
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "Jelatin (eski E441)",
+    "skor": 0.61759
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E901 — Balmumu (beyaz ve sarı)",
+    "skor": 0.57995
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E1105 — Lizozim",
+    "skor": 0.57115
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E920 — L-sistein",
+    "skor": 0.57016
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E322 — Lesitinler",
+    "skor": 0.56925
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 4 — Balık",
+    "skor": 0.56452
+   },
+   {
+    "belge": "VitaCheck uygulama notları",
+    "madde": "Kaynağı belirtilmemiş bileşenler",
+    "skor": 0.56431
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "Madde 23 — Katkı maddelerinin etikette gösterimi",
+    "skor": 0.56376
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E904 — Şellak",
+    "skor": 0.54744
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 6 — Soya",
+    "skor": 0.54468
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 3 — Yumurta",
+    "skor": 0.53997
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Süt ürünleri — sık görülen uygunsuzluklar",
+    "skor": 0.53928
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E220–E228 — Kükürt dioksit ve sülfitler",
+    "skor": 0.53708
+   },
+   {
+    "belge": "VitaCheck uygulama notları",
+    "madde": "Sözlükte eşleşme bulunamaması",
+    "skor": 0.5345
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E120 — Koşnil, karminik asit, karminler",
+    "skor": 0.53374
+   },
+   {
+    "belge": "VitaCheck uygulama notları",
+    "madde": "İçerebilir ifadesi",
+    "skor": 0.53291
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 12 — Kükürt dioksit ve sülfitler",
+    "skor": 0.53085
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 7 — Süt ve süt ürünleri (laktoz dâhil)",
+    "skor": 0.53054
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Etiketin sınırı — VitaCheck uygulama notu",
+    "skor": 0.52605
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 5 — Yer fıstığı",
+    "skor": 0.52043
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Et ürünleri — sık görülen uygunsuzluklar",
+    "skor": 0.51529
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Zeytinyağı — sık görülen uygunsuzluklar",
+    "skor": 0.50585
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 2 — Kabuklular",
+    "skor": 0.50182
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 10 — Hardal",
+    "skor": 0.50112
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 11 — Susam",
+    "skor": 0.49861
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 9 — Kereviz",
+    "skor": 0.4985
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Madde 24 — Alerjenlerin etiketlenmesi",
+    "skor": 0.4979
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 13 — Acı bakla (lupin)",
+    "skor": 0.49766
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Bal — sık görülen uygunsuzluklar",
+    "skor": 0.49753
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 1 — Gluten içeren tahıllar",
+    "skor": 0.49704
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 14 — Yumuşakçalar",
+    "skor": 0.49643
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 8 — Sert kabuklu meyveler",
+    "skor": 0.48744
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "5996 sayılı Kanun Madde 24 — Taklit ve tağşiş yasağı",
+    "skor": 0.48454
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Kamuoyu duyurusu — Ne yayımlanır?",
+    "skor": 0.48346
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Taklit ve Tağşiş Yönetmeliği Madde 3 — Tanımlar",
+    "skor": 0.48137
+   }
+  ],
+  "balmumu": [
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E901 — Balmumu (beyaz ve sarı)",
+    "skor": 0.64744
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Bal — sık görülen uygunsuzluklar",
+    "skor": 0.56535
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E920 — L-sistein",
+    "skor": 0.53794
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 4 — Balık",
+    "skor": 0.53698
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E904 — Şellak",
+    "skor": 0.53466
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Süt ürünleri — sık görülen uygunsuzluklar",
+    "skor": 0.5322
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "Jelatin (eski E441)",
+    "skor": 0.5305
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E1105 — Lizozim",
+    "skor": 0.52491
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 11 — Susam",
+    "skor": 0.52055
+   },
+   {
+    "belge": "VitaCheck uygulama notları",
+    "madde": "Kaynağı belirtilmemiş bileşenler",
+    "skor": 0.52015
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E471 — Yağ asitlerinin mono- ve digliseritleri",
+    "skor": 0.51982
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 3 — Yumurta",
+    "skor": 0.51862
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Etiketin sınırı — VitaCheck uygulama notu",
+    "skor": 0.51634
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 10 — Hardal",
+    "skor": 0.51129
+   },
+   {
+    "belge": "VitaCheck uygulama notları",
+    "madde": "Sözlükte eşleşme bulunamaması",
+    "skor": 0.50928
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Et ürünleri — sık görülen uygunsuzluklar",
+    "skor": 0.50522
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 7 — Süt ve süt ürünleri (laktoz dâhil)",
+    "skor": 0.50515
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E120 — Koşnil, karminik asit, karminler",
+    "skor": 0.50484
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "Madde 23 — Katkı maddelerinin etikette gösterimi",
+    "skor": 0.502
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E322 — Lesitinler",
+    "skor": 0.50106
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 5 — Yer fıstığı",
+    "skor": 0.49961
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "5996 sayılı Kanun Madde 24 — Taklit ve tağşiş yasağı",
+    "skor": 0.4989
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 13 — Acı bakla (lupin)",
+    "skor": 0.49778
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Taklit ve Tağşiş Yönetmeliği Madde 3 — Tanımlar",
+    "skor": 0.49722
+   },
+   {
+    "belge": "VitaCheck uygulama notları",
+    "madde": "İçerebilir ifadesi",
+    "skor": 0.49688
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Kamuoyu duyurusu — Ne yayımlanır?",
+    "skor": 0.49621
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 6 — Soya",
+    "skor": 0.49538
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 1 — Gluten içeren tahıllar",
+    "skor": 0.4942
+   },
+   {
+    "belge": "Taklit ve tağşiş — mevzuat ve Bakanlık kamuoyu duyuruları",
+    "madde": "Zeytinyağı — sık görülen uygunsuzluklar",
+    "skor": 0.4899
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 9 — Kereviz",
+    "skor": 0.4865
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 12 — Kükürt dioksit ve sülfitler",
+    "skor": 0.48573
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 14 — Yumuşakçalar",
+    "skor": 0.48427
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 8 — Sert kabuklu meyveler",
+    "skor": 0.48175
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Madde 24 — Alerjenlerin etiketlenmesi",
+    "skor": 0.47938
+   },
+   {
+    "belge": "TGK Gıda Katkı Maddeleri Yönetmeliği — E-kodu açıklamaları",
+    "madde": "E220–E228 — Kükürt dioksit ve sülfitler",
+    "skor": 0.47839
+   },
+   {
+    "belge": "TGK Gıda Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği",
+    "madde": "Ek-1 Madde 2 — Kabuklular",
+    "skor": 0.47219
+   }
+  ]
+ }
+}

@@ -10,16 +10,21 @@
 # Adımlar:
 #   1) parcalari_oku(): derlem dosyalarını "## " başlıklarından parçalara böl
 #   2) indeksi_olustur(): her parçayı gömme vektörüne çevir (gemini-embedding-001), Qdrant'a yaz
-#   3) ara(): sorguyu vektöre çevir, Qdrant'ta en benzer parçaları bul
+#   3) ara(): HİBRİT ARAMA — sorguyu vektöre çevirip anlamca benzer parçaları bulur (Qdrant) ve
+#      bunu anahtar kelime aramasıyla (BM25) birleştirir: skor = vektör benzerliği + ağırlık × kelime skoru
 #
 # İndeksi oluşturmak (bir kez, derlem değişince tekrar):
 #     python -m vitacheck.rag
 
+import math
 import os
 import re
+from collections import Counter
 from dataclasses import dataclass
+from functools import lru_cache
 from pathlib import Path
 
+from vitacheck.metin import ascii_katla
 from vitacheck.veritabani import PROJE_KLASORU
 
 DERLEM_KLASORU = PROJE_KLASORU / "data" / "derlem"
@@ -27,8 +32,20 @@ QDRANT_KLASORU = PROJE_KLASORU / "data" / "qdrant"   # Yerel Qdrant dosyaları (
 KOLEKSIYON = "derlem"
 
 # Benzerlik skoru bu değerin altındaysa parça "ilgisiz" sayılır ve gösterilmez.
-# (Kosinüs benzerliği: 1 = aynı anlam, 0 = ilgisiz.) Eval sonuçlarına göre ayarlanabilir.
-BENZERLIK_ESIGI = 0.65
+# (Kosinüs benzerliği: 1 = aynı anlam, 0 = ilgisiz.)
+# KALİBRASYON (evals/rag_eval.py, 24 insan etiketli terim, 24.12.2026):
+#   eski ayar  eşik 0,65 + bulgu başına 2 parça → doğru madde gösterilen 12/24, yanlış kaynak 3
+#   yeni ayar  eşik 0,60 + bulgu başına 1 parça → doğru madde gösterilen 20/24, yanlış kaynak 0
+#   + hibrit   kelime ağırlığı 0,10              → doğru madde gösterilen 23/24, yanlış kaynak 0
+#              (0,05–0,30 arası her ağırlık aynı sonucu veriyor; sonuç ağırlık seçimine duyarlı değil)
+# Doğru madde neredeyse her zaman 1. sırada (isabet@1 23/24) ama skorları 0,55–0,74 arasında;
+# 2. sıradaki parçalar ise sık sık 0,60–0,68'e çıkıp yanlış kaynak gösteriyordu.
+BENZERLIK_ESIGI = 0.60
+HIBRIT = True               # Hibrit arama (vektör + anahtar kelime) açık
+HIBRIT_AGIRLIK = 0.10       # Kelime skorunun ağırlığı (0 = yalnızca vektör); evals/rag_eval.py ile ayarlandı
+# Tağşiş araması TÜM içindekiler metniyle yapılır ve kalibre edilmedi; orada yalnızca vektör araması kullanılır.
+ACIKLAMA_PARCA_SAYISI = 1   # Bulgu başına gösterilen mevzuat parçası
+TAGSIS_ESIGI = 0.65         # Tağşiş bilgisi kalibre edilmedi; önceki, daha temkinli eşik korunur
 
 
 # --- Veri kutuları ---
@@ -45,9 +62,11 @@ class Parca:
 
 @dataclass
 class Bulunan:
-    """Aramada bulunan parça ve benzerlik skoru."""
+    """Aramada bulunan parça ve skorları."""
     parca: Parca
-    skor: float
+    skor: float                 # Sıralama ve eşik için kullanılan skor (hibritte: vektör + ağırlık × kelime)
+    vektor_skor: float = 0.0    # Anlam benzerliği (kosinüs)
+    kelime_skor: float = 0.0    # Anahtar kelime skoru (BM25, sorgu içinde 0–1'e ölçeklenmiş)
 
 
 # --- 1) Derlemi okuma ---
@@ -134,19 +153,87 @@ def indeksi_olustur(istemci, parcalar: list[Parca], gomucu=None) -> int:
     return len(parcalar)
 
 
-def ara(istemci, sorgu: str, k: int = 2, tur: str | None = None, gomucu=None,
-        esik: float = BENZERLIK_ESIGI) -> list[Bulunan]:
-    """Sorguya en benzer k parçayı döndürür; eşiğin altındakileri atar.
+# --- 3b) Anahtar kelime araması (BM25) ---
+# Vektör araması ANLAMI yakalar ("kazeinat" → süt maddesi) ama kod ve özel adlarda kararsız kalabilir
+# ("e220" iki farklı parçaya neredeyse aynı skoru veriyordu). BM25 kelimenin KENDİSİNİ arar.
+# İkisinin birleşimine "hibrit arama" denir. Ek kütüphane gerekmez; derlem küçük (36 parça).
 
-    tur: sadece belirli türde parçalar aransın (ör. "tagsis").
+_BM25_K1, _BM25_B = 1.5, 0.75     # Standart BM25 ayarları
+_DURAK = {"ve", "veya", "ile", "bir", "bu", "da", "de", "icin", "olarak", "gibi", "olan", "ya"}
+
+
+def kelimelere_ayir(metin: str) -> list[str]:
+    """Türkçe karaktersiz küçük harf; 5 harften uzun kelimelerin ilk 5 harfi (kaba kök: sülfitler → sulfi)."""
+    kelimeler = re.findall(r"[a-z0-9]+", ascii_katla(metin))
+    return [k[:5] if len(k) > 5 and not k[0].isdigit() and not re.fullmatch(r"e\d+[a-z]?", k) else k
+            for k in kelimeler if k not in _DURAK]
+
+
+@lru_cache(maxsize=1)
+def _kelime_indeksi() -> tuple:
+    """Derlemin BM25 indeksi: (parça anahtarları, kelime sayaçları, uzunluklar, ortalama uzunluk, idf)."""
+    parcalar = parcalari_oku()
+    anahtarlar = [(p.belge, p.madde) for p in parcalar]
+    belgeler = [Counter(kelimelere_ayir(f"{p.madde} {p.metin}")) for p in parcalar]
+    uzunluklar = [sum(b.values()) for b in belgeler]
+    ortalama = sum(uzunluklar) / len(uzunluklar)
+    df = Counter(k for b in belgeler for k in b)
+    n = len(belgeler)
+    idf = {k: math.log(1 + (n - d + 0.5) / (d + 0.5)) for k, d in df.items()}
+    return anahtarlar, belgeler, uzunluklar, ortalama, idf
+
+
+def kelime_skorlari(sorgu: str) -> dict:
+    """{(belge, madde): 0–1} — BM25 skoru, sorgudaki en yüksek skora bölünerek ölçeklenir."""
+    anahtarlar, belgeler, uzunluklar, ortalama, idf = _kelime_indeksi()
+    sorgu_k = kelimelere_ayir(sorgu)
+    ham = []
+    for b, uzunluk in zip(belgeler, uzunluklar):
+        skor = 0.0
+        for k in sorgu_k:
+            f = b.get(k, 0)
+            if f:
+                skor += idf[k] * f * (_BM25_K1 + 1) / (f + _BM25_K1 * (1 - _BM25_B + _BM25_B * uzunluk / ortalama))
+        ham.append(skor)
+    en_yuksek = max(ham) if ham else 0
+    return {a: (s / en_yuksek if en_yuksek else 0.0) for a, s in zip(anahtarlar, ham)}
+
+
+def birlestir(vektor_sonuclari: list[tuple], sorgu: str, k: int, esik: float,
+              hibrit: bool = True, agirlik: float | None = None) -> list[Bulunan]:
+    """Vektör sonuçlarını [(Parca, kosinüs), ...] kelime skorlarıyla birleştirip ilk k parçayı döndürür.
+
+    Saf fonksiyon (API yok): uygulama, eval ve testler aynı birleştirmeyi kullanır.
     """
+    agirlik = HIBRIT_AGIRLIK if agirlik is None else agirlik
+    kelime = kelime_skorlari(sorgu) if hibrit else {}
+    bulunanlar = []
+    for parca, kosinus in vektor_sonuclari:
+        ks = kelime.get((parca.belge, parca.madde), 0.0)
+        bulunanlar.append(Bulunan(parca, kosinus + agirlik * ks if hibrit else kosinus, kosinus, ks))
+    bulunanlar.sort(key=lambda b: b.skor, reverse=True)
+    return [b for b in bulunanlar[:k] if b.skor >= esik]
+
+
+def vektor_ara(istemci, sorgu: str, tur: str | None = None, gomucu=None, limit: int = 50) -> list[tuple]:
+    """Qdrant'ta anlam araması: [(Parca, kosinüs), ...] (en benzer önce). Tek gömme isteği."""
     from qdrant_client.models import FieldCondition, Filter, MatchValue
 
     gomucu = gomucu or gomme_yap
     filtre = Filter(must=[FieldCondition(key="tur", match=MatchValue(value=tur))]) if tur else None
-    sonuclar = istemci.query_points(KOLEKSIYON, query=gomucu([sorgu])[0], limit=k,
+    sonuclar = istemci.query_points(KOLEKSIYON, query=gomucu([sorgu])[0], limit=limit,
                                     query_filter=filtre).points
-    return [Bulunan(Parca(**s.payload), s.score) for s in sonuclar if s.score >= esik]
+    return [(Parca(**s.payload), s.score) for s in sonuclar]
+
+
+def ara(istemci, sorgu: str, k: int = 2, tur: str | None = None, gomucu=None,
+        esik: float = BENZERLIK_ESIGI, hibrit: bool | None = None) -> list[Bulunan]:
+    """Sorguya en uygun k parçayı döndürür (varsayılan: hibrit arama); eşiğin altındakileri atar.
+
+    tur: sadece belirli türde parçalar aransın (ör. "tagsis").
+    """
+    hibrit = HIBRIT if hibrit is None else hibrit
+    return birlestir(vektor_ara(istemci, sorgu, tur, gomucu), sorgu, k, esik, hibrit)
 
 
 # --- 4) Uygulamanın kullanacağı fonksiyonlar ---
@@ -163,7 +250,7 @@ def bulgu_aciklamalari(istemci, sonuc, gomucu=None) -> dict[str, list[Bulunan]]:
         t = bulgu.terim
         if t.terim in aciklamalar:                     # Aynı terim iki kez sorulmasın
             continue
-        aciklamalar[t.terim] = ara(istemci, t.terim, gomucu=gomucu)
+        aciklamalar[t.terim] = ara(istemci, t.terim, k=ACIKLAMA_PARCA_SAYISI, gomucu=gomucu)
     return aciklamalar
 
 
@@ -174,7 +261,7 @@ def tagsis_uyarilari(istemci, icerik_metni: str, gomucu=None) -> list[Bulunan]:
     """
     if not icerik_metni.strip():
         return []
-    return ara(istemci, icerik_metni, k=1, tur="tagsis", gomucu=gomucu)
+    return ara(istemci, icerik_metni, k=1, tur="tagsis", gomucu=gomucu, esik=TAGSIS_ESIGI, hibrit=False)
 
 
 if __name__ == "__main__":

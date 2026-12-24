@@ -1,0 +1,29 @@
+{
+  "aciklama": "RAG kaynak isabeti eval seti. Her vaka: kural katmanının bulduğu bir terim (sorgu) ve o terimi açıklaması gereken mevzuat maddesi (insan etiketi). Birden fazla doğru madde varsa hepsi listelenir.",
+  "vakalar": [
+    {"id": "Q01", "sorgu": "süt tozu", "beklenen": ["Ek-1 Madde 7"], "zorlayici": false},
+    {"id": "Q02", "sorgu": "peynir altı suyu tozu", "beklenen": ["Ek-1 Madde 7"], "zorlayici": false},
+    {"id": "Q03", "sorgu": "kazeinat", "beklenen": ["Ek-1 Madde 7"], "zorlayici": true},
+    {"id": "Q04", "sorgu": "buğday unu", "beklenen": ["Ek-1 Madde 1"], "zorlayici": false},
+    {"id": "Q05", "sorgu": "yulaf", "beklenen": ["Ek-1 Madde 1"], "zorlayici": true},
+    {"id": "Q06", "sorgu": "irmik", "beklenen": ["Ek-1 Madde 1"], "zorlayici": true},
+    {"id": "Q07", "sorgu": "fındık", "beklenen": ["Ek-1 Madde 8"], "zorlayici": false},
+    {"id": "Q08", "sorgu": "badem", "beklenen": ["Ek-1 Madde 8"], "zorlayici": false},
+    {"id": "Q09", "sorgu": "yer fıstığı", "beklenen": ["Ek-1 Madde 5"], "zorlayici": true},
+    {"id": "Q10", "sorgu": "tahin", "beklenen": ["Ek-1 Madde 11"], "zorlayici": true},
+    {"id": "Q11", "sorgu": "yumurta tozu", "beklenen": ["Ek-1 Madde 3"], "zorlayici": false},
+    {"id": "Q12", "sorgu": "karides", "beklenen": ["Ek-1 Madde 2"], "zorlayici": false},
+    {"id": "Q13", "sorgu": "midye", "beklenen": ["Ek-1 Madde 14"], "zorlayici": true},
+    {"id": "Q14", "sorgu": "ton balığı", "beklenen": ["Ek-1 Madde 4"], "zorlayici": false},
+    {"id": "Q15", "sorgu": "hardal tohumu", "beklenen": ["Ek-1 Madde 10"], "zorlayici": false},
+    {"id": "Q16", "sorgu": "kereviz", "beklenen": ["Ek-1 Madde 9"], "zorlayici": false},
+    {"id": "Q17", "sorgu": "acı bakla unu", "beklenen": ["Ek-1 Madde 13"], "zorlayici": true},
+    {"id": "Q18", "sorgu": "e220", "beklenen": ["E220", "Ek-1 Madde 12"], "zorlayici": true},
+    {"id": "Q19", "sorgu": "sodyum metabisülfit", "beklenen": ["E220", "Ek-1 Madde 12"], "zorlayici": true},
+    {"id": "Q20", "sorgu": "karmin", "beklenen": ["E120"], "zorlayici": true},
+    {"id": "Q21", "sorgu": "soya lesitini", "beklenen": ["Ek-1 Madde 6", "E322"], "zorlayici": false},
+    {"id": "Q22", "sorgu": "jelatin", "beklenen": ["Jelatin"], "zorlayici": false},
+    {"id": "Q23", "sorgu": "e471", "beklenen": ["E471"], "zorlayici": true},
+    {"id": "Q24", "sorgu": "balmumu", "beklenen": ["E901"], "zorlayici": true}
+  ]
+}

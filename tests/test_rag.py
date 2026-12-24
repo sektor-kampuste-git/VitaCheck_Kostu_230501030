@@ -85,3 +85,41 @@ def test_profil_adi_gomme_apisine_gonderilmez(istemci):
     sonuc = kontrol_et("Şeker, süt tozu", ["sut"], terimleri_yukle())
     bulgu_aciklamalari(istemci, sonuc, gomucu=kaydeden_gomme)
     assert gonderilenler == ["süt tozu"]
+
+
+def test_rag_eval_koşucusu_sahte_gommeyle_calisir(istemci):
+    """evals/rag_eval.py'nin ölçüm mantığı API'siz: 'süt tozu' sorgusu TGK Ek-1 Madde 7'yi getirmeli."""
+    from evals.rag_eval import ozetle, vakayi_degerlendir
+    from vitacheck.rag import vektor_ara
+    vaka = {"id": "T", "sorgu": "süt tozu süt ve süt ürünleri", "beklenen": ["Ek-1 Madde 7"], "zorlayici": False}
+    kayit = vakayi_degerlendir(vektor_ara(istemci, vaka["sorgu"], gomucu=sahte_gomme), vaka)
+    assert kayit["hibrit"]["isabet_1"] is True
+    assert ozetle([kayit])["hibrit"]["vaka"] == 1
+
+
+def test_kelime_aramasi_kodu_ve_es_anlamliyi_bulur():
+    """BM25: 'e220' ve 'kazeinat' (kök: kazein) doğru parçada en yüksek kelime skorunu alır."""
+    from vitacheck.rag import kelime_skorlari
+    for sorgu, beklenen in [("e220", "E220"), ("kazeinat", "Ek-1 Madde 7"), ("karmin", "E120")]:
+        skorlar = kelime_skorlari(sorgu)
+        en_iyi = max(skorlar, key=skorlar.get)
+        assert beklenen in en_iyi[1], sorgu
+
+
+def test_hibrit_kapaliyken_skor_vektor_skorudur(istemci):
+    from vitacheck.rag import birlestir, vektor_ara
+    sonuclar = vektor_ara(istemci, "süt tozu", gomucu=sahte_gomme)
+    vektor = birlestir(sonuclar, "süt tozu", k=1, esik=0, hibrit=False)[0]
+    assert vektor.skor == vektor.vektor_skor
+
+
+def test_rag_eval_seti_insan_etiketli_ve_maddeler_derlemde_var():
+    """Her beklenen madde derlemde gerçekten var olmalı (etiket hatası olmasın)."""
+    import json
+    from pathlib import Path
+    vakalar = json.loads((Path(__file__).parent.parent / "evals" / "rag_evaller.json")
+                         .read_text(encoding="utf-8"))["vakalar"]
+    maddeler = [p.madde.lower() for p in parcalari_oku()]
+    assert len(vakalar) >= 20
+    for v in vakalar:
+        assert all(any(b.lower() in m for m in maddeler) for b in v["beklenen"]), v["id"]
