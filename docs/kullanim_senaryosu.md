@@ -46,4 +46,4 @@ Etiketler küçük, uzun ve teknik yazılır. Aynı alerjen farklı adlarla geç
 | Kaçırılan alerjen (etiket vakaları) | 0 | 0 (Groq) / 0 (Gemini) |
 | Yanlış YEŞİL (etiket vakaları) | 0 | 0 (Groq) / 0 (Gemini; E14 düzeltildi) |
 | Bir kontrolün süresi | < 30 sn | Okuma ≈ birkaç saniye + kullanıcı onayı |
-| İstek başı maliyet | < $0,01 | ≈ $0,0013 (Groq) / ≈ $0,0052 (Gemini) |
+| İstek başı maliyet | < $0,01 | ≈ $0,0013 (Groq) / ≈ $0,0063 (Gemini) |

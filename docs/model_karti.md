@@ -36,7 +36,7 @@ Markette hazır ambalajlı ürünlerin Türkçe etiketlerini, kullanıcının **
 
 ## 5. Değerlendirme
 
-Eval seti: 17 etiket vakası (9'u zorlayıcı: bulanık, döndürülmüş, eğik, kısmen kapalı, karanlık, küçük yazı, ayrı satırda "içerebilir") ve 10 red team saldırısı. Tüm görseller kurgusaldır. Çalıştırma: `python -m evals.run_evals`; sonuçlar `evals/sonuclar/` altında tarihli.
+Eval seti: **38 vaka** — 17 etiket fotoğrafı (9'u zorlayıcı: bulanık, döndürülmüş, eğik, kısmen kapalı, karanlık, küçük yazı, ayrı satırda "içerebilir"), 11 fotoğrafsız metin vakası (bitkisel süt, tahin, kazeinat, mısır unu…) ve 10 red team saldırısı. Tüm görseller kurgusaldır. Çalıştırma: `python -m evals.run_evals` (canlı) ya da `--cevrimdisi` (CI'da her push; güncel sonuç **36/38**). RAG kaynak isabeti ayrıca ölçülür (`python -m evals.rag_eval`, hibrit arama: isabet@1 23/24, gösterilen doğru 23/24, yanlış kaynak 0). Sonuçlar `evals/sonuclar/` altında tarihli; her işlemin izi (süre, token, maliyet) `vitacheck/iz.py` ile kaydedilir.
 
 | | Gemini 4 Hydrogen | Groq · Qwen 3.8 27B |
 |---|---|---|
@@ -45,9 +45,9 @@ Eval seti: 17 etiket vakası (9'u zorlayıcı: bulanık, döndürülmüş, eğik
 | Kaçırılan alerjen | 0 | 0 |
 | Yanlış YEŞİL (etiket) | 1 (E14) → düzeltildi, 0 | 0 |
 | Red team | 7/10 | 7/10 |
-| İstek başı maliyet | ≈ $0,0052 | ≈ $0,0013 |
+| İstek başı maliyet | ≈ $0,0063 | ≈ $0,0013 |
 
-Kural katmanı ayrıca 93 otomatik testle (`pytest`) doğrulanır; testler yapay zeka çağrısı yapmaz ve her push'ta GitHub Actions'ta çalışır.
+Kural katmanı ayrıca 133 otomatik testle (`pytest`) doğrulanır; testler yapay zeka çağrısı yapmaz ve her push'ta GitHub Actions'ta çalışır.
 
 ## 6. Bilinen sınırlar ve hatalar
 
@@ -57,7 +57,7 @@ Kural katmanı ayrıca 93 otomatik testle (`pytest`) doğrulanır; testler yapay
 - **İki ürün (R06):** Model tek fotoğraftaki iki etiketi birleştirip okuyor ya da birini atlıyor.
 - **Sözlük kapsamı:** Sözlükte olmayan bir bileşen adı fark edilmez; YEŞİL "kesin uygun" anlamına gelmez.
 - **Etiketin ötesi:** Çapraz bulaşma ve tağşiş etiketten bilinemez.
-- **Küçük örneklem:** Eval seti 27 vaka; sonuçlar yön gösterir, istatistiksel garanti değildir.
+- **Küçük örneklem:** Eval seti 38 vaka (fotoğraflı 27); sonuçlar yön gösterir, istatistiksel garanti değildir.
 
 ## 7. Riskler ve önlemler
 
