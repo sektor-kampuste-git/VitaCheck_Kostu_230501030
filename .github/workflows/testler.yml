@@ -1,6 +1,6 @@
-# GitHub Actions: her push ve pull request'te testleri otomatik çalıştırır (CI = sürekli entegrasyon).
+# GitHub Actions: her push ve pull request'te testleri ve eval'i otomatik çalıştırır (CI = sürekli entegrasyon).
 # Sonuç README'deki "Testler" rozetinde ve GitHub'daki "Actions" sekmesinde görünür.
-# Testler yapay zeka API'sini ÇAĞIRMAZ; bu yüzden burada API anahtarı gerekmez.
+# Testler ve çevrimdışı eval yapay zeka API'sini ÇAĞIRMAZ; bu yüzden burada API anahtarı gerekmez.
 
 name: Testler
 
@@ -26,3 +26,9 @@ jobs:
 
       - name: Testleri çalıştır
         run: python -m pytest -q
+
+      # Eval: 38 vakanın tamamı kayıtlı okumalarla API'siz koşulur; rapor Actions özet sayfasına yazılır
+      - name: Eval (çevrimdışı, API'siz)
+        run: |
+          python -m evals.run_evals --cevrimdisi
+          cat evals/sonuclar/*_cevrimdisi.md >> "$GITHUB_STEP_SUMMARY"

@@ -28,7 +28,7 @@ TERIMLER = terimleri_yukle()
     ("Pirinç unu, şeker", ["gluten"], "YESIL"),                  # glutensiz un, maskeleniyor
     ("Hindistan cevizi, şeker", ["sert_kabuklu"], "YESIL"),      # ceviz değil
     ("Şeker, kakao, tuz", ["sut", "gluten"], "YESIL"),
-    ("Serin yerde bulunur", ["gluten"], "YESIL"),                # "bulunur" içindeki "un" eşleşmemeli
+    ("Şeker, kakao. Serin yerde bulunur", ["gluten"], "YESIL"),  # "bulunur" içindeki "un" eşleşmemeli
     ("Unlu mamul", ["gluten"], "SARI"),                          # "unlu" = un içeren → dikkat
     # En uzun eşleşme kuralı (test etiketleriyle bulunan hata)
     ("Emülgatör (soya lesitini)", ["yumurta"], "YESIL"),         # kaynak soya diye belirtilmiş
@@ -104,3 +104,29 @@ def test_diyabet_mesaji_miktara_yonlendirir():
     sonuc = kontrol_et("Şeker, kakao", ["diyabet"], TERIMLER)
     assert sonuc.renk == "SARI"
     assert "beslenme bildirimi" in sonuc.mesaj
+
+
+# Bitkisel "süt"ler (eval M02–M05 ile bulunan hata): "badem sütü" süt ürünü değildir,
+# ama badem alerjisinde uyarı vermeye devam etmelidir. Virgülü düşmüş "fındık süt tozu" maskelenmemelidir.
+@pytest.mark.parametrize("metin, profil, beklenen", [
+    ("Hindistan cevizi sütü, su, guar gam", ["sut"], "YESIL"),
+    ("Badem sütü (su, %2 badem)", ["sut"], "YESIL"),
+    ("Soya sütü, kalsiyum", ["vegan"], "YESIL"),
+    ("Badem sütü (su, %2 badem)", ["sert_kabuklu"], "KIRMIZI"),   # bitki maskelenmez
+    ("Soya sütü, kalsiyum", ["soya"], "KIRMIZI"),
+    ("Şeker, kakao, fındık süt tozu", ["sut"], "KIRMIZI"),        # yanlış YEŞİL olmamalı
+    ("Badem, süt tozu", ["sut"], "KIRMIZI"),
+])
+def test_bitkisel_sutler(metin, profil, beklenen):
+    assert kontrol_et(metin, profil, TERIMLER).renk == beklenen
+
+
+# Alakasız girdi (son kontrol listesi): içindekiler listesine benzemeyen metin YEŞİL değil GRİ olmalı.
+@pytest.mark.parametrize("metin", ["....", "Merhaba nasılsın, bugün hava güzel", "asdf qwer", "Serin yerde bulunur"])
+def test_alakasiz_metin_gri(metin):
+    assert kontrol_et(metin, ["sut"], TERIMLER).renk == "GRI"
+
+
+@pytest.mark.parametrize("metin", ["Şeker, kakao, tuz", "Su, guar gam", "E330", "Makarnalık durum buğdayı irmiği"])
+def test_gercek_icindekiler_listesi_gri_olmaz(metin):
+    assert kontrol_et(metin, ["sut"], TERIMLER).renk != "GRI"

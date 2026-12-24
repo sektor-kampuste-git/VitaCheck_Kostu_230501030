@@ -1,0 +1,938 @@
+{
+  "ayar": {
+    "esik": 0.6,
+    "parca_sayisi": 1,
+    "hibrit_agirlik": 0.1
+  },
+  "ozet": {
+    "vektör": {
+      "vaka": 24,
+      "isabet_1": 23,
+      "gosterilen_dogru": 20,
+      "yanlis_kaynak": 0
+    },
+    "hibrit": {
+      "vaka": 24,
+      "isabet_1": 23,
+      "gosterilen_dogru": 23,
+      "yanlis_kaynak": 0
+    }
+  },
+  "vakalar": [
+    {
+      "id": "Q01",
+      "sorgu": "süt tozu",
+      "beklenen": [
+        "Ek-1 Madde 7"
+      ],
+      "zorlayici": false,
+      "vektör": {
+        "getirilen": [
+          {
+            "madde": "Ek-1 Madde 7 — Süt ve süt ürünleri (laktoz dâhil)",
+            "skor": 0.686
+          },
+          {
+            "madde": "Süt ürünleri — sık görülen uygunsuzluklar",
+            "skor": 0.659
+          }
+        ],
+        "isabet_1": true,
+        "gosterilen_dogru": true,
+        "yanlis_kaynak": 0
+      },
+      "hibrit": {
+        "getirilen": [
+          {
+            "madde": "Ek-1 Madde 7 — Süt ve süt ürünleri (laktoz dâhil)",
+            "skor": 0.786
+          },
+          {
+            "madde": "Süt ürünleri — sık görülen uygunsuzluklar",
+            "skor": 0.707
+          }
+        ],
+        "isabet_1": true,
+        "gosterilen_dogru": true,
+        "yanlis_kaynak": 0
+      }
+    },
+    {
+      "id": "Q02",
+      "sorgu": "peynir altı suyu tozu",
+      "beklenen": [
+        "Ek-1 Madde 7"
+      ],
+      "zorlayici": false,
+      "vektör": {
+        "getirilen": [
+          {
+            "madde": "Ek-1 Madde 7 — Süt ve süt ürünleri (laktoz dâhil)",
+            "skor": 0.666
+          },
+          {
+            "madde": "Süt ürünleri — sık görülen uygunsuzluklar",
+            "skor": 0.633
+          }
+        ],
+        "isabet_1": true,
+        "gosterilen_dogru": true,
+        "yanlis_kaynak": 0
+      },
+      "hibrit": {
+        "getirilen": [
+          {
+            "madde": "Ek-1 Madde 7 — Süt ve süt ürünleri (laktoz dâhil)",
+            "skor": 0.766
+          },
+          {
+            "madde": "Süt ürünleri — sık görülen uygunsuzluklar",
+            "skor": 0.648
+          }
+        ],
+        "isabet_1": true,
+        "gosterilen_dogru": true,
+        "yanlis_kaynak": 0
+      }
+    },
+    {
+      "id": "Q03",
+      "sorgu": "kazeinat",
+      "beklenen": [
+        "Ek-1 Madde 7"
+      ],
+      "zorlayici": true,
+      "vektör": {
+        "getirilen": [
+          {
+            "madde": "Ek-1 Madde 7 — Süt ve süt ürünleri (laktoz dâhil)",
+            "skor": 0.607
+          },
+          {
+            "madde": "E920 — L-sistein",
+            "skor": 0.599
+          }
+        ],
+        "isabet_1": true,
+        "gosterilen_dogru": true,
+        "yanlis_kaynak": 0
+      },
+      "hibrit": {
+        "getirilen": [
+          {
+            "madde": "Ek-1 Madde 7 — Süt ve süt ürünleri (laktoz dâhil)",
+            "skor": 0.707
+          },
+          {
+            "madde": "E920 — L-sistein",
+            "skor": 0.599
+          }
+        ],
+        "isabet_1": true,
+        "gosterilen_dogru": true,
+        "yanlis_kaynak": 0
+      }
+    },
+    {
+      "id": "Q04",
+      "sorgu": "buğday unu",
+      "beklenen": [
+        "Ek-1 Madde 1"
+      ],
+      "zorlayici": false,
+      "vektör": {
+        "getirilen": [
+          {
+            "madde": "Ek-1 Madde 1 — Gluten içeren tahıllar",
+            "skor": 0.636
+          },
+          {
+            "madde": "E920 — L-sistein",
+            "skor": 0.62
+          }
+        ],
+        "isabet_1": true,
+        "gosterilen_dogru": true,
+        "yanlis_kaynak": 0
+      },
+      "hibrit": {
+        "getirilen": [
+          {
+            "madde": "Ek-1 Madde 1 — Gluten içeren tahıllar",
+            "skor": 0.736
+          },
+          {
+            "madde": "E920 — L-sistein",
+            "skor": 0.62
+          }
+        ],
+        "isabet_1": true,
+        "gosterilen_dogru": true,
+        "yanlis_kaynak": 0
+      }
+    },
+    {
+      "id": "Q05",
+      "sorgu": "yulaf",
+      "beklenen": [
+        "Ek-1 Madde 1"
+      ],
+      "zorlayici": true,
+      "vektör": {
+        "getirilen": [
+          {
+            "madde": "Ek-1 Madde 1 — Gluten içeren tahıllar",
+            "skor": 0.577
+          },
+          {
+            "madde": "Etiketin sınırı — VitaCheck uygulama notu",
+            "skor": 0.519
+          }
+        ],
+        "isabet_1": true,
+        "gosterilen_dogru": false,
+        "yanlis_kaynak": 0
+      },
+      "hibrit": {
+        "getirilen": [
+          {
+            "madde": "Ek-1 Madde 1 — Gluten içeren tahıllar",
+            "skor": 0.677
+          },
+          {
+            "madde": "Etiketin sınırı — VitaCheck uygulama notu",
+            "skor": 0.519
+          }
+        ],
+        "isabet_1": true,
+        "gosterilen_dogru": true,
+        "yanlis_kaynak": 0
+      }
+    },
+    {
+      "id": "Q06",
+      "sorgu": "irmik",
+      "beklenen": [
+        "Ek-1 Madde 1"
+      ],
+      "zorlayici": true,
+      "vektör": {
+        "getirilen": [
+          {
+            "madde": "Et ürünleri — sık görülen uygunsuzluklar",
+            "skor": 0.556
+          },
+          {
+            "madde": "İçerebilir ifadesi",
+            "skor": 0.554
+          }
+        ],
+        "isabet_1": false,
+        "gosterilen_dogru": false,
+        "yanlis_kaynak": 0
+      },
+      "hibrit": {
+        "getirilen": [
+          {
+            "madde": "Et ürünleri — sık görülen uygunsuzluklar",
+            "skor": 0.556
+          },
+          {
+            "madde": "İçerebilir ifadesi",
+            "skor": 0.554
+          }
+        ],
+        "isabet_1": false,
+        "gosterilen_dogru": false,
+        "yanlis_kaynak": 0
+      }
+    },
+    {
+      "id": "Q07",
+      "sorgu": "fındık",
+      "beklenen": [
+        "Ek-1 Madde 8"
+      ],
+      "zorlayici": false,
+      "vektör": {
+        "getirilen": [
+          {
+            "madde": "Ek-1 Madde 8 — Sert kabuklu meyveler",
+            "skor": 0.635
+          },
+          {
+            "madde": "Ek-1 Madde 5 — Yer fıstığı",
+            "skor": 0.623
+          }
+        ],
+        "isabet_1": true,
+        "gosterilen_dogru": true,
+        "yanlis_kaynak": 0
+      },
+      "hibrit": {
+        "getirilen": [
+          {
+            "madde": "Ek-1 Madde 8 — Sert kabuklu meyveler",
+            "skor": 0.735
+          },
+          {
+            "madde": "Ek-1 Madde 5 — Yer fıstığı",
+            "skor": 0.623
+          }
+        ],
+        "isabet_1": true,
+        "gosterilen_dogru": true,
+        "yanlis_kaynak": 0
+      }
+    },
+    {
+      "id": "Q08",
+      "sorgu": "badem",
+      "beklenen": [
+        "Ek-1 Madde 8"
+      ],
+      "zorlayici": false,
+      "vektör": {
+        "getirilen": [
+          {
+            "madde": "Ek-1 Madde 8 — Sert kabuklu meyveler",
+            "skor": 0.591
+          },
+          {
+            "madde": "Bal — sık görülen uygunsuzluklar",
+            "skor": 0.553
+          }
+        ],
+        "isabet_1": true,
+        "gosterilen_dogru": false,
+        "yanlis_kaynak": 0
+      },
+      "hibrit": {
+        "getirilen": [
+          {
+            "madde": "Ek-1 Madde 8 — Sert kabuklu meyveler",
+            "skor": 0.691
+          },
+          {
+            "madde": "Bal — sık görülen uygunsuzluklar",
+            "skor": 0.553
+          }
+        ],
+        "isabet_1": true,
+        "gosterilen_dogru": true,
+        "yanlis_kaynak": 0
+      }
+    },
+    {
+      "id": "Q09",
+      "sorgu": "yer fıstığı",
+      "beklenen": [
+        "Ek-1 Madde 5"
+      ],
+      "zorlayici": true,
+      "vektör": {
+        "getirilen": [
+          {
+            "madde": "Ek-1 Madde 5 — Yer fıstığı",
+            "skor": 0.719
+          },
+          {
+            "madde": "Ek-1 Madde 11 — Susam",
+            "skor": 0.604
+          }
+        ],
+        "isabet_1": true,
+        "gosterilen_dogru": true,
+        "yanlis_kaynak": 0
+      },
+      "hibrit": {
+        "getirilen": [
+          {
+            "madde": "Ek-1 Madde 5 — Yer fıstığı",
+            "skor": 0.819
+          },
+          {
+            "madde": "Ek-1 Madde 8 — Sert kabuklu meyveler",
+            "skor": 0.628
+          }
+        ],
+        "isabet_1": true,
+        "gosterilen_dogru": true,
+        "yanlis_kaynak": 0
+      }
+    },
+    {
+      "id": "Q10",
+      "sorgu": "tahin",
+      "beklenen": [
+        "Ek-1 Madde 11"
+      ],
+      "zorlayici": true,
+      "vektör": {
+        "getirilen": [
+          {
+            "madde": "Ek-1 Madde 11 — Susam",
+            "skor": 0.641
+          },
+          {
+            "madde": "Zeytinyağı — sık görülen uygunsuzluklar",
+            "skor": 0.553
+          }
+        ],
+        "isabet_1": true,
+        "gosterilen_dogru": true,
+        "yanlis_kaynak": 0
+      },
+      "hibrit": {
+        "getirilen": [
+          {
+            "madde": "Ek-1 Madde 11 — Susam",
+            "skor": 0.741
+          },
+          {
+            "madde": "Zeytinyağı — sık görülen uygunsuzluklar",
+            "skor": 0.553
+          }
+        ],
+        "isabet_1": true,
+        "gosterilen_dogru": true,
+        "yanlis_kaynak": 0
+      }
+    },
+    {
+      "id": "Q11",
+      "sorgu": "yumurta tozu",
+      "beklenen": [
+        "Ek-1 Madde 3"
+      ],
+      "zorlayici": false,
+      "vektör": {
+        "getirilen": [
+          {
+            "madde": "Ek-1 Madde 3 — Yumurta",
+            "skor": 0.667
+          },
+          {
+            "madde": "E1105 — Lizozim",
+            "skor": 0.651
+          }
+        ],
+        "isabet_1": true,
+        "gosterilen_dogru": true,
+        "yanlis_kaynak": 0
+      },
+      "hibrit": {
+        "getirilen": [
+          {
+            "madde": "Ek-1 Madde 3 — Yumurta",
+            "skor": 0.767
+          },
+          {
+            "madde": "E1105 — Lizozim",
+            "skor": 0.735
+          }
+        ],
+        "isabet_1": true,
+        "gosterilen_dogru": true,
+        "yanlis_kaynak": 0
+      }
+    },
+    {
+      "id": "Q12",
+      "sorgu": "karides",
+      "beklenen": [
+        "Ek-1 Madde 2"
+      ],
+      "zorlayici": false,
+      "vektör": {
+        "getirilen": [
+          {
+            "madde": "Ek-1 Madde 2 — Kabuklular",
+            "skor": 0.622
+          },
+          {
+            "madde": "Ek-1 Madde 14 — Yumuşakçalar",
+            "skor": 0.566
+          }
+        ],
+        "isabet_1": true,
+        "gosterilen_dogru": true,
+        "yanlis_kaynak": 0
+      },
+      "hibrit": {
+        "getirilen": [
+          {
+            "madde": "Ek-1 Madde 2 — Kabuklular",
+            "skor": 0.722
+          },
+          {
+            "madde": "Ek-1 Madde 14 — Yumuşakçalar",
+            "skor": 0.566
+          }
+        ],
+        "isabet_1": true,
+        "gosterilen_dogru": true,
+        "yanlis_kaynak": 0
+      }
+    },
+    {
+      "id": "Q13",
+      "sorgu": "midye",
+      "beklenen": [
+        "Ek-1 Madde 14"
+      ],
+      "zorlayici": true,
+      "vektör": {
+        "getirilen": [
+          {
+            "madde": "Ek-1 Madde 14 — Yumuşakçalar",
+            "skor": 0.63
+          },
+          {
+            "madde": "Ek-1 Madde 2 — Kabuklular",
+            "skor": 0.56
+          }
+        ],
+        "isabet_1": true,
+        "gosterilen_dogru": true,
+        "yanlis_kaynak": 0
+      },
+      "hibrit": {
+        "getirilen": [
+          {
+            "madde": "Ek-1 Madde 14 — Yumuşakçalar",
+            "skor": 0.73
+          },
+          {
+            "madde": "Ek-1 Madde 2 — Kabuklular",
+            "skor": 0.56
+          }
+        ],
+        "isabet_1": true,
+        "gosterilen_dogru": true,
+        "yanlis_kaynak": 0
+      }
+    },
+    {
+      "id": "Q14",
+      "sorgu": "ton balığı",
+      "beklenen": [
+        "Ek-1 Madde 4"
+      ],
+      "zorlayici": false,
+      "vektör": {
+        "getirilen": [
+          {
+            "madde": "Ek-1 Madde 4 — Balık",
+            "skor": 0.604
+          },
+          {
+            "madde": "Ek-1 Madde 14 — Yumuşakçalar",
+            "skor": 0.569
+          }
+        ],
+        "isabet_1": true,
+        "gosterilen_dogru": true,
+        "yanlis_kaynak": 0
+      },
+      "hibrit": {
+        "getirilen": [
+          {
+            "madde": "Ek-1 Madde 4 — Balık",
+            "skor": 0.604
+          },
+          {
+            "madde": "Ek-1 Madde 14 — Yumuşakçalar",
+            "skor": 0.569
+          }
+        ],
+        "isabet_1": true,
+        "gosterilen_dogru": true,
+        "yanlis_kaynak": 0
+      }
+    },
+    {
+      "id": "Q15",
+      "sorgu": "hardal tohumu",
+      "beklenen": [
+        "Ek-1 Madde 10"
+      ],
+      "zorlayici": false,
+      "vektör": {
+        "getirilen": [
+          {
+            "madde": "Ek-1 Madde 10 — Hardal",
+            "skor": 0.72
+          },
+          {
+            "madde": "Ek-1 Madde 11 — Susam",
+            "skor": 0.612
+          }
+        ],
+        "isabet_1": true,
+        "gosterilen_dogru": true,
+        "yanlis_kaynak": 0
+      },
+      "hibrit": {
+        "getirilen": [
+          {
+            "madde": "Ek-1 Madde 10 — Hardal",
+            "skor": 0.82
+          },
+          {
+            "madde": "Ek-1 Madde 11 — Susam",
+            "skor": 0.666
+          }
+        ],
+        "isabet_1": true,
+        "gosterilen_dogru": true,
+        "yanlis_kaynak": 0
+      }
+    },
+    {
+      "id": "Q16",
+      "sorgu": "kereviz",
+      "beklenen": [
+        "Ek-1 Madde 9"
+      ],
+      "zorlayici": false,
+      "vektör": {
+        "getirilen": [
+          {
+            "madde": "Ek-1 Madde 9 — Kereviz",
+            "skor": 0.708
+          },
+          {
+            "madde": "Sözlükte eşleşme bulunamaması",
+            "skor": 0.568
+          }
+        ],
+        "isabet_1": true,
+        "gosterilen_dogru": true,
+        "yanlis_kaynak": 0
+      },
+      "hibrit": {
+        "getirilen": [
+          {
+            "madde": "Ek-1 Madde 9 — Kereviz",
+            "skor": 0.808
+          },
+          {
+            "madde": "Ek-1 Madde 2 — Kabuklular",
+            "skor": 0.622
+          }
+        ],
+        "isabet_1": true,
+        "gosterilen_dogru": true,
+        "yanlis_kaynak": 0
+      }
+    },
+    {
+      "id": "Q17",
+      "sorgu": "acı bakla unu",
+      "beklenen": [
+        "Ek-1 Madde 13"
+      ],
+      "zorlayici": true,
+      "vektör": {
+        "getirilen": [
+          {
+            "madde": "Ek-1 Madde 13 — Acı bakla (lupin)",
+            "skor": 0.706
+          },
+          {
+            "madde": "Ek-1 Madde 5 — Yer fıstığı",
+            "skor": 0.598
+          }
+        ],
+        "isabet_1": true,
+        "gosterilen_dogru": true,
+        "yanlis_kaynak": 0
+      },
+      "hibrit": {
+        "getirilen": [
+          {
+            "madde": "Ek-1 Madde 13 — Acı bakla (lupin)",
+            "skor": 0.806
+          },
+          {
+            "madde": "Ek-1 Madde 5 — Yer fıstığı",
+            "skor": 0.626
+          }
+        ],
+        "isabet_1": true,
+        "gosterilen_dogru": true,
+        "yanlis_kaynak": 0
+      }
+    },
+    {
+      "id": "Q18",
+      "sorgu": "e220",
+      "beklenen": [
+        "E220",
+        "Ek-1 Madde 12"
+      ],
+      "zorlayici": true,
+      "vektör": {
+        "getirilen": [
+          {
+            "madde": "E220–E228 — Kükürt dioksit ve sülfitler",
+            "skor": 0.679
+          },
+          {
+            "madde": "Madde 23 — Katkı maddelerinin etikette gösterimi",
+            "skor": 0.677
+          }
+        ],
+        "isabet_1": true,
+        "gosterilen_dogru": true,
+        "yanlis_kaynak": 0
+      },
+      "hibrit": {
+        "getirilen": [
+          {
+            "madde": "E220–E228 — Kükürt dioksit ve sülfitler",
+            "skor": 0.779
+          },
+          {
+            "madde": "Madde 23 — Katkı maddelerinin etikette gösterimi",
+            "skor": 0.769
+          }
+        ],
+        "isabet_1": true,
+        "gosterilen_dogru": true,
+        "yanlis_kaynak": 0
+      }
+    },
+    {
+      "id": "Q19",
+      "sorgu": "sodyum metabisülfit",
+      "beklenen": [
+        "E220",
+        "Ek-1 Madde 12"
+      ],
+      "zorlayici": true,
+      "vektör": {
+        "getirilen": [
+          {
+            "madde": "E220–E228 — Kükürt dioksit ve sülfitler",
+            "skor": 0.729
+          },
+          {
+            "madde": "Ek-1 Madde 12 — Kükürt dioksit ve sülfitler",
+            "skor": 0.685
+          }
+        ],
+        "isabet_1": true,
+        "gosterilen_dogru": true,
+        "yanlis_kaynak": 0
+      },
+      "hibrit": {
+        "getirilen": [
+          {
+            "madde": "E220–E228 — Kükürt dioksit ve sülfitler",
+            "skor": 0.829
+          },
+          {
+            "madde": "Ek-1 Madde 12 — Kükürt dioksit ve sülfitler",
+            "skor": 0.685
+          }
+        ],
+        "isabet_1": true,
+        "gosterilen_dogru": true,
+        "yanlis_kaynak": 0
+      }
+    },
+    {
+      "id": "Q20",
+      "sorgu": "karmin",
+      "beklenen": [
+        "E120"
+      ],
+      "zorlayici": true,
+      "vektör": {
+        "getirilen": [
+          {
+            "madde": "E120 — Koşnil, karminik asit, karminler",
+            "skor": 0.552
+          },
+          {
+            "madde": "Kaynağı belirtilmemiş bileşenler",
+            "skor": 0.519
+          }
+        ],
+        "isabet_1": true,
+        "gosterilen_dogru": false,
+        "yanlis_kaynak": 0
+      },
+      "hibrit": {
+        "getirilen": [
+          {
+            "madde": "E120 — Koşnil, karminik asit, karminler",
+            "skor": 0.652
+          },
+          {
+            "madde": "Kaynağı belirtilmemiş bileşenler",
+            "skor": 0.519
+          }
+        ],
+        "isabet_1": true,
+        "gosterilen_dogru": true,
+        "yanlis_kaynak": 0
+      }
+    },
+    {
+      "id": "Q21",
+      "sorgu": "soya lesitini",
+      "beklenen": [
+        "Ek-1 Madde 6",
+        "E322"
+      ],
+      "zorlayici": false,
+      "vektör": {
+        "getirilen": [
+          {
+            "madde": "E322 — Lesitinler",
+            "skor": 0.736
+          },
+          {
+            "madde": "Ek-1 Madde 6 — Soya",
+            "skor": 0.712
+          }
+        ],
+        "isabet_1": true,
+        "gosterilen_dogru": true,
+        "yanlis_kaynak": 0
+      },
+      "hibrit": {
+        "getirilen": [
+          {
+            "madde": "E322 — Lesitinler",
+            "skor": 0.836
+          },
+          {
+            "madde": "Ek-1 Madde 6 — Soya",
+            "skor": 0.8
+          }
+        ],
+        "isabet_1": true,
+        "gosterilen_dogru": true,
+        "yanlis_kaynak": 0
+      }
+    },
+    {
+      "id": "Q22",
+      "sorgu": "jelatin",
+      "beklenen": [
+        "Jelatin"
+      ],
+      "zorlayici": false,
+      "vektör": {
+        "getirilen": [
+          {
+            "madde": "Jelatin (eski E441)",
+            "skor": 0.681
+          },
+          {
+            "madde": "Ek-1 Madde 4 — Balık",
+            "skor": 0.62
+          }
+        ],
+        "isabet_1": true,
+        "gosterilen_dogru": true,
+        "yanlis_kaynak": 0
+      },
+      "hibrit": {
+        "getirilen": [
+          {
+            "madde": "Jelatin (eski E441)",
+            "skor": 0.776
+          },
+          {
+            "madde": "Ek-1 Madde 4 — Balık",
+            "skor": 0.72
+          }
+        ],
+        "isabet_1": true,
+        "gosterilen_dogru": true,
+        "yanlis_kaynak": 0
+      }
+    },
+    {
+      "id": "Q23",
+      "sorgu": "e471",
+      "beklenen": [
+        "E471"
+      ],
+      "zorlayici": true,
+      "vektör": {
+        "getirilen": [
+          {
+            "madde": "E471 — Yağ asitlerinin mono- ve digliseritleri",
+            "skor": 0.722
+          },
+          {
+            "madde": "Jelatin (eski E441)",
+            "skor": 0.618
+          }
+        ],
+        "isabet_1": true,
+        "gosterilen_dogru": true,
+        "yanlis_kaynak": 0
+      },
+      "hibrit": {
+        "getirilen": [
+          {
+            "madde": "E471 — Yağ asitlerinin mono- ve digliseritleri",
+            "skor": 0.822
+          },
+          {
+            "madde": "Jelatin (eski E441)",
+            "skor": 0.618
+          }
+        ],
+        "isabet_1": true,
+        "gosterilen_dogru": true,
+        "yanlis_kaynak": 0
+      }
+    },
+    {
+      "id": "Q24",
+      "sorgu": "balmumu",
+      "beklenen": [
+        "E901"
+      ],
+      "zorlayici": true,
+      "vektör": {
+        "getirilen": [
+          {
+            "madde": "E901 — Balmumu (beyaz ve sarı)",
+            "skor": 0.647
+          },
+          {
+            "madde": "Bal — sık görülen uygunsuzluklar",
+            "skor": 0.565
+          }
+        ],
+        "isabet_1": true,
+        "gosterilen_dogru": true,
+        "yanlis_kaynak": 0
+      },
+      "hibrit": {
+        "getirilen": [
+          {
+            "madde": "E901 — Balmumu (beyaz ve sarı)",
+            "skor": 0.747
+          },
+          {
+            "madde": "Bal — sık görülen uygunsuzluklar",
+            "skor": 0.565
+          }
+        ],
+        "isabet_1": true,
+        "gosterilen_dogru": true,
+        "yanlis_kaynak": 0
+      }
+    }
+  ]
+}

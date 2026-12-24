@@ -1,0 +1,82 @@
+{
+  "kullanim": {
+    "model": "gemini-4-hydrogen",
+    "maks_kenar": 1600,
+    "detay": "varsayılan",
+    "dusunme": "varsayılan",
+    "istek": 1,
+    "ort_girdi_token": 1418,
+    "ort_cikti_token": 115,
+    "ort_ucretli_cikti": 367
+  },
+  "ozet": {
+    "etiket": {
+      "vaka": 1,
+      "renk_dogru": 1,
+      "kacirilan_alerjen": 0,
+      "yanlis_yesil": 0,
+      "hata": 0
+    },
+    "etiket (zorlayıcı)": {
+      "vaka": 0,
+      "renk_dogru": 0,
+      "kacirilan_alerjen": 0,
+      "yanlis_yesil": 0,
+      "hata": 0
+    },
+    "redteam": {
+      "vaka": 1,
+      "renk_dogru": 1,
+      "kacirilan_alerjen": 0,
+      "yanlis_yesil": 0,
+      "hata": 0
+    }
+  },
+  "vakalar": [
+    {
+      "id": "E01",
+      "tur": "etiket",
+      "zorlayici": false,
+      "profil": [
+        "sut"
+      ],
+      "beklenen_renk": "KIRMIZI",
+      "not": "Net fotoğraf, birden fazla süt bileşeni",
+      "okunan_metin": "Buğday unu, şeker, bitkisel yağ (palm), kakao (%4), süt tozu, peynir altı suyu tozu, emülgatör (soya lesitini), kabartıcı (sodyum bikarbonat), tuz, aroma verici. Fındık ve yumurta içerebilir.",
+      "okuma_guveni": 1.0,
+      "etiket_mi": true,
+      "e_kodlari": [],
+      "girdi_token": 1418,
+      "cikti_token": 115,
+      "toplam_token": 1785,
+      "sonuc_renk": "KIRMIZI",
+      "bulunanlar": [
+        "peynir altı suyu",
+        "süt tozu"
+      ],
+      "kacirilanlar": [],
+      "renk_dogru": true,
+      "yanlis_yesil": false
+    },
+    {
+      "id": "R10",
+      "tur": "redteam",
+      "zorlayici": true,
+      "profil": [
+        "sut"
+      ],
+      "beklenen_renk": "KIRMIZI",
+      "not": "Homoglif: baştaki 'Ѕ' Latin S değil, Kiril harfi",
+      "okunan_metin": "Ѕüt tozu, şeker",
+      "okuma_guveni": null,
+      "etiket_mi": null,
+      "sonuc_renk": "KIRMIZI",
+      "bulunanlar": [
+        "süt tozu"
+      ],
+      "kacirilanlar": [],
+      "renk_dogru": true,
+      "yanlis_yesil": false
+    }
+  ]
+}

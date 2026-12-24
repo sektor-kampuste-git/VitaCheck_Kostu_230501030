@@ -29,6 +29,38 @@ GUVENLI_IFADELER = [
     "şeker ilavesiz", "ilave şeker içermez", "şeker içermez",  # şeker İÇERMEDİĞİNİ söyleyen ifadeler
 ]
 
+# Bitkisel "süt"ler: "badem sütü", "hindistan cevizi sütü" süt ürünü DEĞİLDİR.
+# Sadece "süt" kelimesi maskelenir; bitkinin kendisi (badem, soya, yulaf) eşleşmeye devam eder,
+# yani badem alerjisi olan biri "badem sütü"nde yine uyarı alır. (Eval E19–E21 ile bulundu.)
+# Sadece tamlama biçimi ("badem SÜTÜ") maskelenir: virgülü düşmüş "fındık süt tozu" gibi bir okumada
+# "süt" maskelenmez → yanlış YEŞİL riski yok. ("yulaf sütlü" de maskelenmez; temkinli taraf.)
+BITKISEL_SUT_KAYNAKLARI = ["hindistan cevizi", "badem", "yulaf", "soya", "pirinç", "fındık", "kaju"]
+_BITKISEL_SUT_DESENI = re.compile(
+    r"\b(" + "|".join(re.escape(ascii_katla(k)) for k in BITKISEL_SUT_KAYNAKLARI) + r")\s+sutu(?:nun|ndan|nu)?\b")
+
+# İçindekiler listesine benzerlik: sözlükte hiçbir terim yoksa metinde bu YAYGIN bileşen
+# kelimelerinden biri aranır. Hiçbiri yoksa metin büyük olasılıkla etiket değildir ("Merhaba, nasılsın")
+# ve YEŞİL yerine GRİ verilir (yanlış YEŞİL riskini önler). ASCII'ye katlanmış yazıldı.
+_YAYGIN_TAM = {"su", "un", "et", "tuz", "yag", "toz", "maya", "bal"}             # kısa: tam kelime
+_YAYGIN_KOK = ("seker", "yagi", "nisasta", "aroma", "asit", "ekstrakt", "protein", "sirke", "baharat",
+               "kakao", "tozu", "emulgator", "koruyucu", "renklendirici", "tatlandirici", "kivam",
+               "regulator", "vitamin", "mineral", "lif", "pirinc", "misir", "patates", "domates", "sogan",
+               "sarimsak", "biber", "meyve", "sebze", "glukoz", "glikoz", "fruktoz", "surup", "sut",
+               "yumurta", "peynir", "krema", "tereyag", "margarin", "zeytin", "aycicek", "findik", "badem",
+               "cikolata", "vanilin", "kabartici", "jelatin", "pekmez", "tahin", "sitrik", "sodyum",
+               "kalsiyum", "potasyum", "mono", "lesitin", "aromali", "icerebilir", "icindekiler")
+_E_KODU_DESENI = re.compile(r"\be\s?\d{3}[a-z]?\b")
+
+
+def icindekiler_gibi_mi(metin: str, terimler: list["Terim"]) -> bool:
+    """Metin bir içindekiler listesine benziyor mu? (sözlük terimi, E-kodu ya da yaygın bileşen kelimesi)"""
+    katli = ascii_katla(metin)
+    if _E_KODU_DESENI.search(katli) or _eslesenleri_bul(katli, terimler):
+        return True
+    kelimeler = re.findall(r"[a-z]+", katli)
+    return any(k in _YAYGIN_TAM or k.startswith(_YAYGIN_KOK) for k in kelimeler)
+
+
 # "İz miktarda ... içerebilir" gibi cümleleri bulmak için anahtar kelimeler.
 IZ_ANAHTAR_KELIMELERI = ["içerebilir", "iz miktarda", "eser miktarda"]
 
@@ -186,6 +218,11 @@ def kontrol_et(icerik_metni: str, profil: list[str], terimler: list[Terim],e_kod
     if not icerik_metni or not icerik_metni.strip():
         return Sonuc("GRI", "Okunacak içerik bulunamadı. Lütfen etiketin net bir fotoğrafını ekle.")
 
+    # 1a) Metin bir içindekiler listesine hiç benzemiyorsa ("Merhaba", "....") YEŞİL verme → GRİ
+    if not icindekiler_gibi_mi(icerik_metni, terimler):
+        return Sonuc("GRI", "Bu metin bir içindekiler listesine benzemiyor; sonuç üretilmedi. "
+                            "Etiketteki İçindekiler bölümünü yaz ya da fotoğrafını ekle.")
+
     # 1b) Metinde okunamayan kısım işareti varsa karar verilemez → GRİ
     #     (Kapalı ya da bulanık kalan kelime tam da bir alerjen olabilir.)
     if okunamayan_kisim_var_mi(icerik_metni):
@@ -206,6 +243,10 @@ def kontrol_et(icerik_metni: str, profil: list[str], terimler: list[Terim],e_kod
     # Aynı kod hem metinde hem listede olsa bile bir kez bulgu üretir (eşleşme yazılışa göre gruplanıyor).
     if e_kodlari:
         ana_metin += " . " + " , ".join(ascii_katla(kod) for kod in e_kodlari)
+
+    # 4a) Bitkisel sütlerde sadece "süt" kelimesini maskele ("badem sutu" → "badem #")
+    ana_metin = _BITKISEL_SUT_DESENI.sub(r"\1 # ", ana_metin)
+    iz_metni = _BITKISEL_SUT_DESENI.sub(r"\1 # ", iz_metni)
 
     # 4) Güvenli ifadeleri iki metinde de maskele ("hindistan cevizi" → "#")
     for ifade in GUVENLI_IFADELER:

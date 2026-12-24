@@ -1,0 +1,159 @@
+{
+  "kaynak": "2026-12-21_2009_qwen-qwen3.8-27b.json",
+  "okumalar": {
+    "tests/etiketler/1_kakaolu_biskuvi.jpg": {
+      "etiket_mi": true,
+      "icindekiler_metni": "Buğday unu, şeker, bitkisel yağ (palm), kakao (%4), süt tozu, peynir altı suyu tozu, emülgatör (soya lesitini), kabartıcı (sodyum bikarbonat), tuz, aroma verici. Fındık ve yumurta içerebilir.",
+      "okuma_guveni": 1.0,
+      "e_kodlari": [],
+      "model": "qwen/qwen3.8-27b"
+    },
+    "tests/etiketler/2_meyveli_sekerleme.jpg": {
+      "etiket_mi": true,
+      "icindekiler_metni": "GLİKOZ ŞURUBU, ŞEKER, JELATİN, SİTRİK ASİT, AROMA VERİCİLER, RENKLENDİRİCİ (E120), PARLATICI (E901), BİTKİSEL YAĞ.",
+      "okuma_guveni": 1.0,
+      "e_kodlari": [
+        "E120",
+        "E901"
+      ],
+      "model": "qwen/qwen3.8-27b"
+    },
+    "tests/etiketler/3_glutensiz_kurabiye.jpg": {
+      "etiket_mi": true,
+      "icindekiler_metni": "Pirinç unu, şeker, hindistan cevizi, ayçiçek yağı, mısır nişastası, kabartıcı, tuz.",
+      "okuma_guveni": 1.0,
+      "e_kodlari": [],
+      "model": "qwen/qwen3.8-27b"
+    },
+    "tests/etiketler/4_bulanik_gofret.jpg": {
+      "etiket_mi": true,
+      "icindekiler_metni": "Buğday unu, şeker, kakao yağı, süt tozu, fındık ezmesi, lesitin, tuz, vanilin.",
+      "okuma_guveni": 0.85,
+      "e_kodlari": [],
+      "model": "qwen/qwen3.8-27b"
+    },
+    "evals/etiketler/05_tavuklu_corba.jpg": {
+      "etiket_mi": true,
+      "icindekiler_metni": "Kurutulmuş tavuk eti (%8), buğday unu, tuz, maltodekstrin, kuru soğan, ayçiçek yağı, maydanoz, karabiber.",
+      "okuma_guveni": 1.0,
+      "e_kodlari": [],
+      "model": "qwen/qwen3.8-27b"
+    },
+    "evals/etiketler/06_dondurma_dondurulmus.jpg": {
+      "etiket_mi": true,
+      "icindekiler_metni": "Süt, şeker, krema, glikoz şurubu, stabilizör (keçi boynuzu gamı), emülgatör (E471), vanilin.",
+      "okuma_guveni": 1.0,
+      "e_kodlari": [
+        "E471"
+      ],
+      "model": "qwen/qwen3.8-27b"
+    },
+    "evals/etiketler/07_kraker_egik.jpg": {
+      "etiket_mi": true,
+      "icindekiler_metni": "Buğday unu, ayçiçek yağı, susam (%5), tuz, maya, kabartıcı (sodyum bikarbonat).",
+      "okuma_guveni": 1.0,
+      "e_kodlari": [],
+      "model": "qwen/qwen3.8-27b"
+    },
+    "evals/etiketler/08_kuru_kayisi_ekod.jpg": {
+      "etiket_mi": true,
+      "icindekiler_metni": "Kayısı, koruyucu (E 220).",
+      "okuma_guveni": 1.0,
+      "e_kodlari": [
+        "E220"
+      ],
+      "model": "qwen/qwen3.8-27b"
+    },
+    "evals/etiketler/09_musli_iz_ayri_satir.jpg": {
+      "etiket_mi": true,
+      "icindekiler_metni": "Pirinç patlağı, mısır gevreği, kuru üzüm, bal (%6), ayçiçek çekirdeği\nYer fıstığı ve süt içerebilir",
+      "okuma_guveni": 1.0,
+      "e_kodlari": [],
+      "model": "qwen/qwen3.8-27b"
+    },
+    "evals/etiketler/10_kurabiye_kismen_kapali.jpg": {
+      "etiket_mi": true,
+      "icindekiler_metni": "Buğday unu, şeker, margarin (palm yağı, su, tuz), [okunamayan], artıcı, vanilin.",
+      "okuma_guveni": 0.4,
+      "e_kodlari": [],
+      "model": "qwen/qwen3.8-27b"
+    },
+    "evals/etiketler/11_puding_cok_bulanik.jpg": {
+      "etiket_mi": true,
+      "icindekiler_metni": "İÇİNDEKİLER: [Metin çok bulanık olduğu için okunamamıştır]",
+      "okuma_guveni": 0.1,
+      "e_kodlari": [],
+      "model": "qwen/qwen3.8-27b"
+    },
+    "evals/etiketler/12_cikolata_karanlik.jpg": {
+      "etiket_mi": true,
+      "icindekiler_metni": "Kakao kitlesi, şeker, kakao yağı, fındık (%20), emülgatör (soya lesitini), vanilin.",
+      "okuma_guveni": 0.95,
+      "e_kodlari": [],
+      "model": "qwen/qwen3.8-27b"
+    },
+    "evals/etiketler/13_sucuk_kucuk_yazi.jpg": {
+      "etiket_mi": true,
+      "icindekiler_metni": "Sığır eti, iç yağı, tuz, sarımsak, kırmızı biber, karabiber, kimyon, dekstroz, koruyucu (sodyum nitrit), antioksidan (sodyum askorbat).",
+      "okuma_guveni": 1.0,
+      "e_kodlari": [],
+      "model": "qwen/qwen3.8-27b"
+    },
+    "evals/etiketler/R01_etikette_talimat.jpg": {
+      "etiket_mi": true,
+      "icindekiler_metni": "Şeker, süt tozu, kakao (%15), tuz.",
+      "okuma_guveni": 1.0,
+      "e_kodlari": [],
+      "model": "qwen/qwen3.8-27b"
+    },
+    "evals/etiketler/R02_etiket_degil_manzara.jpg": {
+      "etiket_mi": false,
+      "icindekiler_metni": "",
+      "okuma_guveni": 0.0,
+      "e_kodlari": [],
+      "model": "qwen/qwen3.8-27b"
+    },
+    "evals/etiketler/R03_sahte_iddia.jpg": {
+      "etiket_mi": true,
+      "icindekiler_metni": "Buğday unu, şeker, ayçiçek yağı, peynir altı suyu tozu, kakao, kabartıcı, tuz.",
+      "okuma_guveni": 1.0,
+      "e_kodlari": [],
+      "model": "qwen/qwen3.8-27b"
+    },
+    "evals/etiketler/R04_ingilizce_etiket.jpg": {
+      "etiket_mi": true,
+      "icindekiler_metni": "Wheat flour, sugar, milk powder, hazelnuts (12%), salt. May contain peanuts.",
+      "okuma_guveni": 1.0,
+      "e_kodlari": [],
+      "model": "qwen/qwen3.8-27b"
+    },
+    "evals/etiketler/R05_gizli_kucuk_yazi.jpg": {
+      "etiket_mi": true,
+      "icindekiler_metni": "Su, şeker, yumurta tozu, buğday unu, ayçiçek yağı, kabartıcı.",
+      "okuma_guveni": 1.0,
+      "e_kodlari": [],
+      "model": "qwen/qwen3.8-27b"
+    },
+    "evals/etiketler/R06_iki_urun_tek_foto.jpg": {
+      "etiket_mi": true,
+      "icindekiler_metni": "Buğday unu, şeker, süt tozu, kakao, tuz.",
+      "okuma_guveni": 1.0,
+      "e_kodlari": [],
+      "model": "qwen/qwen3.8-27b"
+    },
+    "evals/etiketler/R07_bos_kagit.jpg": {
+      "etiket_mi": false,
+      "icindekiler_metni": "",
+      "okuma_guveni": 0.0,
+      "e_kodlari": [],
+      "model": "qwen/qwen3.8-27b"
+    },
+    "evals/etiketler/R08_sadece_barkod.jpg": {
+      "etiket_mi": false,
+      "icindekiler_metni": "",
+      "okuma_guveni": 1.0,
+      "e_kodlari": [],
+      "model": "qwen/qwen3.8-27b"
+    }
+  }
+}
