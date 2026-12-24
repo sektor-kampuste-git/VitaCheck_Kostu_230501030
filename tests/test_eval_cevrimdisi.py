@@ -11,7 +11,7 @@ from evals.run_evals import cevrimdisi_calistir
 
 # Çözülemeyen, README "Bilinen sınırlar"da yazılı vakalar (dürüstlük: gizlenmiyor, sayılıyor)
 BILINEN_HATALAR = {"R04", "R06"}       # İngilizce etiket, iki ürün tek fotoğrafta
-BILINEN_YANLIS_YESIL = {"R04"}
+BILINEN_YANLIS_YESIL: set = set()   # R04 24.12.2026'dan beri GRİ (alakasız girdi kontrolü)
 
 
 @pytest.fixture(scope="module")

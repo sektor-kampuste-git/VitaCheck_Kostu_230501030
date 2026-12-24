@@ -38,7 +38,7 @@
 | Kod | Gereksinim | Hedef | Durum |
 |---|---|---|---|
 | N1 | Sağlayıcıdan bağımsızlık | `.env` ile en az 2 sağlayıcı | Gemini + Groq |
-| N2 | Doğruluk | ≥ 30 vaka, yanlış YEŞİL yalnızca bilinen sınırlarda | 38 vaka, 36/38; yanlış YEŞİL: R04 |
+| N2 | Doğruluk | ≥ 30 vaka, yanlış YEŞİL yalnızca bilinen sınırlarda | 38 vaka, 36/38; yanlış YEŞİL: 0 |
 | N3 | Maliyet | İstek başı < $0,01 | Groq $0,0013 · Gemini $0,0063 |
 | N4 | Sıfır maliyetli yayın | Herkese açık URL | Streamlit Community Cloud |
 | N5 | Test | ≥ 8 ağsız test, CI yeşil | `pytest` (GitHub Actions) |

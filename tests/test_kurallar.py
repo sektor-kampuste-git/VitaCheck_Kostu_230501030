@@ -130,3 +130,10 @@ def test_alakasiz_metin_gri(metin):
 @pytest.mark.parametrize("metin", ["Şeker, kakao, tuz", "Su, guar gam", "E330", "Makarnalık durum buğdayı irmiği"])
 def test_gercek_icindekiler_listesi_gri_olmaz(metin):
     assert kontrol_et(metin, ["sut"], TERIMLER).renk != "GRI"
+
+
+def test_ingilizce_etiket_gri_karisik_etiket_riski_belgelenir():
+    """R04: tamamen İngilizce etiket içindekiler listesine benzemediği için GRİ olur (yanlış YEŞİL değil).
+    Karışık dilde ('Milk powder, şeker') ise İngilizce alerjen tanınmaz: bilinen sınır, README'de yazılı."""
+    assert kontrol_et("Wheat flour, sugar, milk powder, hazelnuts (12%), salt.", ["sut"], TERIMLER).renk == "GRI"
+    assert kontrol_et("Milk powder, şeker, kakao", ["sut"], TERIMLER).renk == "YESIL"   # bilinen sınır

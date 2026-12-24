@@ -55,7 +55,7 @@
 ## 6. Değerlendirme (eval yok değil mi?)
 
 - **Eval seti:** 38 vaka (27'si zorlayıcı): 17 kurgusal etiket fotoğrafı, 11 fotoğrafsız metin vakası, 10 red team saldırısı. Geçmiş kayıt yok; KVKK ve ücretsiz katman nedeniyle kurgusal etiketler kullanıldı. Beklenen renkleri proje sahibi etiketledi (insan etiketi). RAG için ayrıca 24 terimlik, insan etiketli kaynak isabeti seti var.
-- **Metrikler ve kabul eşiği:** Renk doğruluğu **≥ %90** ve **yeni yanlış YEŞİL sayısı 0** (bilinen R04 hariç); RAG'de **gösterilen yanlış kaynak 0**. Güncel sonuç: 36/38 (%94,7), yanlış YEŞİL 1 (R04), RAG gösterilen doğru 23/24 ve yanlış kaynak 0 (24.12.2026). Eşik, CI'daki testle uygulanır.
+- **Metrikler ve kabul eşiği:** Renk doğruluğu **≥ %90** ve **yanlış YEŞİL sayısı 0**; RAG'de **gösterilen yanlış kaynak 0**. Güncel sonuç: 36/38 (%94,7), yanlış YEŞİL 0 (R04 GRİ), RAG gösterilen doğru 23/24 ve yanlış kaynak 0 (24.12.2026). Eşik, CI'daki testle uygulanır.
 - **Canlıda izleme:** Her işlem yerel ize yazılır (`vitacheck/iz.py`): okuma süresi, model, istem sürümü, token, maliyet, okuma güveni, renk, bulgu sayısı, RAG skoru. Otomatik uyarı yok; önerilen uyarılar: GRİ oranının %20'yi aşması, istek başı maliyetin $0,01'i aşması, okuma süresinin 30 sn'yi aşması.
 
 ## 7. Risk, yönetişim ve hukuk (güvenlik yok değil mi?)

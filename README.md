@@ -75,7 +75,7 @@ Uygulama bu beş girdiyle uçtan uca denenir (canlı demoda ve videoda da bunlar
 
 Hatalı girdi davranışı: etiket olmayan görsel → "Bu görsel bir gıda etiketi gibi görünmüyor"; 10 MB'tan büyük ya da bozuk dosya → anlaşılır hata mesajı; API hatası → türüne göre Türkçe mesaj (429, anahtar, bağlantı).
 
-📄 [Kullanım senaryosu](docs/kullanim_senaryosu.md) · [Model kartı](docs/model_karti.md) · [Red team](evals/redteam.md) · 🎬 [Demo videosu (1:30)](https://youtu.be/JvEtuV-p80Q) · [Video akışı](docs/demo_senaryosu.md)
+📄 [Kullanım senaryosu](docs/kullanim_senaryosu.md) · [Model kartı](docs/model_karti.md) · [Red team](evals/redteam.md) · 🎬 [Demo videosu (1:30)](https://youtu.be/JvEtuV-p80Q) ([dosya](docs/demo_video.mp4)) · [Video akışı](docs/demo_senaryosu.md) · 📑 [Teslim raporu (PDF)](TESLIM.pdf) · ✅ [Test sonuçları](docs/test_sonuclari.md)
 
 ## Bu sürümde neler var?
 
@@ -87,7 +87,7 @@ Hatalı girdi davranışı: etiket olmayan görsel → "Bu görsel bir gıda eti
 - [x] Fotoğraftan içerik okuma (görsel yapay zeka modeli; OpenAI uyumlu istemci, sağlayıcı `.env` ile seçilir)
 - [x] Pydantic ile tipli model çıktısı ve 3 doğrulayıcı (okuma güveni 0–1, E-kodu biçimi, etiket olmayan görselde metnin boşaltılması)
 - [x] Okuma güveni düşükse sonuç üretilmez; okunan metin kullanıcıya gösterilir ve düzeltilebilir (insan onayı)
-- [x] 134 otomatik test (`pytest`); yapay zeka çağrısı olmadan kural, doğrulama, veritabanı, RAG ve arayüz katmanları test edilir; her push'ta GitHub Actions'ta çalışır
+- [x] 135 otomatik test (`pytest`); yapay zeka çağrısı olmadan kural, doğrulama, veritabanı, RAG ve arayüz katmanları test edilir; her push'ta GitHub Actions'ta çalışır
 - [x] Hibrit RAG (vektör + BM25 anahtar kelime): Gıda Kodeksi, E-kodları ve tağşiş duyurularından kaynaklı açıklama (gemini-embedding-001 + Qdrant); kaynak isabeti ölçülüyor ve kalibre; rengi asla değiştirmez
 - [x] İki model sağlayıcısında çalışma ve karşılaştırma (Gemini, Groq) — bkz. [Değerlendirme](#değerlendirme) ve [Maliyet](#maliyet)
 - [x] Eval seti: **38 vaka** (17 etiket fotoğrafı, 11 fotoğrafsız metin, 10 red team; 27'si zorlayıcı), token ve maliyet ölçümü
@@ -101,7 +101,7 @@ Hatalı girdi davranışı: etiket olmayan görsel → "Bu görsel bir gıda eti
 | Metrik | Değer | Nasıl ölçüldü |
 |---|---|---|
 | Eval geçme oranı | **36/38** (%94,7) | `python -m evals.run_evals --cevrimdisi`, CI'da her push · insan etiketli beklenen renk |
-| Yanlış YEŞİL (en tehlikeli hata) | **1** (R04) | Aynı koşu |
+| Yanlış YEŞİL (en tehlikeli hata) | **0** (R04 artık GRİ) | Aynı koşu |
 | RAG kaynak isabeti (hibrit) | **isabet@1 23/24** · gösterilen doğru **23/24** · yanlış kaynak 0 | `python -m evals.rag_eval`, 24 insan etiketli terim; CI'da kayıtlı skorlarla |
 | Red team | **8/10** dayandı | `evals/redteam.md`, 10 saldırı eval setinde (R01–R10) |
 | Canlı okuma (iki sağlayıcı) | Groq 24/27 · Gemini 25/27 | `python -m evals.run_evals`, 27 fotoğraflı vaka |
@@ -112,12 +112,12 @@ Okuma katmanı OpenAI uyumlu istemciyle çalışır; sağlayıcı yalnızca `.en
 
 | Koşu | N | Geçen | Geçme oranı | Yanlış YEŞİL | Hakem | Tarih |
 |---|---|---|---|---|---|---|
-| Çevrimdışı (CI, her push) — kayıtlı Qwen okumaları + metin vakaları | 38 | 36 | **%94,7** | 1 (R04) | Kural tabanlı, insan etiketi | 24.12.2026 |
+| Çevrimdışı (CI, her push) — kayıtlı Qwen okumaları + metin vakaları | 38 | 36 | **%94,7** | 0 | Kural tabanlı, insan etiketi | 24.12.2026 |
 | Canlı · Groq Qwen 3.8 27B (fotoğraflı 27 vaka) | 27 | 24 | %88,9 | 2 (R04, R10*) | Kural tabanlı, insan etiketi | 21.12.2026 |
 | Canlı · Gemini 4 Hydrogen (fotoğraflı 27 vaka) | 27 | 23 → 25** | %85,2 → %92,6 | 3 → 1 | Kural tabanlı, insan etiketi | 19–22.12.2026 |
 
 \* R10 22.12'de düzeltildi; çevrimdışı koşuda geçiyor. \*\* E14 ve R10 düzeltmelerinden sonra yeniden koşuldu.
-Düşen vakalar: **R04** (İngilizce etiket → yanlış YEŞİL) ve **R06** (iki ürün tek fotoğrafta → GRİ yerine KIRMIZI). İkisi de çözülmedi; "Bilinen sınırlar"da yazılı.
+Düşen vakalar: **R04** (İngilizce etiket → KIRMIZI yerine GRİ) ve **R06** (iki ürün tek fotoğrafta → GRİ yerine KIRMIZI). İkisi de çözülmedi; "Bilinen sınırlar"da yazılı. **Not:** 24.12.2026'da eklenen alakasız girdi kontrolü (içindekiler listesine benzemeyen metin → GRİ) tamamen İngilizce R04 etiketini de GRİ'ye çevirdi; sonuç artık güvenli tarafta, ama etiket hâlâ tanınmıyor (beklenen KIRMIZI).
 
 **Hakem nasıl çalışıyor?** LLM hakem kullanılmıyor. Her vakanın **beklenen rengi** ve **beklenen bileşenleri** vakayı yazan kişi tarafından elle etiketlendi (insan etiketi, `evals/evaller.json`). Koşucu sistemin verdiği rengi bu etiketle **birebir** karşılaştırır, beklenen bileşenleri Türkçe karaktersiz eşleştirir ve en tehlikeli hata türü olan **yanlış YEŞİL**'i ayrıca sayar. Çıktı bir renk sınıfı olduğu için deterministik karşılaştırma yeterlidir; serbest metin üretilmediğinden LLM hakemin kalibrasyonuna gerek kalmaz ve sonuç her koşuda aynıdır. RAG için ayrı bir hakem var: getirilen mevzuat maddesi, insan etiketli doğru maddeyle karşılaştırılır (aşağıda).
 
@@ -158,7 +158,7 @@ R04 (İngilizce etiket) ve R10 (Kiril harfli "Ѕüt") iki sağlayıcıda da yanl
 
 | M02 | Yeni yazılan metin vakasında "Hindistan cevizi sütü" süt profili için **yanlış KIRMIZI** verdi ("hindistan cevizi" maskelenince geriye "sütü" kalıyordu) | Bitkisel sütlerde ("badem sütü", "soya sütü"…) yalnızca "süt" kelimesi maskelenir; bitki adı eşleşmeye devam eder (M04: badem sütü badem alerjisinde KIRMIZI). Virgülü düşmüş "fındık süt tozu" maskelenmez (M05) | ✅ M02–M05 geçiyor (24.12.2026) |
 
-Böylece bilinen yanlış YEŞİL yalnızca R04 (yabancı dilde etiket) kaldı.
+Böylece bilinen yanlış YEŞİL yalnızca R04 (yabancı dilde etiket) kaldı. Ardından 24.12.2026'da eklenen alakasız girdi kontrolü (içindekiler listesine benzemeyen metin → GRİ) tamamen İngilizce R04 etiketini de GRİ'ye çevirdi; güncel eval'de yanlış YEŞİL yok.
 
 ## Maliyet
 
@@ -327,13 +327,13 @@ docs/                   Spec, kullanım senaryosu, model kartı, maliyet raporu,
 
 ## Yol haritası
 
-1. **Yabancı dil desteği:** Sözlüğe İngilizce terimler (milk, whey, hazelnut…) ekleyerek R04'teki yanlış YEŞİL'i kapatmak.
+1. **Yabancı dil desteği:** Sözlüğe İngilizce terimler (milk, whey, hazelnut…) ekleyerek yabancı dildeki etiketleri tanımak (R04 şu an GRİ; Türkçe ve İngilizce karışık etiketlerde yanlış YEŞİL riski sürüyor).
 2. **Barkod + sonuç önbelleği:** Aynı ürün tekrar okunmasın (%30 isabetle maliyet −%30); tek fotoğrafta iki ürün (R06) için ürün ayırma uyarısı.
 3. **Beslenme tablosu okuma:** Diyabet profili için şeker miktarı; gerçek kullanıcılarla kullanılabilirlik testi ve akran red team.
 
 ## Bilinen sınırlar
 
-- Yabancı dilde yazılmış etiketler (ör. İngilizce *milk powder*) sözlükle eşleşmiyor (red team R04).
+- Yabancı dilde yazılmış etiketler (ör. İngilizce *milk powder*) sözlükle eşleşmiyor (red team R04). Tamamen İngilizce bir etiket alakasız girdi kontrolü sayesinde GRİ verir; ama Türkçe ve İngilizce karışık bir etikette İngilizce yazılmış alerjen kaçabilir (yanlış YEŞİL riski).
 - Tek fotoğrafta iki ürün varsa model ikisini birleştirip okuyabiliyor (red team R06).
 - Sözlük çekirdek düzeydedir; kapsamadığı bileşenler fark edilmez.
 - **Diyabet profili** yalnızca eklenmiş şeker ve şurupların **varlığını** gösterir (her zaman SARI, hiçbir zaman KIRMIZI). Diyabette belirleyici olan **miktar** ve toplam karbonhidrattır; bunlar içindekiler listesinden değil beslenme bildirimi tablosundan okunur ve VitaCheck bu tabloyu henüz okumaz. Tatlandırıcılar (ör. sukraloz) şeker sayılmaz.
