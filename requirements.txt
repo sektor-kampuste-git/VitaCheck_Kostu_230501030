@@ -18,5 +18,8 @@ pillow==13.0.0           # Fotoğrafı döndürür (EXIF), küçültür ve JPEG'
 # --- RAG (bilgi getirme) ---
 qdrant-client==1.20.0    # Vektör veritabanı (vitacheck/rag.py); sunucu kurmadan dosya üzerinde çalışır
 
+# --- Tablo ---
+pandas==3.1.2            # Arayüzdeki iz (trace) tablosu; streamlit ile zaten gelir, burada sürümü sabitlenir
+
 # --- Test ---
 pytest==9.2.0            # Otomatik testler (yerelde ve GitHub Actions'ta)

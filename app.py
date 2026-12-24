@@ -4,9 +4,11 @@
 
 from pathlib import Path
 
+import pandas as pd   # streamlit ile birlikte kurulur; iz tablosu için
 import streamlit as st
 
 from vitacheck import arayuz, rag
+from vitacheck.iz import Iz, okuma_bilgisi
 from vitacheck.kurallar import Sonuc, kisitlari_yukle, kontrol_et, terimleri_yukle
 from vitacheck.okuma import etiketi_oku, hata_mesaji, saglayici_adi
 
@@ -75,6 +77,7 @@ def onceki_okumayi_temizle():
     st.session_state["icerik"] = ""           # metin kutusu (key="icerik")
     st.session_state["okuma_hatasi"] = None   # önceki hata mesajı
     st.session_state["onay"] = False          # onay kutusu (key="onay") yeniden işaretlenmeli
+    st.session_state["okuma_adimlari"] = []   # önceki okumanın iz adımları (vitacheck/iz.py)
 
 foto = st.file_uploader(
     "İçindekiler bölümünün fotoğrafını çek ya da seç",
@@ -107,12 +110,20 @@ def fotografi_oku():
     yapılabilir. Callback'ler sayfa yeniden çizilmeden önce çalıştığı için bu yöntemi kullanıyoruz.
     """
     onceki_okumayi_temizle()   # Okuma başlamadan eskisini sil; hata çıkarsa kutu boş kalsın
+    # İZ: okuma adımının süresi, modeli, token'ları ve güveni kaydedilir (fotoğraf ve metin kaydedilmez).
+    iz = Iz("etiket_okuma", saglayici=saglayici_adi())
     try:
-        okuma = etiketi_oku(foto.getvalue())   # getvalue(): yüklenen dosyanın ham baytları
+        with iz.adim("okuma") as adim:
+            okuma = etiketi_oku(foto.getvalue())   # getvalue(): yüklenen dosyanın ham baytları
+            adim.update(okuma_bilgisi(okuma))
     except Exception as hata:                   # Ağ hatası, anahtar eksik, model cevabı bozuk vb.
         st.session_state["okuma_hatasi"] = hata   # Hata NESNESİNİ saklıyoruz; türüne göre mesaj seçilecek
+        iz.kaydet()                               # Hatalı okuma da izlenir (hata türüyle)
+        st.session_state["son_iz"] = iz.sozluk()
         return
     st.session_state["okuma"] = okuma
+    # Okuma adımı saklanır; "Etiketi kontrol et"e basılınca karar ve RAG adımlarıyla aynı ize eklenir.
+    st.session_state["okuma_adimlari"] = iz.adimlar
     # Metni kutuya SADECE güvenilir okumada yaz; bulanık okumanın metni kullanıcıyı yanıltabilir.
     if okuma.etiket_mi and okuma.guvenilir_mi():
         st.session_state["icerik"] = okuma.icindekiler_metni
@@ -146,6 +157,13 @@ if foto is not None:
                     "ya da fotoğrafı kaldırıp (✕) metni elle yaz.", icon=":material/blur_on:")
         else:
             st.caption(f"Okuma güveni: %{okuma.okuma_guveni * 100:.0f}. Lütfen aşağıdaki metni kontrol et.")
+        # Ölçümler ekranda: süre, token ve tahmini maliyet (iz kaydındaki okuma adımından)
+        adimlar = st.session_state.get("okuma_adimlari") or []
+        if adimlar:
+            a = adimlar[0]
+            maliyet = f" · ≈ ${a['maliyet_usd']:.4f}" if a.get("maliyet_usd") is not None else ""
+            st.caption(f":material/speed: Okuma {a['sure_ms'] / 1000:.1f} sn · "
+                       f"{a.get('toplam_token') or a.get('girdi_token', 0) + a.get('cikti_token', 0)} token{maliyet}")
 
 # --- 3. adım: İçindekiler metni (kullanıcı onayı) ---
 # Formdaki insan onayı noktası: okunan liste kullanıcıya gösterilir, kullanıcı kontrol eder
@@ -156,6 +174,7 @@ icerik = st.text_area(
     key="icerik",
     placeholder="Örnek: Şeker, buğday unu, süt tozu, kakao, soya lesitini. Fındık içerebilir.",
     height=120,
+    max_chars=3000,   # Çok uzun girdiye sınır (gerçek içindekiler listeleri birkaç yüz karakterdir)
 )
 
 # İnsan onayı: kullanıcı okunan metni etiketle karşılaştırdığını onaylamadan sonuç verilmez.
@@ -168,15 +187,22 @@ if st.button("Etiketi kontrol et", type="primary", icon=":material/fact_check:",
         st.warning("Önce metni etiketle karşılaştırıp onay kutusunu işaretle.")
     else:
         okuma = st.session_state.get("okuma")
+        # İZ: bu kontrolün izi. Yapay zeka okuması yapıldıysa okuma adımı başa eklenir.
+        iz = Iz("etiket_kontrolu", saglayici=saglayici_adi(),
+                kaynak="yapay_zeka" if okuma is not None else "elle")
+        iz.adimlar.extend(st.session_state.get("okuma_adimlari") or [])
         # Yapay zeka okuması var AMA etiket değil ya da güven eşiğin altındaysa → GRİ, sonuç üretme.
         # (Okuma yoksa kullanıcı metni elle yazmıştır; o zaman normal kontrol yapılır.)
-        if okuma is not None and not (okuma.etiket_mi and okuma.guvenilir_mi()):
-            sonuc = Sonuc("GRI", "Etiket güvenilir şekilde okunamadı; sonuç üretilmedi. "
-                                 "Daha net bir fotoğraf yükle ya da fotoğrafı kaldırıp metni elle yaz.")
-        else:
-                        # Yapay zeka okuması varsa E-kod listesini de karara kat; elle yazılmışsa liste yok.
-            e_kodlari = okuma.e_kodlari if okuma is not None else None
-            sonuc = kontrol_et(icerik, profil, TERIMLER, e_kodlari)
+        # kisit_sayisi: profilde KAÇ madde seçildiği; hangileri olduğu ize yazılmaz (KVKK).
+        with iz.adim("karar", kisit_sayisi=len(profil)) as adim:
+            if okuma is not None and not (okuma.etiket_mi and okuma.guvenilir_mi()):
+                sonuc = Sonuc("GRI", "Etiket güvenilir şekilde okunamadı; sonuç üretilmedi. "
+                                     "Daha net bir fotoğraf yükle ya da fotoğrafı kaldırıp metni elle yaz.")
+            else:
+                # Yapay zeka okuması varsa E-kod listesini de karara kat; elle yazılmışsa liste yok.
+                e_kodlari = okuma.e_kodlari if okuma is not None else None
+                sonuc = kontrol_et(icerik, profil, TERIMLER, e_kodlari)
+            adim.update(renk=sonuc.renk, bulgu_sayisi=len(sonuc.bulgular))
         st.markdown(arayuz.sonuc_karti(sonuc.renk, sonuc.mesaj), unsafe_allow_html=True)
 
         
@@ -186,10 +212,17 @@ if st.button("Etiketi kontrol et", type="primary", icon=":material/fact_check:",
         istemci = rag_istemcisi()
         if istemci is not None and sonuc.renk != "GRI":
             try:
-                aciklamalar = rag.bulgu_aciklamalari(istemci, sonuc)
-                uyarilar = rag.tagsis_uyarilari(istemci, icerik)
+                with iz.adim("rag") as adim:
+                    aciklamalar = rag.bulgu_aciklamalari(istemci, sonuc)
+                    uyarilar = rag.tagsis_uyarilari(istemci, icerik)
+                    skorlar = [b.skor for liste in aciklamalar.values() for b in liste]
+                    adim.update(sorgu_sayisi=len(aciklamalar) + 1,
+                                bulunan_parca=len(skorlar) + len(uyarilar),
+                                en_yuksek_skor=round(max(skorlar), 3) if skorlar else None)
             except Exception:
                 st.caption("Mevzuat açıklamaları şu an yüklenemedi.")
+        iz.kaydet()                                  # data/izler/izler.jsonl (yerel iz dosyası)
+        st.session_state["son_iz"] = iz.sozluk()
 
         # Formdaki şeffaflık ilkesi: her bulguyu nedeni ve kaynağıyla göster
         for bulgu in sonuc.bulgular:
@@ -216,6 +249,17 @@ if st.button("Etiketi kontrol et", type="primary", icon=":material/fact_check:",
 
 # --- Gizlilik ve yapay zeka bilgilendirmesi (KVKK md. 10 aydınlatma, EU AI Act md. 50) ---
 st.divider()
+# İzler görünür: son kontrolün adımları, süreleri, modeli ve token'ları (metin, fotoğraf ve profil yok).
+son_iz = st.session_state.get("son_iz")
+if son_iz:
+    with st.expander("İz (trace): son işlemin adımları", icon=":material/timeline:"):
+        st.caption(f"İz kimliği `{son_iz['iz_id']}` · toplam {son_iz['toplam_ms']} ms · "
+                   "fotoğraf, içindekiler metni ve profil ize yazılmaz.")
+        # Her adımın alanları farklı; o adımda olmayan alan boş görünsün ("None" yerine)
+        sutunlar = list(dict.fromkeys(k for a in son_iz["adimlar"] for k in a))   # sırayı koruyarak birleşim
+        satirlar = [{k: "" if a.get(k) is None else str(a[k]) for k in sutunlar} for a in son_iz["adimlar"]]
+        st.dataframe(pd.DataFrame(satirlar, columns=sutunlar), hide_index=True)
+        st.json(son_iz, expanded=False)
 with st.expander("Gizlilik ve yapay zeka bilgilendirmesi", icon=":material/shield:"):
     st.markdown(
         f"""

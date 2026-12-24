@@ -26,3 +26,10 @@ data/vitacheck.db
 
 # Kişisel VS Code ayarları (gezginde önbellek klasörlerini gizler); projenin parçası değil
 .vscode/
+
+# Yerel izler (trace): uygulama her kontrolde buraya yazar; eval izleri evals/izler/ altında
+data/izler/
+
+# Çevrimdışı eval çıktıları: CI her push'ta yeniden üretir (Actions özet sayfasında görünür)
+evals/sonuclar/*_cevrimdisi.*
+evals/izler/*_cevrimdisi.jsonl
