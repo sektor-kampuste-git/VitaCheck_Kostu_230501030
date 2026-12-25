@@ -12,7 +12,7 @@
 - **Tek cümle:** Gıda alerjisi, çölyak, vegan ya da diyabet nedeniyle ürün içeriğini kontrol eden kişiler için, etiket fotoğrafını görsel bir LLM'e okutup kararı kural tabanlı bir sözlükle veren, sonucu mevzuat kaynağıyla gösteren Türkçe bir yapay zeka uygulaması. **Öneri üretir, insan karar verir.**
 - **Canlı demo URL:** https://vitacheck.streamlit.app (Streamlit Community Cloud, giriş gerekmez)
 - **Demo video (≤2 dk):** https://youtu.be/JvEtuV-p80Q (1:30, YouTube liste dışı) · dosya: [`docs/demo_video.mp4`](docs/demo_video.mp4)
-- **PDF raporu:** [`TESLIM.pdf`](TESLIM.pdf) (bu dosyanın PDF çıktısı) · **Test sonuçları:** [`docs/test_sonuclari.md`](docs/test_sonuclari.md)
+- **PDF raporu:** [`TESLIM.pdf`](TESLIM.pdf) (bu dosyanın PDF çıktısı) · **Test sonuçları:** [`docs/test_sonuclari.md`](docs/test_sonuclari.md) · **Sunum:** [`docs/sunum.pdf`](docs/sunum.pdf) (6 slayt)
 - **Repo:** https://github.com/sektor-kampuste-git/VitaCheck_Kostu_230501030
 - **Kullanım senaryosu özeti:** [`docs/kullanim_senaryosu.md`](docs/kullanim_senaryosu.md)
 - **Model kartı:** [`docs/model_karti.md`](docs/model_karti.md)

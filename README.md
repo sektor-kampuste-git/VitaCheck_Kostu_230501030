@@ -75,7 +75,7 @@ Uygulama bu beş girdiyle uçtan uca denenir (canlı demoda ve videoda da bunlar
 
 Hatalı girdi davranışı: etiket olmayan görsel → "Bu görsel bir gıda etiketi gibi görünmüyor"; 10 MB'tan büyük ya da bozuk dosya → anlaşılır hata mesajı; API hatası → türüne göre Türkçe mesaj (429, anahtar, bağlantı).
 
-📄 [Kullanım senaryosu](docs/kullanim_senaryosu.md) · [Model kartı](docs/model_karti.md) · [Red team](evals/redteam.md) · 🎬 [Demo videosu (1:30)](https://youtu.be/JvEtuV-p80Q) ([dosya](docs/demo_video.mp4)) · [Video akışı](docs/demo_senaryosu.md) · 📑 [Teslim raporu (PDF)](TESLIM.pdf) · ✅ [Test sonuçları](docs/test_sonuclari.md)
+📄 [Kullanım senaryosu](docs/kullanim_senaryosu.md) · [Model kartı](docs/model_karti.md) · [Red team](evals/redteam.md) · 🎬 [Demo videosu (1:30)](https://youtu.be/JvEtuV-p80Q) ([dosya](docs/demo_video.mp4)) · [Video akışı](docs/demo_senaryosu.md) · 📑 [Teslim raporu (PDF)](TESLIM.pdf) · 🖥️ [Sunum (PDF)](docs/sunum.pdf) · ✅ [Test sonuçları](docs/test_sonuclari.md)
 
 ## Bu sürümde neler var?
 
